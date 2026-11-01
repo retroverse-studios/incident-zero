@@ -1,2 +1,4 @@
-Pillow>=10
-Markdown>=3.5
+Pillow>=10,<13
+# Pinned range: bundle HTML output changes between Markdown releases
+# (3.7 renders fill-in blanks "____" as strong/em soup; 3.11 keeps them literal).
+Markdown>=3.11,<3.12
