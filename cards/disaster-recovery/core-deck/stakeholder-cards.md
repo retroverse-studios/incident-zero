@@ -33,6 +33,29 @@ All older thresholds ("<30% trust = loss", "keep above 30/40/50 to win") are rem
 **Decay (v2.2):** From Turn 3 onward, if the team has completed no Communication-category action (the free Holding Statement counts), Customer trust -10 at the start of each turn. This does not stack with the Turn-5 notification penalty (EVENT-03) — apply one, not both, per turn. Below 20% = CRITICAL warning state (may trigger EVENT-05).
 
 **Description:**
+Customers whose data was breached.
+
+**Behavior:**
+70%+: stay; 40-70%: some leave; below 40%: exodus, lawsuits; below 20%: CRITICAL.
+
+**What Affects Trust:**
+Up: ACTION-09 +15%; patch statement +5%; credit monitoring +10%; investigating +5%/turn. Down: no communication -10%/turn; media first -20%; delay -5%/turn; second breach -30%; no comment -15%.
+
+**Goal:**
+Keep above 50% for Reputation.
+
+**Loss (v2.2 single rule):**
+0% = immediate loss; company collapses.
+
+**Crisis Actions That Help:**
+ACTION-09 +15%; ACTION-11 +10%; remediation +2-5%.
+
+**Special Events:**
+Low trust: class action risk. Media coverage affects trust.
+
+<!-- print:stop -->
+
+**Description (full):**
 The customers whose data was breached. They want to know:
 - What data was accessed
 - Whether it was encrypted
@@ -40,13 +63,13 @@ The customers whose data was breached. They want to know:
 - Whether the company is protecting them
 - Whether to switch providers
 
-**Behavior:**
+**Behavior (full):**
 - **High Trust (70%+):** Continue using service, minor PR impact
 - **Medium Trust (40-70%):** Some customer loss, but company is "handling it"
 - **Low Trust (<40%):** Customer exodus, lawsuits, regulatory investigation
 - **Critical (<20%):** Mass churn, bankruptcy risk, acquisition/collapse
 
-**What Affects Trust:**
+**What Affects Trust (full):**
 - **Increases Trust:**
   - Customer Notification (ACTION-09): +15%
   - Public statement about patch/fix: +5%
@@ -60,19 +83,19 @@ The customers whose data was breached. They want to know:
   - Second breach during response: -30%
   - "No comment" from company: -15%
 
-**Goal:**
+**Goal (full):**
 - Ideally maintain above 50% for a positive outcome (trust feeds the final Reputation computation)
 
-**Loss (v2.2 single rule):**
+**Loss (v2.2 single rule) (full):**
 - Customer trust at 0% = company collapses (immediate loss)
 - Narrative: mass churn, lawsuits, bankruptcy/acquisition
 
-**Crisis Actions That Help:**
+**Crisis Actions That Help (full):**
 - ACTION-09 (Customer Notification): +15% trust
 - ACTION-11 (Media Management): +10% trust
 - Any remediation action that shows progress: +2-5%
 
-**Special Events:**
+**Special Events (full):**
 - If trust drops too low, class action lawsuit filed (see Event Cards)
 - If trust stays high, customer retention and recovery possible
 - Media coverage affects customer trust (see Stakeholder: Media)
@@ -86,19 +109,45 @@ The customers whose data was breached. They want to know:
 **Escalation (v2.2):** If ACTION-10 is not completed, Regulator trust -10 at the start of each turn from Turn 6 (see EVENT-02). Below 20% = CRITICAL warning state (triggers EVENT-06 Regulatory Fine).
 
 **Description:**
+Privacy regulators and law enforcement; state, federal, sector, GDPR.
+
+**Behavior:**
+70%+: no penalties; 40-70%: possible fines; below 40%: major fines; below 20%: CRITICAL.
+
+**What Affects Regulatory Confidence:**
+Up: ACTION-10 +20%; prompt customer notice +10%; ACTION-04 +15%; forensics +10%; remediation +5%. Down: un-notified Turns 6-8 -10%/turn; no investigation -20%; hiding breach -50%; prior breach -10%; inadequate response -15%.
+
+**Regulatory Requirements:**
+In game, use the GDPR 72h clock, end of Turn 8. Other jurisdiction detail is flavor only.
+
+**Goal:**
+Keep above 50%; meet the Turn 8 deadline.
+
+**Loss (v2.2 single rule):**
+0% = immediate loss; company collapses.
+
+**Crisis Actions That Help:**
+ACTION-10 +20%; ACTION-04 +15%; ACTION-05 and ACTION-07 +5-10%.
+
+**Special Events:**
+Missed deadline or low trust brings fines; good handling can reduce penalties.
+
+<!-- print:stop -->
+
+**Description (full):**
 Government agencies that regulate data privacy:
 - State attorneys general (breach notification laws)
 - Federal regulators (healthcare, financial, etc.)
 - International regulators (GDPR if any EU customers)
 - Law enforcement (FBI, Secret Service)
 
-**Behavior:**
+**Behavior (full):**
 - **High Confidence (70%+):** Voluntary cooperation, no penalties
 - **Medium Confidence (40-70%):** Investigation, possible fines
 - **Low Confidence (<40%):** Aggressive investigation, significant fines
 - **Critical (<20%):** Criminal prosecution, company shut down
 
-**What Affects Regulatory Confidence:**
+**What Affects Regulatory Confidence (full):**
 - **Increases Confidence:**
   - Regulatory Notification (ACTION-10): +20%
   - Prompt customer notification: +10%
@@ -113,26 +162,26 @@ Government agencies that regulate data privacy:
   - Similar breach before (poor history): -10%
   - Inadequate response: -15%
 
-**Regulatory Requirements Vary (real-world flavor; the in-game clock is GDPR 72h = end of Turn 8):**
+**Regulatory Requirements Vary (real-world flavor; the in-game clock is GDPR 72h = end of Turn 8) (full):**
 - **GDPR (EU):** Notify supervisory authority within 72 hours; fines up to €20M or 4% of global turnover, whichever is HIGHER
 - **California:** Notify without unreasonable delay; CCPA statutory damages fuel class actions
 - **HIPAA:** Notification within 60 days (healthcare)
 - **Sector-Specific:** Finance, healthcare have stricter rules
 
-**Goal:**
+**Goal (full):**
 - Maintain regulatory confidence above 50%
 - Comply with the Turn-8 notification requirement
 
-**Loss (v2.2 single rule):**
+**Loss (v2.2 single rule) (full):**
 - Regulator trust at 0% = company collapses (immediate loss)
 - Narrative: crippling fines, criminal prosecution, license revoked
 
-**Crisis Actions That Help:**
+**Crisis Actions That Help (full):**
 - ACTION-10 (Regulatory Notification): +20% confidence
 - ACTION-04 (Third-party IR): +15% confidence
 - ACTION-05, ACTION-07 (Remediation): +5-10%
 
-**Special Events:**
+**Special Events (full):**
 - If notification deadline missed: Regulatory Penalty Event
 - If confidence drops too low: Fine Assessment Event
 - If properly handled: Regulatory Cooperation Event (reduced penalties)
@@ -146,19 +195,45 @@ Government agencies that regulate data privacy:
 **Escalation:** Escalates based on company response quality
 
 **Description:**
+Press and social media. Coverage scale depends on the response.
+
+**Behavior:**
+70%+: handled well; 40-70%: neutral reporting; below 40%: slow or cover-up story; below 20%: scandal, CRITICAL.
+
+**What Affects Media Coverage:**
+Up: ACTION-11 +20%; customers notified by end of Turn 5 +15%; CEO owns it +10%; transparency +10%; third-party support +5%. Down: no comment -30%; media finds it first -40%; dodging reporters -25%; defensive reply -20%; repeat breaches -30%.
+
+**Media Impact on Business:**
+Good coverage aids retention; bad coverage drives churn; scandal risks collapse.
+
+**Goal:**
+Keep above 40%. Below 20% is CRITICAL and triggers EVENT-07.
+
+**Loss (v2.2 single rule):**
+0% = immediate loss; company collapses.
+
+**Crisis Actions That Help:**
+ACTION-11 +20%; ACTION-09 +5%; ACTION-12 +5% if credible.
+
+**Special Events:**
+Silence: Media Frenzy. Good response: Positive Coverage. Hiding: Cover-up Narrative.
+
+<!-- print:stop -->
+
+**Description (full):**
 Media outlets, journalists, bloggers, social media. Media decides whether breach is:
 - Small tech story (1 article)
 - Major business news (multiple outlets, days)
 - National news (major outlets, weeks)
 - International scandal (global coverage)
 
-**Behavior:**
+**Behavior (full):**
 - **Positive Coverage (70%+):** "Company handled breach well", trust maintained
 - **Neutral Coverage (40-70%):** Matter-of-fact reporting, some concern
 - **Negative Coverage (<40%):** "Company slow to respond", "Cover-up suspected"
 - **Scandal (<20%):** Major negative coverage, "Company failed customers"
 
-**What Affects Media Coverage:**
+**What Affects Media Coverage (full):**
 - **Positive Factors:**
   - Proactive media statement (ACTION-11): +20%
   - Quick notification (customers notified by end of Turn 5): +15%
@@ -173,26 +248,26 @@ Media outlets, journalists, bloggers, social media. Media decides whether breach
   - Defensive response: -20%
   - Multiple breaches: -30%
 
-**Media Impact on Business:**
+**Media Impact on Business (full):**
 - Positive media → customers stay, suppliers trust company
 - Negative media → customers leave, stock price drops, suppliers question
 - Scandal media → business collapse possible, bankruptcy risk
 
-**Goal:**
+**Goal (full):**
 - Maintain media trust above 40%
 - Frame narrative as "company handled responsibly"
 - Minimize negative coverage (below 20% = CRITICAL warning; triggers EVENT-07)
 
-**Loss (v2.2 single rule):**
+**Loss (v2.2 single rule) (full):**
 - Media trust at 0% = company collapses (immediate loss)
 - Narrative: negligence narrative sticks, stock crash, consumer boycott
 
-**Crisis Actions That Help:**
+**Crisis Actions That Help (full):**
 - ACTION-11 (Media Management): +20% coverage
 - ACTION-09 (Customer Notification): +5% (transparency)
 - ACTION-12 (Board Communication): +5% (if credible)
 
-**Special Events:**
+**Special Events (full):**
 - If company is silent: "Media Frenzy" Event (increased coverage)
 - If company responds well: "Positive Coverage" Event (mitigates damage)
 - If executives hide: "Cover-up Narrative" Event (major damage)
@@ -206,6 +281,32 @@ Media outlets, journalists, bloggers, social media. Media decides whether breach
 **Escalation:** Drops if response is inadequate; may fire CEO
 
 **Description:**
+Directors who authorize spending, judge disclosure, and decide if leaders stay.
+
+**Behavior:**
+70%+: supportive, funds response; 40-70%: questioning; below 40%: may fire CEO; below 20%: CRITICAL.
+
+**What Affects Board Confidence:**
+Up: ACTION-12 +20%; professional response +15%; quick containment +10%; good regulator ties +10%; transparency +5%. Down: no plan -20%; slow response -10%/turn; weak budget -15%; hiding facts -40%; repeat breaches -30%.
+
+**Board Decision Points (v2.2 clock):**
+Turn 3: board meeting, EVENT-04; do ACTION-12 first. Turn 5: shareholder pressure, EVENT-09 if public. Turn 8: final review in scoring.
+
+**Goal:**
+Keep above 50% so spending is approved. Below 20% is CRITICAL.
+
+**Loss (v2.2 single rule):**
+0% = immediate loss; company collapses.
+
+**Crisis Actions That Help:**
+ACTION-12 +20%; ACTION-04 +15%; ACTION-01 and ACTION-07 +5-10%.
+
+**Special Events:**
+Turn 3 meeting is first test. Low trust can remove the CEO and make play harder.
+
+<!-- print:stop -->
+
+**Description (full):**
 Board of directors (and C-level executives if private company). Board must:
 - Fulfill fiduciary duty to shareholders
 - Authorize major spending (crisis response can be very expensive)
@@ -213,13 +314,13 @@ Board of directors (and C-level executives if private company). Board must:
 - Decide on executives' future (fire/retain CEO)
 - Manage shareholder relationships
 
-**Behavior:**
+**Behavior (full):**
 - **High Confidence (70%+):** Board is supportive, authorizes spending, defends executives
 - **Medium Confidence (40-70%):** Board is questioning, scrutinizes spending, considers changes
 - **Low Confidence (<40%):** Board is critical, may fire CEO, considers restructuring
 - **Critical (<20%):** Board votes to remove management, sell company, or file bankruptcy
 
-**What Affects Board Confidence:**
+**What Affects Board Confidence (full):**
 - **Increases Confidence:**
   - Board Notification (ACTION-12): +20%
   - Professional incident response: +15%
@@ -234,7 +335,7 @@ Board of directors (and C-level executives if private company). Board must:
   - Executive hiding information: -40%
   - Multiple breaches: -30%
 
-**Board Decision Points (v2.2 clock):**
+**Board Decision Points (v2.2 clock) (full):**
 - **Turn 3:** Board Meeting (EVENT-04; ACTION-12 should be done before it)
   - Board decides if CEO retains confidence
   - Major spending approvals (forensics, lawyers, PR)
@@ -249,21 +350,21 @@ Board of directors (and C-level executives if private company). Board must:
   - Long-term damage control
   - Leadership changes finalized
 
-**Goal:**
+**Goal (full):**
 - Maintain board confidence above 50%
 - Board authorizes necessary spending
 - Executives retain their positions (below 20% = CRITICAL warning state)
 
-**Loss (v2.2 single rule):**
+**Loss (v2.2 single rule) (full):**
 - Board trust at 0% = company collapses (immediate loss)
 - Narrative: CEO fired, forced sale, bankruptcy filing
 
-**Crisis Actions That Help:**
+**Crisis Actions That Help (full):**
 - ACTION-12 (Board Notification): +20% confidence
 - ACTION-04 (Third-party IR): +15% (shows professional response)
 - ACTION-01, ACTION-07 (Forensics/Rebuild): +5-10%
 
-**Special Events:**
+**Special Events (full):**
 - Turn 3: Board Meeting Event (first assessment)
 - If confidence drops low: "CEO Removed" Event (new CEO, game becomes harder)
 - If well-managed: "Board Confidence Maintained" Event (positive modifier)
@@ -277,6 +378,32 @@ Board of directors (and C-level executives if private company). Board must:
 **Escalation:** Drops if response is chaotic; may resign or sabotage
 
 **Description:**
+CEO, CTO, CFO, CISO, and counsel who run the response.
+
+**Behavior:**
+70%+: focused, decisive; 40-70%: stressed, slower; below 40%: resignations, infighting; below 20%: CRITICAL.
+
+**What Affects Executive Morale:**
+Up: clear plan +15%; consultants +10%; regular updates +5%/turn; board support +10%; containment progress +5%. Down: no plan -20%; chaos -10%/turn; board criticism -15%; media attacks -10%; regulatory fines -15%.
+
+**Executive Departures Risk:**
+Low morale can cause resignations; replacements start weaker.
+
+**Goal:**
+Keep above 50%. Below 30% triggers EVENT-11 and disables the Justification bonus. Below 20% is CRITICAL.
+
+**Loss (v2.2 single rule):**
+0% = immediate loss; company collapses.
+
+**Crisis Actions That Help:**
+Regular communication +5%/turn; professional team +10%; regulatory or customer progress +5%; board confidence +10%.
+
+**Special Events:**
+Low morale: resignation event. High morale: Leadership United bonus. Media attacks: -10%.
+
+<!-- print:stop -->
+
+**Description (full):**
 C-level executives (CEO, CTO, CFO, CISO, General Counsel) who must:
 - Make critical decisions under pressure
 - Coordinate crisis response
@@ -285,13 +412,13 @@ C-level executives (CEO, CTO, CFO, CISO, General Counsel) who must:
 - Ensure company continues operating
 - Manage their own careers/reputations
 
-**Behavior:**
+**Behavior (full):**
 - **High Morale (70%+):** Executives are focused, coordinated, decisive
 - **Medium Morale (40-70%):** Executives are stressed, some disagreements, slower decisions
 - **Low Morale (<40%):** Executives may resign, infighting, poor decisions
 - **Critical (<20%):** Executive exodus, chaos, no leadership
 
-**What Affects Executive Morale:**
+**What Affects Executive Morale (full):**
 - **Increases Morale:**
   - Clear incident response plan: +15%
   - Professional guidance (consultants): +10%
@@ -306,28 +433,28 @@ C-level executives (CEO, CTO, CFO, CISO, General Counsel) who must:
   - Media attacks: -10%
   - Regulatory fines: -15%
 
-**Executive Departures Risk:**
+**Executive Departures Risk (full):**
 - If morale drops too low, key executives resign
 - Each resignation removes their expertise from future decisions
 - Replacement executives are less effective initially
 - Crisis becomes harder to manage
 
-**Goal:**
+**Goal (full):**
 - Maintain executive morale above 50%
 - Prevent key executive resignations (below 30% triggers EVENT-11; below 20% = CRITICAL warning state)
 - While Executive trust is below 30%, the Justification bonus is unavailable (see EVENT-11)
 
-**Loss (v2.2 single rule):**
+**Loss (v2.2 single rule) (full):**
 - Executive trust at 0% = company collapses (immediate loss)
 - Narrative: executive exodus, leadership vacuum, chaos
 
-**Crisis Actions That Help:**
+**Crisis Actions That Help (full):**
 - Regular communication: +5% per turn
 - Professional response team: +10%
 - Regulatory/customer progress: +5%
 - Board confidence: +10%
 
-**Special Events:**
+**Special Events (full):**
 - If morale drops low: "Executive Resignation" Event (key person leaves)
 - If morale stays high: "Leadership United" Event (positive coordination bonus)
 - Media attacks on executives: Morale drop (-10%)

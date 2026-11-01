@@ -464,6 +464,29 @@ Revoke and reset all potentially compromised credentials:
 **Deadline (v2.2):** Recommended by end of **Turn 5**. If not completed by then: Customer trust -10 at the start of each later turn; if never completed in-game: -15 Reputation at final scoring (deferred statutory violation).
 
 **Description:**
+Notify affected customers by email, mail, or phone. Answer their questions.
+
+**Key Details:**
+Breach laws require notice without unreasonable delay. Early notice shows good faith. Notice can cost trust; delay costs more.
+
+**Regulatory Requirements:**
+State what was accessed; recommended actions; contact information; free credit monitoring where required.
+
+**When to Use:**
+Use when customer data was accessed or the law requires notice.
+
+**Risk if Not Done:**
+Regulatory fines and penalties; customers learn elsewhere; lawsuits; trust and reputation fall.
+
+**Regulatory Impact:**
+Many laws require this notice. No notice is a violation with fines. Early notice improves the regulatory position.
+
+**Team Trade-off:**
+10 Budget; 1 turn; usually required by law; affects Customers.
+
+<!-- print:stop -->
+
+**Description (full):**
 Notify customers that their data may have been breached:
 - Determine which customers were affected
 - Prepare notification message
@@ -472,7 +495,7 @@ Notify customers that their data may have been breached:
 - Offer credit monitoring/identity protection if applicable
 - Field customer questions/complaints
 
-**Key Details:**
+**Key Details (full):**
 - Required by breach notification laws ("without unreasonable delay" in California and most U.S. states; GDPR requires notifying individuals without undue delay when risk is high)
 - Can be very expensive if many customers affected
 - Notification can cause loss of customer trust
@@ -480,7 +503,7 @@ Notify customers that their data may have been breached:
 - Delayed notification shows company doesn't care
 - Impacts Customers stakeholder directly
 
-**Regulatory Requirements:**
+**Regulatory Requirements (full):**
 - Most laws require notification "without unreasonable delay"; some states set specific outer limits
 - California: notify without unreasonable delay; CCPA statutory damages fuel class actions
 - Notification must include:
@@ -489,25 +512,25 @@ Notify customers that their data may have been breached:
   - Contact information
   - Free credit monitoring (sometimes)
 
-**When to Use:**
+**When to Use (full):**
 - Customer data was accessed in breach
 - Regulatory requirement to notify
 - Want to rebuild customer trust
 - Transparency is important
 
-**Risk if Not Done:**
+**Risk if Not Done (full):**
 - Regulatory violation (fines, penalties)
 - Customer discovery + lawsuits
 - Loss of customer trust (worse than notification)
 - Reputation damage from cover-up worse than from breach
 
-**Regulatory Impact:**
+**Regulatory Impact (full):**
 - Many states REQUIRE customer notification
 - California law, GDPR, and other state laws all require notification; CCPA statutory damages fuel class actions
 - Without notification = regulatory violation + fines
 - Proactive notification = better regulatory relationship
 
-**Team Trade-off:**
+**Team Trade-off (full):**
 - Moderate cost (10 Budget)
 - Can be done quickly (1 turn)
 - Required by law (usually)
@@ -524,6 +547,29 @@ Notify customers that their data may have been breached:
 **Deadline (v2.2):** Must be completed by end of **Turn 8** (the GDPR 72-hour anchor). Escalating penalty from Turn 6: if not yet completed, Regulator trust -10 at the start of Turns 6, 7, and 8. If never completed in-game: -20 Reputation at final scoring (deferred fine).
 
 **Description:**
+Notify the FBI or Secret Service; state attorney general; sector regulator; DHS if critical infrastructure.
+
+**Key Details:**
+Often required by law. May trigger investigation; can aid recovery; may be needed before public disclosure.
+
+**Regulatory Requirements:**
+GDPR: notify the supervisory authority within 72 hours. Other duties may apply under HIPAA; GLBA; PCI-DSS; DHS/CISA rules.
+
+**When to Use:**
+Use when a duty applies, help is needed, or legal advice says report.
+
+**Risk if Not Done:**
+Violation and penalties; no law enforcement help; looks like a cover-up.
+
+**Regulatory Impact:**
+Self-reporting shows cooperation; may aid recovery and reduce penalties.
+
+**Team Trade-off:**
+8 Budget; usually required; affects Regulators. Coordination continues after this turn.
+
+<!-- print:stop -->
+
+**Description (full):**
 Notify appropriate regulatory agencies:
 - Contact FBI/Secret Service (federal crimes)
 - Contact state attorney general (breach notification)
@@ -531,7 +577,7 @@ Notify appropriate regulatory agencies:
 - Contact DHS (if critical infrastructure)
 - Coordinate with law enforcement
 
-**Key Details:**
+**Key Details (full):**
 - Required by law in many cases (healthcare, financial, etc.)
 - May trigger investigation by law enforcement
 - Can help recover stolen data
@@ -539,33 +585,33 @@ Notify appropriate regulatory agencies:
 - Can delay prosecution (if they're investigating)
 - Required before public disclosure in some cases
 
-**Regulatory Requirements:**
+**Regulatory Requirements (full):**
 - EU data (GDPR): Must notify the supervisory authority within 72 hours; fines up to €20M or 4% of global turnover, whichever is HIGHER (narrative-only figure)
 - Healthcare (HIPAA): Must report to HHS Office for Civil Rights
 - Financial (GLBA/FFIEC): Must report to banking regulators
 - Payment cards (PCI-DSS): Must report to card networks
 - Critical infrastructure: Must report to DHS/CISA
 
-**When to Use:**
+**When to Use (full):**
 - Data breach triggers regulatory requirement
 - Want law enforcement assistance
 - Want to establish good faith investigation
 - Legal team recommends it
 
-**Risk if Not Done:**
+**Risk if Not Done (full):**
 - Regulatory violation if required
 - Law enforcement cannot assist
 - Company appears to be hiding breach
 - Regulators may impose penalties
 
-**Regulatory Impact:**
+**Regulatory Impact (full):**
 - Required in many cases (legal obligation)
 - Shows cooperation with authorities
 - May help recover stolen data
 - Better regulatory relationship
 - May reduce penalties (self-reporting)
 
-**Team Trade-off:**
+**Team Trade-off (full):**
 - Moderate cost (8 Budget)
 - Ongoing (involves multiple turns of coordination)
 - Required by law (usually)

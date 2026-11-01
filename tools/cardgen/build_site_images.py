@@ -37,17 +37,21 @@ def with_shadow(img, angle):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
 
-    ir = parse_file(ROOT / "cards/incident-response/core-deck/threat-defense-cards.md")
-    inv = [c for c in parse_file(ROOT / "cards/forensics/core-deck/investigation-cards.md",
-                                 "Investigation Card") if c["is_card"]]
-    evt = [c for c in parse_file(ROOT / "cards/network-building/standalone/operational-event-cards.md",
-                                 "Event Card") if c["is_card"]]
+    def by_id(cards, card_id):
+        return next(c for c in cards if c["id"] == card_id and c["is_card"])
+
+    threats = parse_file(ROOT / "cards/incident-response/core-deck/threat-defense-cards.md")
+    defenses = parse_file(ROOT / "cards/hardening/core-deck/defense-cards.md", "Defense Card")
+    inv = parse_file(ROOT / "cards/forensics/core-deck/investigation-cards.md",
+                     "Investigation Card")
+    evt = parse_file(ROOT / "cards/network-building/standalone/operational-event-cards.md",
+                     "Event Card")
     cards = [
         back_for("Threat Card"),
-        render_face(ir[0], "Incident Response"),          # T-01, red
-        render_face(ir[12], "Incident Response"),         # D-01, blue
-        render_face(evt[4], "Network Building"),          # EVT-05, purple + art
-        render_face(inv[0], "Forensics"),                 # DISK-01, teal
+        render_face(by_id(threats, "T-01"), "Incident Response"),
+        render_face(by_id(defenses, "D-01"), "Incident Response"),
+        render_face(by_id(evt, "EVT-05"), "Network Building"),
+        render_face(by_id(inv, "DISK-01"), "Forensics"),
     ]
     angles = [-11, -5.5, 0, 5.5, 11]
     scale_w = 330

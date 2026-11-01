@@ -1,5 +1,10 @@
 # Docsify Setup - Status & Summary
 
+> **Superseded (2026-10):** Docsify now lives in `docs.html` (the root
+> `index.html` is the landing page), its assets are vendored under
+> `assets/vendor/docsify/`, and `basePath` was removed for the custom
+> domain. This file records the original 2025 setup. See `AUDIT.md`.
+
 **Status:** ✅ Complete and Ready for GitHub Pages Deployment
 
 **Date:** October 23, 2025

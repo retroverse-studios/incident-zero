@@ -53,6 +53,8 @@ MODULES = {
             "docs/rules/module-incident-response.md",
             "docs/standalone-games/incident-response.md",
             "cards/incident-response/core-deck/threat-defense-cards.md",
+            # shared defense deck (D-01..D-24): canonical source, also in the hardening bundle
+            "cards/hardening/core-deck/defense-cards.md",
             "cards/incident-response/expansion-deck/advanced-threats.md",
             "cards/incident-response/expansion-deck/advanced-defenses.md",
         ],
@@ -175,6 +177,8 @@ def main() -> None:
     for spec in MODULES.values():
         all_files += spec["files"]
     all_files += TRACKERS + [COMPLETE_EXTRAS[3]]
+    # shared files (the canonical defense deck appears in two modules)
+    all_files = list(dict.fromkeys(all_files))
     build("complete", "Complete Game (All 6 Modules)", all_files)
 
 

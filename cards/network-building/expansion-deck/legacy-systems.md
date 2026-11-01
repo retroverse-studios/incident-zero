@@ -26,9 +26,34 @@
 **Supported Operating System:** Mainframe OS (z/OS, VSE, VM), Not patchable
 
 **Description:**
+Business-critical mainframe, often 20-30+ years old, running custom COBOL applications. Perimeter security model trusts internal traffic. Replacement costs $5M-100M+; few experts remain.
+
+**Key Concerns:**
+- No patches (vendor EOL); known CVEs stay open
+- Unencrypted protocols; weak authentication
+- Access control predates modern standards
+- Holds the organization's critical data
+- Business depends on it; replacement takes years
+
+**Defense Strategy (Cannot Fix, Must Isolate):**
+- Restricted segment, minimal connectivity
+- Segmentation and firewall required: only authorized systems, specific ports
+- No direct user access; use a secure application tier
+- SIEM required: monitor all connections; central immutable logs
+- No internet or cloud connection
+- Assume breach; defend everything else
+
+**Incident Response Impact:**
+- Compromise can take the whole organization; may be immediate game-loss
+- Legacy authentication lets an attacker move freely
+- Prime exfiltration target
+
+<!-- print:stop -->
+
+**Description (full):**
 Large centralized mainframe computer running business-critical applications. Banks, insurance companies, government agencies, and utilities often depend on mainframes for core operations. Mainframes are designed for availability and stability, but security model is outdated (predates internet security concerns).
 
-**Key Characteristics:**
+**Key Characteristics (full):**
 - **Age:** Often 20-30+ years old
 - **Software:** Custom applications written in COBOL or other legacy languages
 - **Security:** Perimeter security model (assume all internal traffic is trusted)
@@ -36,7 +61,7 @@ Large centralized mainframe computer running business-critical applications. Ban
 - **Vendor Support:** Vendor may no longer exist; in-house expertise critical
 - **Cost of Replacement:** $5M-100M+ (impossible to replace)
 
-**Key Concerns:**
+**Key Concerns (full):**
 - No regular security patches available (vendor EOL)
 - Known CVEs published but cannot be patched
 - Legacy protocols (unencrypted connections, weak authentication)
@@ -45,7 +70,7 @@ Large centralized mainframe computer running business-critical applications. Ban
 - Often contains entire organization's critical data
 - Business process depends on it (replacement would take years)
 
-**Defense Strategy (Cannot Fix, Must Isolate):**
+**Defense Strategy (Cannot Fix, Must Isolate) (full):**
 - **Network Isolation:** Mainframe in restricted segment, minimal connectivity
 - **Firewall Rules:** Only authorized systems can connect to specific ports
 - **Monitoring:** SIEM must monitor all mainframe connections (detect anomalies)
@@ -53,14 +78,14 @@ Large centralized mainframe computer running business-critical applications. Ban
 - **No Direct User Access:** Users should not directly access mainframe (access via secure application tier)
 - **Log Aggregation:** All mainframe activities logged centrally (immutable audit trail)
 
-**Network Interactions:**
+**Network Interactions (full):**
 - **Requires:** Firewall rules isolating mainframe
 - **Requires:** Network Segmentation to restrict access
 - **Requires:** SIEM monitoring for anomaly detection
 - **Incompatible with:** Direct internet access (perimeter firewall only)
 - **Incompatible with:** Cloud integration (data residency and connectivity issues)
 
-**Incident Response Impact:**
+**Incident Response Impact (full):**
 - If mainframe is compromised, entire organization may be compromised
 - Mainframe compromise may be immediate game-loss in Incident Response
 - Legacy authentication means attacker can move freely once inside
@@ -82,6 +107,31 @@ Large centralized mainframe computer running business-critical applications. Ban
 **Operating System:** Windows Server 2008/2012, or older Linux, or proprietary OS
 
 **Description:**
+Unmaintained mission-critical application (accounting, ERP, claims, manufacturing or legal), often 10-20 years old. Vendor gone or support ended; replacement costs $500K-$5M+; few people understand the code.
+
+**Key Concerns:**
+- Possible hardcoded credentials; plaintext passwords
+- Unencrypted database connections
+- Pre-2005 flaws such as SQL injection
+- Little or no audit logging
+- OS patches or upgrades may break it
+- Security testing tools may break it
+
+**Defense Strategy (Isolate and Monitor):**
+- Isolate application (SRV-06 or custom server) and database in restricted segments
+- Firewall: only users who need it get access
+- Never expose to internet; not cloud-hosted
+- SIEM logs and monitors all access
+- Assume SQL injection; encrypt and access-control the database
+
+**Incident Response Impact:**
+- Flaws can enable lateral movement
+- Database compromise exposes sensitive business data
+- Logs may be missing; source code may be extracted
+
+<!-- print:stop -->
+
+**Description (full):**
 Specialized business application written by external vendor or in-house team that is no longer maintained. Application may be:
 - Accounting system (custom financial software)
 - Manufacturing control system (production scheduling)
@@ -95,7 +145,7 @@ The application is mission-critical but:
 - Business process deeply embedded in application (replacement would require major restructuring)
 - Knowledge of application is scarce (original developers left, documentation poor)
 
-**Key Characteristics:**
+**Key Characteristics (full):**
 - **Age:** Often 10-20 years old
 - **Language:** Written in outdated languages (Visual Basic 6, old Java, COBOL)
 - **Vendor:** Vendor may no longer exist; purchased "as-is"
@@ -104,7 +154,7 @@ The application is mission-critical but:
 - **Database:** Proprietary or very old database (SQL Server 2005, Oracle 10g, etc.)
 - **Integration:** Deeply integrated into business workflow
 
-**Key Concerns:**
+**Key Concerns (full):**
 - Application may contain hardcoded credentials
 - Application may store passwords in plaintext
 - Application may use unencrypted connections to database
@@ -114,7 +164,7 @@ The application is mission-critical but:
 - Patches to operating system may be incompatible with application
 - Security testing tools may break application
 
-**Defense Strategy (Isolate and Monitor):**
+**Defense Strategy (Isolate and Monitor) (full):**
 - **Application Server Isolation:** Application in restricted segment
 - **Database Isolation:** Application database encrypted and access-controlled
 - **Network Firewall:** Only users/systems needing application can access it
@@ -123,14 +173,14 @@ The application is mission-critical but:
 - **Assumption:** Assume application has SQL injection or similar vulnerabilities; defend database
 - **Access Control:** Limit who can use application (risk vs. benefit analysis)
 
-**Network Interactions:**
+**Network Interactions (full):**
 - **Requires:** Application Server (SRV-06 or custom server)
 - **Requires:** Database Server isolated from other systems
 - **Requires:** Firewall rules limiting access
 - **Requires:** SIEM monitoring application access
 - **Incompatible with:** Cloud hosting (licensing, data residency issues)
 
-**Incident Response Impact:**
+**Incident Response Impact (full):**
 - Custom application vulnerability could be exploited for lateral movement
 - Application database compromise exposes sensitive business data
 - Application logs may be missing or inaccessible
@@ -153,6 +203,31 @@ The application is mission-critical but:
 **Operating System:** Proprietary Industrial OS, real-time OS, or very old Linux
 
 **Description:**
+Controls physical machinery or critical infrastructure in real time (milliseconds). Built for 99.99%+ availability, not security: no authentication, no encryption. Downtime costs $10K-$1M+ per minute.
+
+**Key Concerns (from IT Perspective):**
+- Cannot be patched
+- Cannot tolerate EDR/antivirus, intrusion detection or encryption (latency)
+- Insecure legacy protocols (Modbus, Profibus, DNP3)
+- Corporate-network links expose it
+- Compromise can affect physical safety
+
+**Defense Strategy (Strict Isolation):**
+- Keep air-gapped from corporate network; any link is a unidirectional gateway (data out only)
+- No workstation internet; no cloud; no traditional IT security tools on ICS
+- Locked room; authorized engineers only
+- ICS-specific monitoring, not traditional SIEM
+- Availability first; test all changes extensively
+
+**Incident Response Impact:**
+- Physical safety outranks data protection
+- Compromise can shut down production
+- Investigation needs ICS specialists
+- Forensics must not disrupt safe operation
+
+<!-- print:stop -->
+
+**Description (full):**
 Specialized system that controls physical machinery, manufacturing processes, power generation, utilities, or other critical infrastructure. Examples:
 - Manufacturing: Assembly line control, robotic systems
 - Utilities: Power distribution, water treatment, smart grid
@@ -161,7 +236,7 @@ Specialized system that controls physical machinery, manufacturing processes, po
 
 Industrial Control Systems (ICS) are purpose-built for reliability and real-time control, not information security. They predate cybersecurity concerns.
 
-**Key Characteristics:**
+**Key Characteristics (full):**
 - **Purpose:** Controls physical machinery or critical infrastructure
 - **Real-time:** Must respond in milliseconds (cannot tolerate latency)
 - **Reliability:** Designed for 99.99%+ availability
@@ -171,7 +246,7 @@ Industrial Control Systems (ICS) are purpose-built for reliability and real-time
 - **Cost of Downtime:** $10K-$1M+ per minute of downtime
 - **Lifecycle:** 10-30 year lifespan (different than IT systems)
 
-**Key Concerns (from IT Perspective):**
+**Key Concerns (from IT Perspective) (full):**
 - Cannot be patched (real-time systems cannot tolerate OS updates)
 - Cannot tolerate intrusion detection (latency would affect operations)
 - Cannot install EDR/antivirus (would slow down real-time responses)
@@ -187,7 +262,7 @@ Industrial Control Systems (ICS) are purpose-built for reliability and real-time
 - IT security tools and practices may break ICS
 - ICS changes must be tested extensively (downtime is unacceptable)
 
-**Defense Strategy (Strict Isolation):**
+**Defense Strategy (Strict Isolation) (full):**
 - **Never Connect to Corporate Network:** ICS should remain air-gapped
 - **If Connection Required:** Use unidirectional gateway (ICS can send data out, nothing comes in)
 - **Network Segmentation:** ICS in completely isolated segment from corporate systems
@@ -196,14 +271,14 @@ Industrial Control Systems (ICS) are purpose-built for reliability and real-time
 - **Monitoring:** Use ICS-specific monitoring tools (not traditional SIEM)
 - **Assumption:** Assume ICS network will be compromised; focus on preventing spread to corporate
 
-**Network Interactions:**
+**Network Interactions (full):**
 - **Isolation:** Complete separation from corporate network (air-gapped preferred)
 - **If Bridge Required:** Unidirectional gateway (one-way data flow)
 - **Incompatible with:** Corporate firewall (ICS cannot tolerate intrusion detection latency)
 - **Incompatible with:** EDR/Antivirus (would slow down real-time control)
 - **Incompatible with:** Cloud integration (real-time latency requirements)
 
-**Incident Response Impact:**
+**Incident Response Impact (full):**
 - ICS compromise may cause physical safety issues (priority = physical safety over data)
 - ICS compromise may cause production shutdown (significant financial impact)
 - ICS security investigation requires specialized expertise (not standard IT)
@@ -227,6 +302,30 @@ Industrial Control Systems (ICS) are purpose-built for reliability and real-time
 **Operating System Examples:** Windows XP, Windows Server 2003, old Linux kernels, custom UNIX variants
 
 **Description:**
+Unsupported OS with no vendor patches; public exploit code exists for its known vulnerabilities. An OS upgrade would break dependent applications, and replacing them is prohibitively costly.
+
+**Key Concerns:**
+- Every known vulnerability is exploitable with public tools
+- Malware and ransomware target EOL systems
+- Modern antivirus/EDR and encryption often cannot run
+- Easy staging point for lateral movement
+
+**Defense Strategy (Assume Compromise, Isolate):**
+- Assume compromise; isolated segment, minimal connectivity
+- Strict default-deny firewall; block movement to other systems
+- Store no sensitive data on it; no cloud access; air-gap if possible
+- Close SIEM monitoring; restricted physical access
+- Replacement timeline required
+
+**Incident Response Impact:**
+- Likely first target and entry point
+- Used to stage attacks on hardened systems
+- Compromise may be inevitable
+- Modern forensics tools may not support it
+
+<!-- print:stop -->
+
+**Description (full):**
 Systems running operating systems that are no longer supported by vendor or open-source community. Vendor has stopped releasing security patches. Public exploit code for known vulnerabilities exists and is freely available.
 
 **Examples:**
@@ -236,7 +335,7 @@ Systems running operating systems that are no longer supported by vendor or open
 - Solaris 8/9 (Sun Microsystems EOL)
 - Other commercial UNIX variants EOL decades ago
 
-**Key Characteristics:**
+**Key Characteristics (full):**
 - **Support:** No security patches from vendor
 - **Exploits:** All known vulnerabilities are published (no zero-days)
 - **Tools:** Modern security tools often don't run on EOL OS
@@ -244,7 +343,7 @@ Systems running operating systems that are no longer supported by vendor or open
 - **Patching OS:** OS upgrade would break dependent applications
 - **Cost of Replacement:** Application replacement cost makes OS upgrade prohibitive
 
-**Key Concerns:**
+**Key Concerns (full):**
 - All known vulnerabilities can be exploited (no patches)
 - Public exploits readily available (trivial for attacker)
 - Modern malware often targets these systems (profitable attacks)
@@ -253,7 +352,7 @@ Systems running operating systems that are no longer supported by vendor or open
 - System cannot use modern encryption protocols
 - System is prone to exploitation for lateral movement into modern systems
 
-**Defense Strategy (Assume Compromise, Isolate):**
+**Defense Strategy (Assume Compromise, Isolate) (full):**
 - **Assumption:** Assume EOL system will be compromised (all vulnerabilities are public)
 - **Network Isolation:** EOL system in restricted segment, minimal connectivity
 - **Firewall Rules:** Only necessary traffic to/from EOL system
@@ -263,14 +362,14 @@ Systems running operating systems that are no longer supported by vendor or open
 - **Replacement Planning:** Have timeline to replace/upgrade EOL system
 - **Physical Security:** Restrict physical access to EOL system
 
-**Network Interactions:**
+**Network Interactions (full):**
 - **Isolation:** EOL system in isolated segment
 - **Firewall:** Strict firewall rules (default deny)
 - **Monitoring:** SIEM alerts on any unusual EOL system activity
 - **No Cloud Access:** EOL system does not connect to cloud systems
 - **Air-gapped Preferred:** If possible, keep EOL system air-gapped
 
-**Incident Response Impact:**
+**Incident Response Impact (full):**
 - EOL system compromise may be inevitable (all vulnerabilities public)
 - Attacker will target EOL system as entry point (easier than hardened systems)
 - EOL system may be used as staging point for attacks on hardened systems

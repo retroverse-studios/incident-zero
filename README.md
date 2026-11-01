@@ -93,7 +93,7 @@ incident-zero/
 ├── cards/
 │   ├── incident-response/            # Incident Response cards
 │   │   ├── core-deck/
-│   │   │   └── threat-defense-cards.md    # 12 threat cards + 24 defense cards
+│   │   │   └── threat-defense-cards.md    # 12 threat cards (defenses: hardening/core-deck/defense-cards.md)
 │   │   └── expansion-deck/
 │   │       ├── advanced-threats.md        # 8 modern threat cards
 │   │       └── advanced-defenses.md       # Advanced defense cards

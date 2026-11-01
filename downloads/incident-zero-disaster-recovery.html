@@ -379,7 +379,7 @@ a { color: #0b5394; }
 - <strong>Tier:</strong> BASIC (10 Budget), ADVANCED (15 Budget), or ELITE (25 Budget)
 - <strong>Description:</strong> What the defense does and when it applies</p>
 <p><strong>Deck Composition:</strong>
-- <strong>24 Base Defense Cards</strong> (see cards/incident-response/core-deck/threat-defense-cards.md)
+- <strong>24 Base Defense Cards</strong> (see cards/hardening/core-deck/defense-cards.md, the shared canonical deck)
 - <strong>19 Expansion Defenses</strong> (see cards/incident-response/expansion-deck/advanced-defenses.md)</p>
 <p><strong>Examples:</strong>
 - BASIC: Email Authentication Setup, User Security Training, Firewall Rules (10 Budget)
@@ -2587,6 +2587,22 @@ Revoke and reset all potentially compromised credentials:
 <strong>Duration:</strong> 1 turn (but affects later turns)
 <strong>Deadline (v2.2):</strong> Recommended by end of <strong>Turn 5</strong>. If not completed by then: Customer trust -10 at the start of each later turn; if never completed in-game: -15 Reputation at final scoring (deferred statutory violation).</p>
 <p><strong>Description:</strong>
+Notify affected customers by email, mail, or phone. Answer their questions.</p>
+<p><strong>Key Details:</strong>
+Breach laws require notice without unreasonable delay. Early notice shows good faith. Notice can cost trust; delay costs more.</p>
+<p><strong>Regulatory Requirements:</strong>
+State what was accessed; recommended actions; contact information; free credit monitoring where required.</p>
+<p><strong>When to Use:</strong>
+Use when customer data was accessed or the law requires notice.</p>
+<p><strong>Risk if Not Done:</strong>
+Regulatory fines and penalties; customers learn elsewhere; lawsuits; trust and reputation fall.</p>
+<p><strong>Regulatory Impact:</strong>
+Many laws require this notice. No notice is a violation with fines. Early notice improves the regulatory position.</p>
+<p><strong>Team Trade-off:</strong>
+10 Budget; 1 turn; usually required by law; affects Customers.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Notify customers that their data may have been breached:
 - Determine which customers were affected
 - Prepare notification message
@@ -2594,14 +2610,14 @@ Notify customers that their data may have been breached:
 - Provide information about what was accessed
 - Offer credit monitoring/identity protection if applicable
 - Field customer questions/complaints</p>
-<p><strong>Key Details:</strong>
+<p><strong>Key Details (full):</strong>
 - Required by breach notification laws ("without unreasonable delay" in California and most U.S. states; GDPR requires notifying individuals without undue delay when risk is high)
 - Can be very expensive if many customers affected
 - Notification can cause loss of customer trust
 - Early notification shows good faith
 - Delayed notification shows company doesn't care
 - Impacts Customers stakeholder directly</p>
-<p><strong>Regulatory Requirements:</strong>
+<p><strong>Regulatory Requirements (full):</strong>
 - Most laws require notification "without unreasonable delay"; some states set specific outer limits
 - California: notify without unreasonable delay; CCPA statutory damages fuel class actions
 - Notification must include:
@@ -2609,22 +2625,22 @@ Notify customers that their data may have been breached:
   - Recommended actions
   - Contact information
   - Free credit monitoring (sometimes)</p>
-<p><strong>When to Use:</strong>
+<p><strong>When to Use (full):</strong>
 - Customer data was accessed in breach
 - Regulatory requirement to notify
 - Want to rebuild customer trust
 - Transparency is important</p>
-<p><strong>Risk if Not Done:</strong>
+<p><strong>Risk if Not Done (full):</strong>
 - Regulatory violation (fines, penalties)
 - Customer discovery + lawsuits
 - Loss of customer trust (worse than notification)
 - Reputation damage from cover-up worse than from breach</p>
-<p><strong>Regulatory Impact:</strong>
+<p><strong>Regulatory Impact (full):</strong>
 - Many states REQUIRE customer notification
 - California law, GDPR, and other state laws all require notification; CCPA statutory damages fuel class actions
 - Without notification = regulatory violation + fines
 - Proactive notification = better regulatory relationship</p>
-<p><strong>Team Trade-off:</strong>
+<p><strong>Team Trade-off (full):</strong>
 - Moderate cost (10 Budget)
 - Can be done quickly (1 turn)
 - Required by law (usually)
@@ -2638,42 +2654,58 @@ Notify customers that their data may have been breached:
 <strong>Duration:</strong> 1 turn (but ongoing for months)
 <strong>Deadline (v2.2):</strong> Must be completed by end of <strong>Turn 8</strong> (the GDPR 72-hour anchor). Escalating penalty from Turn 6: if not yet completed, Regulator trust -10 at the start of Turns 6, 7, and 8. If never completed in-game: -20 Reputation at final scoring (deferred fine).</p>
 <p><strong>Description:</strong>
+Notify the FBI or Secret Service; state attorney general; sector regulator; DHS if critical infrastructure.</p>
+<p><strong>Key Details:</strong>
+Often required by law. May trigger investigation; can aid recovery; may be needed before public disclosure.</p>
+<p><strong>Regulatory Requirements:</strong>
+GDPR: notify the supervisory authority within 72 hours. Other duties may apply under HIPAA; GLBA; PCI-DSS; DHS/CISA rules.</p>
+<p><strong>When to Use:</strong>
+Use when a duty applies, help is needed, or legal advice says report.</p>
+<p><strong>Risk if Not Done:</strong>
+Violation and penalties; no law enforcement help; looks like a cover-up.</p>
+<p><strong>Regulatory Impact:</strong>
+Self-reporting shows cooperation; may aid recovery and reduce penalties.</p>
+<p><strong>Team Trade-off:</strong>
+8 Budget; usually required; affects Regulators. Coordination continues after this turn.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Notify appropriate regulatory agencies:
 - Contact FBI/Secret Service (federal crimes)
 - Contact state attorney general (breach notification)
 - Contact relevant sector regulator (HHS for healthcare, OCC for banking, etc.)
 - Contact DHS (if critical infrastructure)
 - Coordinate with law enforcement</p>
-<p><strong>Key Details:</strong>
+<p><strong>Key Details (full):</strong>
 - Required by law in many cases (healthcare, financial, etc.)
 - May trigger investigation by law enforcement
 - Can help recover stolen data
 - Provides some legal protection
 - Can delay prosecution (if they're investigating)
 - Required before public disclosure in some cases</p>
-<p><strong>Regulatory Requirements:</strong>
+<p><strong>Regulatory Requirements (full):</strong>
 - EU data (GDPR): Must notify the supervisory authority within 72 hours; fines up to €20M or 4% of global turnover, whichever is HIGHER (narrative-only figure)
 - Healthcare (HIPAA): Must report to HHS Office for Civil Rights
 - Financial (GLBA/FFIEC): Must report to banking regulators
 - Payment cards (PCI-DSS): Must report to card networks
 - Critical infrastructure: Must report to DHS/CISA</p>
-<p><strong>When to Use:</strong>
+<p><strong>When to Use (full):</strong>
 - Data breach triggers regulatory requirement
 - Want law enforcement assistance
 - Want to establish good faith investigation
 - Legal team recommends it</p>
-<p><strong>Risk if Not Done:</strong>
+<p><strong>Risk if Not Done (full):</strong>
 - Regulatory violation if required
 - Law enforcement cannot assist
 - Company appears to be hiding breach
 - Regulators may impose penalties</p>
-<p><strong>Regulatory Impact:</strong>
+<p><strong>Regulatory Impact (full):</strong>
 - Required in many cases (legal obligation)
 - Shows cooperation with authorities
 - May help recover stolen data
 - Better regulatory relationship
 - May reduce penalties (self-reporting)</p>
-<p><strong>Team Trade-off:</strong>
+<p><strong>Team Trade-off (full):</strong>
 - Moderate cost (8 Budget)
 - Ongoing (involves multiple turns of coordination)
 - Required by law (usually)
@@ -3441,18 +3473,34 @@ A key executive (CISO, CTO, General Counsel, or CFO) resigns mid-crisis, citing 
 <strong>Trust Meter:</strong> Starts at 50%
 <strong>Decay (v2.2):</strong> From Turn 3 onward, if the team has completed no Communication-category action (the free Holding Statement counts), Customer trust -10 at the start of each turn. This does not stack with the Turn-5 notification penalty (EVENT-03) — apply one, not both, per turn. Below 20% = CRITICAL warning state (may trigger EVENT-05).</p>
 <p><strong>Description:</strong>
+Customers whose data was breached.</p>
+<p><strong>Behavior:</strong>
+70%+: stay; 40-70%: some leave; below 40%: exodus, lawsuits; below 20%: CRITICAL.</p>
+<p><strong>What Affects Trust:</strong>
+Up: ACTION-09 +15%; patch statement +5%; credit monitoring +10%; investigating +5%/turn. Down: no communication -10%/turn; media first -20%; delay -5%/turn; second breach -30%; no comment -15%.</p>
+<p><strong>Goal:</strong>
+Keep above 50% for Reputation.</p>
+<p><strong>Loss (v2.2 single rule):</strong>
+0% = immediate loss; company collapses.</p>
+<p><strong>Crisis Actions That Help:</strong>
+ACTION-09 +15%; ACTION-11 +10%; remediation +2-5%.</p>
+<p><strong>Special Events:</strong>
+Low trust: class action risk. Media coverage affects trust.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 The customers whose data was breached. They want to know:
 - What data was accessed
 - Whether it was encrypted
 - What they should do (change password, watch credit)
 - Whether the company is protecting them
 - Whether to switch providers</p>
-<p><strong>Behavior:</strong>
+<p><strong>Behavior (full):</strong>
 - <strong>High Trust (70%+):</strong> Continue using service, minor PR impact
 - <strong>Medium Trust (40-70%):</strong> Some customer loss, but company is "handling it"
 - <strong>Low Trust (&lt;40%):</strong> Customer exodus, lawsuits, regulatory investigation
 - <strong>Critical (&lt;20%):</strong> Mass churn, bankruptcy risk, acquisition/collapse</p>
-<p><strong>What Affects Trust:</strong>
+<p><strong>What Affects Trust (full):</strong>
 - <strong>Increases Trust:</strong>
   - Customer Notification (ACTION-09): +15%
   - Public statement about patch/fix: +5%
@@ -3466,16 +3514,16 @@ The customers whose data was breached. They want to know:
 <li>Second breach during response: -30%</li>
 <li>"No comment" from company: -15%</li>
 </ul>
-<p><strong>Goal:</strong>
+<p><strong>Goal (full):</strong>
 - Ideally maintain above 50% for a positive outcome (trust feeds the final Reputation computation)</p>
-<p><strong>Loss (v2.2 single rule):</strong>
+<p><strong>Loss (v2.2 single rule) (full):</strong>
 - Customer trust at 0% = company collapses (immediate loss)
 - Narrative: mass churn, lawsuits, bankruptcy/acquisition</p>
-<p><strong>Crisis Actions That Help:</strong>
+<p><strong>Crisis Actions That Help (full):</strong>
 - ACTION-09 (Customer Notification): +15% trust
 - ACTION-11 (Media Management): +10% trust
 - Any remediation action that shows progress: +2-5%</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - If trust drops too low, class action lawsuit filed (see Event Cards)
 - If trust stays high, customer retention and recovery possible
 - Media coverage affects customer trust (see Stakeholder: Media)</p>
@@ -3486,17 +3534,35 @@ The customers whose data was breached. They want to know:
 <strong>Trust Meter:</strong> Starts at 60%
 <strong>Escalation (v2.2):</strong> If ACTION-10 is not completed, Regulator trust -10 at the start of each turn from Turn 6 (see EVENT-02). Below 20% = CRITICAL warning state (triggers EVENT-06 Regulatory Fine).</p>
 <p><strong>Description:</strong>
+Privacy regulators and law enforcement; state, federal, sector, GDPR.</p>
+<p><strong>Behavior:</strong>
+70%+: no penalties; 40-70%: possible fines; below 40%: major fines; below 20%: CRITICAL.</p>
+<p><strong>What Affects Regulatory Confidence:</strong>
+Up: ACTION-10 +20%; prompt customer notice +10%; ACTION-04 +15%; forensics +10%; remediation +5%. Down: un-notified Turns 6-8 -10%/turn; no investigation -20%; hiding breach -50%; prior breach -10%; inadequate response -15%.</p>
+<p><strong>Regulatory Requirements:</strong>
+In game, use the GDPR 72h clock, end of Turn 8. Other jurisdiction detail is flavor only.</p>
+<p><strong>Goal:</strong>
+Keep above 50%; meet the Turn 8 deadline.</p>
+<p><strong>Loss (v2.2 single rule):</strong>
+0% = immediate loss; company collapses.</p>
+<p><strong>Crisis Actions That Help:</strong>
+ACTION-10 +20%; ACTION-04 +15%; ACTION-05 and ACTION-07 +5-10%.</p>
+<p><strong>Special Events:</strong>
+Missed deadline or low trust brings fines; good handling can reduce penalties.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Government agencies that regulate data privacy:
 - State attorneys general (breach notification laws)
 - Federal regulators (healthcare, financial, etc.)
 - International regulators (GDPR if any EU customers)
 - Law enforcement (FBI, Secret Service)</p>
-<p><strong>Behavior:</strong>
+<p><strong>Behavior (full):</strong>
 - <strong>High Confidence (70%+):</strong> Voluntary cooperation, no penalties
 - <strong>Medium Confidence (40-70%):</strong> Investigation, possible fines
 - <strong>Low Confidence (&lt;40%):</strong> Aggressive investigation, significant fines
 - <strong>Critical (&lt;20%):</strong> Criminal prosecution, company shut down</p>
-<p><strong>What Affects Regulatory Confidence:</strong>
+<p><strong>What Affects Regulatory Confidence (full):</strong>
 - <strong>Increases Confidence:</strong>
   - Regulatory Notification (ACTION-10): +20%
   - Prompt customer notification: +10%
@@ -3511,22 +3577,22 @@ Government agencies that regulate data privacy:
 <li>Similar breach before (poor history): -10%</li>
 <li>Inadequate response: -15%</li>
 </ul>
-<p><strong>Regulatory Requirements Vary (real-world flavor; the in-game clock is GDPR 72h = end of Turn 8):</strong>
+<p><strong>Regulatory Requirements Vary (real-world flavor; the in-game clock is GDPR 72h = end of Turn 8) (full):</strong>
 - <strong>GDPR (EU):</strong> Notify supervisory authority within 72 hours; fines up to €20M or 4% of global turnover, whichever is HIGHER
 - <strong>California:</strong> Notify without unreasonable delay; CCPA statutory damages fuel class actions
 - <strong>HIPAA:</strong> Notification within 60 days (healthcare)
 - <strong>Sector-Specific:</strong> Finance, healthcare have stricter rules</p>
-<p><strong>Goal:</strong>
+<p><strong>Goal (full):</strong>
 - Maintain regulatory confidence above 50%
 - Comply with the Turn-8 notification requirement</p>
-<p><strong>Loss (v2.2 single rule):</strong>
+<p><strong>Loss (v2.2 single rule) (full):</strong>
 - Regulator trust at 0% = company collapses (immediate loss)
 - Narrative: crippling fines, criminal prosecution, license revoked</p>
-<p><strong>Crisis Actions That Help:</strong>
+<p><strong>Crisis Actions That Help (full):</strong>
 - ACTION-10 (Regulatory Notification): +20% confidence
 - ACTION-04 (Third-party IR): +15% confidence
 - ACTION-05, ACTION-07 (Remediation): +5-10%</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - If notification deadline missed: Regulatory Penalty Event
 - If confidence drops too low: Fine Assessment Event
 - If properly handled: Regulatory Cooperation Event (reduced penalties)</p>
@@ -3537,17 +3603,35 @@ Government agencies that regulate data privacy:
 <strong>Trust Meter:</strong> Starts at 40% (media is naturally skeptical)
 <strong>Escalation:</strong> Escalates based on company response quality</p>
 <p><strong>Description:</strong>
+Press and social media. Coverage scale depends on the response.</p>
+<p><strong>Behavior:</strong>
+70%+: handled well; 40-70%: neutral reporting; below 40%: slow or cover-up story; below 20%: scandal, CRITICAL.</p>
+<p><strong>What Affects Media Coverage:</strong>
+Up: ACTION-11 +20%; customers notified by end of Turn 5 +15%; CEO owns it +10%; transparency +10%; third-party support +5%. Down: no comment -30%; media finds it first -40%; dodging reporters -25%; defensive reply -20%; repeat breaches -30%.</p>
+<p><strong>Media Impact on Business:</strong>
+Good coverage aids retention; bad coverage drives churn; scandal risks collapse.</p>
+<p><strong>Goal:</strong>
+Keep above 40%. Below 20% is CRITICAL and triggers EVENT-07.</p>
+<p><strong>Loss (v2.2 single rule):</strong>
+0% = immediate loss; company collapses.</p>
+<p><strong>Crisis Actions That Help:</strong>
+ACTION-11 +20%; ACTION-09 +5%; ACTION-12 +5% if credible.</p>
+<p><strong>Special Events:</strong>
+Silence: Media Frenzy. Good response: Positive Coverage. Hiding: Cover-up Narrative.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Media outlets, journalists, bloggers, social media. Media decides whether breach is:
 - Small tech story (1 article)
 - Major business news (multiple outlets, days)
 - National news (major outlets, weeks)
 - International scandal (global coverage)</p>
-<p><strong>Behavior:</strong>
+<p><strong>Behavior (full):</strong>
 - <strong>Positive Coverage (70%+):</strong> "Company handled breach well", trust maintained
 - <strong>Neutral Coverage (40-70%):</strong> Matter-of-fact reporting, some concern
 - <strong>Negative Coverage (&lt;40%):</strong> "Company slow to respond", "Cover-up suspected"
 - <strong>Scandal (&lt;20%):</strong> Major negative coverage, "Company failed customers"</p>
-<p><strong>What Affects Media Coverage:</strong>
+<p><strong>What Affects Media Coverage (full):</strong>
 - <strong>Positive Factors:</strong>
   - Proactive media statement (ACTION-11): +20%
   - Quick notification (customers notified by end of Turn 5): +15%
@@ -3562,22 +3646,22 @@ Media outlets, journalists, bloggers, social media. Media decides whether breach
 <li>Defensive response: -20%</li>
 <li>Multiple breaches: -30%</li>
 </ul>
-<p><strong>Media Impact on Business:</strong>
+<p><strong>Media Impact on Business (full):</strong>
 - Positive media → customers stay, suppliers trust company
 - Negative media → customers leave, stock price drops, suppliers question
 - Scandal media → business collapse possible, bankruptcy risk</p>
-<p><strong>Goal:</strong>
+<p><strong>Goal (full):</strong>
 - Maintain media trust above 40%
 - Frame narrative as "company handled responsibly"
 - Minimize negative coverage (below 20% = CRITICAL warning; triggers EVENT-07)</p>
-<p><strong>Loss (v2.2 single rule):</strong>
+<p><strong>Loss (v2.2 single rule) (full):</strong>
 - Media trust at 0% = company collapses (immediate loss)
 - Narrative: negligence narrative sticks, stock crash, consumer boycott</p>
-<p><strong>Crisis Actions That Help:</strong>
+<p><strong>Crisis Actions That Help (full):</strong>
 - ACTION-11 (Media Management): +20% coverage
 - ACTION-09 (Customer Notification): +5% (transparency)
 - ACTION-12 (Board Communication): +5% (if credible)</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - If company is silent: "Media Frenzy" Event (increased coverage)
 - If company responds well: "Positive Coverage" Event (mitigates damage)
 - If executives hide: "Cover-up Narrative" Event (major damage)</p>
@@ -3588,18 +3672,36 @@ Media outlets, journalists, bloggers, social media. Media decides whether breach
 <strong>Trust Meter:</strong> Starts at 70% (board is inherently supportive initially)
 <strong>Escalation:</strong> Drops if response is inadequate; may fire CEO</p>
 <p><strong>Description:</strong>
+Directors who authorize spending, judge disclosure, and decide if leaders stay.</p>
+<p><strong>Behavior:</strong>
+70%+: supportive, funds response; 40-70%: questioning; below 40%: may fire CEO; below 20%: CRITICAL.</p>
+<p><strong>What Affects Board Confidence:</strong>
+Up: ACTION-12 +20%; professional response +15%; quick containment +10%; good regulator ties +10%; transparency +5%. Down: no plan -20%; slow response -10%/turn; weak budget -15%; hiding facts -40%; repeat breaches -30%.</p>
+<p><strong>Board Decision Points (v2.2 clock):</strong>
+Turn 3: board meeting, EVENT-04; do ACTION-12 first. Turn 5: shareholder pressure, EVENT-09 if public. Turn 8: final review in scoring.</p>
+<p><strong>Goal:</strong>
+Keep above 50% so spending is approved. Below 20% is CRITICAL.</p>
+<p><strong>Loss (v2.2 single rule):</strong>
+0% = immediate loss; company collapses.</p>
+<p><strong>Crisis Actions That Help:</strong>
+ACTION-12 +20%; ACTION-04 +15%; ACTION-01 and ACTION-07 +5-10%.</p>
+<p><strong>Special Events:</strong>
+Turn 3 meeting is first test. Low trust can remove the CEO and make play harder.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Board of directors (and C-level executives if private company). Board must:
 - Fulfill fiduciary duty to shareholders
 - Authorize major spending (crisis response can be very expensive)
 - Decide on disclosure (SEC rules if public)
 - Decide on executives' future (fire/retain CEO)
 - Manage shareholder relationships</p>
-<p><strong>Behavior:</strong>
+<p><strong>Behavior (full):</strong>
 - <strong>High Confidence (70%+):</strong> Board is supportive, authorizes spending, defends executives
 - <strong>Medium Confidence (40-70%):</strong> Board is questioning, scrutinizes spending, considers changes
 - <strong>Low Confidence (&lt;40%):</strong> Board is critical, may fire CEO, considers restructuring
 - <strong>Critical (&lt;20%):</strong> Board votes to remove management, sell company, or file bankruptcy</p>
-<p><strong>What Affects Board Confidence:</strong>
+<p><strong>What Affects Board Confidence (full):</strong>
 - <strong>Increases Confidence:</strong>
   - Board Notification (ACTION-12): +20%
   - Professional incident response: +15%
@@ -3614,7 +3716,7 @@ Board of directors (and C-level executives if private company). Board must:
 <li>Executive hiding information: -40%</li>
 <li>Multiple breaches: -30%</li>
 </ul>
-<p><strong>Board Decision Points (v2.2 clock):</strong>
+<p><strong>Board Decision Points (v2.2 clock) (full):</strong>
 - <strong>Turn 3:</strong> Board Meeting (EVENT-04; ACTION-12 should be done before it)
   - Board decides if CEO retains confidence
   - Major spending approvals (forensics, lawyers, PR)
@@ -3632,18 +3734,18 @@ Board of directors (and C-level executives if private company). Board must:
 <li>Long-term damage control</li>
 <li>Leadership changes finalized</li>
 </ul>
-<p><strong>Goal:</strong>
+<p><strong>Goal (full):</strong>
 - Maintain board confidence above 50%
 - Board authorizes necessary spending
 - Executives retain their positions (below 20% = CRITICAL warning state)</p>
-<p><strong>Loss (v2.2 single rule):</strong>
+<p><strong>Loss (v2.2 single rule) (full):</strong>
 - Board trust at 0% = company collapses (immediate loss)
 - Narrative: CEO fired, forced sale, bankruptcy filing</p>
-<p><strong>Crisis Actions That Help:</strong>
+<p><strong>Crisis Actions That Help (full):</strong>
 - ACTION-12 (Board Notification): +20% confidence
 - ACTION-04 (Third-party IR): +15% (shows professional response)
 - ACTION-01, ACTION-07 (Forensics/Rebuild): +5-10%</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 3: Board Meeting Event (first assessment)
 - If confidence drops low: "CEO Removed" Event (new CEO, game becomes harder)
 - If well-managed: "Board Confidence Maintained" Event (positive modifier)</p>
@@ -3654,6 +3756,24 @@ Board of directors (and C-level executives if private company). Board must:
 <strong>Trust Meter:</strong> Starts at 80% (executives are naturally supportive initially)
 <strong>Escalation:</strong> Drops if response is chaotic; may resign or sabotage</p>
 <p><strong>Description:</strong>
+CEO, CTO, CFO, CISO, and counsel who run the response.</p>
+<p><strong>Behavior:</strong>
+70%+: focused, decisive; 40-70%: stressed, slower; below 40%: resignations, infighting; below 20%: CRITICAL.</p>
+<p><strong>What Affects Executive Morale:</strong>
+Up: clear plan +15%; consultants +10%; regular updates +5%/turn; board support +10%; containment progress +5%. Down: no plan -20%; chaos -10%/turn; board criticism -15%; media attacks -10%; regulatory fines -15%.</p>
+<p><strong>Executive Departures Risk:</strong>
+Low morale can cause resignations; replacements start weaker.</p>
+<p><strong>Goal:</strong>
+Keep above 50%. Below 30% triggers EVENT-11 and disables the Justification bonus. Below 20% is CRITICAL.</p>
+<p><strong>Loss (v2.2 single rule):</strong>
+0% = immediate loss; company collapses.</p>
+<p><strong>Crisis Actions That Help:</strong>
+Regular communication +5%/turn; professional team +10%; regulatory or customer progress +5%; board confidence +10%.</p>
+<p><strong>Special Events:</strong>
+Low morale: resignation event. High morale: Leadership United bonus. Media attacks: -10%.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 C-level executives (CEO, CTO, CFO, CISO, General Counsel) who must:
 - Make critical decisions under pressure
 - Coordinate crisis response
@@ -3661,12 +3781,12 @@ C-level executives (CEO, CTO, CFO, CISO, General Counsel) who must:
 - Present to board
 - Ensure company continues operating
 - Manage their own careers/reputations</p>
-<p><strong>Behavior:</strong>
+<p><strong>Behavior (full):</strong>
 - <strong>High Morale (70%+):</strong> Executives are focused, coordinated, decisive
 - <strong>Medium Morale (40-70%):</strong> Executives are stressed, some disagreements, slower decisions
 - <strong>Low Morale (&lt;40%):</strong> Executives may resign, infighting, poor decisions
 - <strong>Critical (&lt;20%):</strong> Executive exodus, chaos, no leadership</p>
-<p><strong>What Affects Executive Morale:</strong>
+<p><strong>What Affects Executive Morale (full):</strong>
 - <strong>Increases Morale:</strong>
   - Clear incident response plan: +15%
   - Professional guidance (consultants): +10%
@@ -3681,24 +3801,24 @@ C-level executives (CEO, CTO, CFO, CISO, General Counsel) who must:
 <li>Media attacks: -10%</li>
 <li>Regulatory fines: -15%</li>
 </ul>
-<p><strong>Executive Departures Risk:</strong>
+<p><strong>Executive Departures Risk (full):</strong>
 - If morale drops too low, key executives resign
 - Each resignation removes their expertise from future decisions
 - Replacement executives are less effective initially
 - Crisis becomes harder to manage</p>
-<p><strong>Goal:</strong>
+<p><strong>Goal (full):</strong>
 - Maintain executive morale above 50%
 - Prevent key executive resignations (below 30% triggers EVENT-11; below 20% = CRITICAL warning state)
 - While Executive trust is below 30%, the Justification bonus is unavailable (see EVENT-11)</p>
-<p><strong>Loss (v2.2 single rule):</strong>
+<p><strong>Loss (v2.2 single rule) (full):</strong>
 - Executive trust at 0% = company collapses (immediate loss)
 - Narrative: executive exodus, leadership vacuum, chaos</p>
-<p><strong>Crisis Actions That Help:</strong>
+<p><strong>Crisis Actions That Help (full):</strong>
 - Regular communication: +5% per turn
 - Professional response team: +10%
 - Regulatory/customer progress: +5%
 - Board confidence: +10%</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - If morale drops low: "Executive Resignation" Event (key person leaves)
 - If morale stays high: "Leadership United" Event (positive coordination bonus)
 - Media attacks on executives: Morale drop (-10%)</p>
@@ -3849,6 +3969,18 @@ C-level executives (CEO, CTO, CFO, CISO, General Counsel) who must:
 <strong>Affected Regions:</strong> US + EU + Asia
 <strong>Primary Challenge:</strong> Different legal requirements for different regions</p>
 <p><strong>Description:</strong>
+Breach spans US, EU and Asia. EU (GDPR): notify in 72 hours; fines up to €20M or 4% of global turnover, whichever is higher. US (California): notify without unreasonable delay. Asia: deadlines vary. EU data stays in the EU; forensics run in-country.</p>
+<p><strong>Special Events (added to the timeline at setup):</strong>
+- <strong>Turn 2:</strong> EU regulators demand notification; a second ACTION-10 play (EU filing) is due by <strong>end of Turn 4</strong>
+- <strong>Turn 5:</strong> Regulator trust -5 if Investigation is below 25%
+- <strong>Turn 6:</strong> If the EU filing was missed, Regulator trust -10 per turn, in place of the core EVENT-02 escalation</p>
+<p><strong>Difficulty (v2.2):</strong>
+- All Communication advances -5% (minimum +5%)
+- ACTION-10 is played twice this game; the EU filing is due by end of Turn 4
+- Set aside 5 Budget at setup as a translation and filing reserve</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Breach affects customer data in multiple countries with different privacy laws:
 - <strong>US (California):</strong> notify without unreasonable delay; CCPA statutory damages fuel class actions
 - <strong>EU (GDPR):</strong> 72-hour notification deadline; fines up to €20M or 4% of global turnover, whichever is HIGHER
@@ -3858,30 +3990,30 @@ Breach affects customer data in multiple countries with different privacy laws:
 - Forensics must happen in country where data is stored
 - Different regulators in each country demand investigation
 - Different notification laws require different messages</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Timeline Conflict:</strong> EU regulators demand notification faster than the domestic clock; US requires notification without unreasonable delay; Asia varies
 - <strong>Legal Conflict:</strong> EU GDPR vs. US lawful intercept (conflicting requirements)
 - <strong>Investigation:</strong> Must conduct forensics in multiple jurisdictions simultaneously
 - <strong>Costs:</strong> Multi-region response = much higher costs</p>
-<p><strong>Team Decision Points:</strong>
+<p><strong>Team Decision Points (full):</strong>
 1. Which region to prioritize (cannot satisfy all simultaneously)
 2. How to conduct forensics across jurisdictions
 3. How to notify customers differently per region
 4. How to handle conflicting regulatory requirements</p>
-<p><strong>Special Events (added to the timeline at setup):</strong>
+<p><strong>Special Events (added to the timeline at setup) (full):</strong>
 - <strong>Turn 2:</strong> EU regulators demand notification — a second ACTION-10 play (EU filing) is due by <strong>end of Turn 4</strong>
 - <strong>Turn 5:</strong> International regulators demand investigation coordination (Regulator trust -5 if Investigation is below 25%)
 - <strong>Turn 6:</strong> Data residency complication — if the EU filing was missed, Regulator trust -10 per turn (in place of, not stacked with, the core EVENT-02 escalation)</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Multi-region legal and forensics overhead: see Difficulty below
 - Regulatory fines can stack across jurisdictions (narrative-only)
 - Notification costs: translations, different templates, regulatory filings</p>
-<p><strong>Team Response:</strong>
+<p><strong>Team Response (full):</strong>
 - Must prioritize regions (satisfy EU first due to timeline)
 - Must engage local lawyers in each jurisdiction
 - Must conduct compliant investigation (following local laws)
 - Communication % must advance faster than usual</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - All Communication advances -5% (multi-jurisdiction overhead; minimum +5%)
 - A second regulator notification (EU) is required by end of Turn 4 (ACTION-10 played twice this game)
 - Set aside 5 Budget at setup as a translation/filing reserve (unavailable for actions)</p>
@@ -3891,12 +4023,28 @@ Breach affects customer data in multiple countries with different privacy laws:
 <strong>Attacker Demand:</strong> $10M ransom or threaten to sell/publish data
 <strong>Primary Challenge:</strong> Responding to extortion threats</p>
 <p><strong>Description:</strong>
+Attacker encrypted data, stole 50GB of customer PII, and threatens publication. Demand is $10M (about 20 Budget). Deadline is start of Turn 5. FBI recommends not paying.</p>
+<p><strong>Timeline Pressure (Special Events added at setup):</strong>
+- Turn 1: Extortion email; deadline set at start of Turn 5
+- Turn 2: Partial data publication; Media trust -5
+- Turn 3: Attacker lowers price; roleplay only, ACTION-13 costs unchanged
+- Turn 5: Resolve ACTION-13 as printed; publish if unpaid; +2 turns if NEGOTIATE</p>
+<p><strong>Special Events (added to the timeline at setup):</strong>
+- Turn 3: Media discovers threat; Media trust -10
+- Turn 4: More sample data released; Customer trust -5</p>
+<p><strong>Cost Implications:</strong>
+- Ransom is 20 Budget if paid (ACTION-13 PAY). Publication liability may exceed $50M; narrative only</p>
+<p><strong>Difficulty (v2.2):</strong>
+- Remediation advances are <strong>halved</strong> until ACTION-13 is declared. Use ACTION-13 exactly as printed</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Attacker not only encrypted data but also stole data and threatens public disclosure:
 - "Pay up or we publish 50GB of customer PII on dark web" (demand ≈ 20 Budget; narrative "$10M" for a large enterprise)
 - Attacker provides proof of data access (sample files)
 - Extortion email sent to CEO and board
 - Attacker sets the deadline at the start of Turn 5 (the core ACTION-13 ransom deadline)</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Payment Question:</strong> Pay ransom or not?
   - Paying: Funding criminal enterprise, no guarantee of data deletion
   - Not paying: Risk of data publication (massive PR disaster)
@@ -3905,34 +4053,34 @@ Attacker not only encrypted data but also stole data and threatens public disclo
   - No: If data is published, looks like cover-up
 - <strong>Law Enforcement:</strong> FBI recommends not paying (incentivizes more attacks)
 - <strong>Backup Reliance:</strong> Can you recover without paying?</p>
-<p><strong>Timeline Pressure (Special Events added at setup):</strong>
+<p><strong>Timeline Pressure (Special Events added at setup) (full):</strong>
 - Turn 1: Extortion email; ransom deadline set at start of Turn 5
 - Turn 2: First partial data publication (attacker shows they have data): Media trust -5
 - Turn 3: Attacker lowers price (negotiation attempt; pure roleplay — ACTION-13 costs are unchanged)
 - Turn 5: Deadline reached — resolve ACTION-13 as printed (publish if unpaid; +2 turns if NEGOTIATE)</p>
-<p><strong>Financial Dilemma:</strong>
+<p><strong>Financial Dilemma (full):</strong>
 - Ransom: payment may violate OFAC sanctions if the actor is sanctioned; many insurers restrict or exclude ransom coverage
 - Recovery from backup: Slow (if backups exist)
 - Data publication: Regulatory fines + lawsuits (potentially $50M+ liability; narrative-only)
 - Public disclosure: Stock price crash, customer loss</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Pay ransom? (Risk: Encourages future attacks, no guarantee)
 2. Attempt to recover from backup? (Risk: Slow recovery, data loss)
 3. Notify customers before/after data publication? (Risk: Either way is bad)
 4. Notify regulators? (Required, but shows full extent of damage)</p>
-<p><strong>Law Enforcement Engagement:</strong>
+<p><strong>Law Enforcement Engagement (full):</strong>
 - FBI may take over investigation (federal crime)
 - Reduces team's control of situation
 - May recommend decoy ransom negotiation (catch attacker)
 - Investigation may take weeks (slow response)</p>
-<p><strong>Special Events (added to the timeline at setup):</strong>
+<p><strong>Special Events (added to the timeline at setup) (full):</strong>
 - Turn 3: Media discovers extortion threat ("CEO held for ransom"): Media trust -10
 - Turn 4: Attacker releases more sample data: Customer trust -5</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Ransom: 20 Budget if paid (ACTION-13 PAY, as printed)
 - FBI coordination and extortion-specific notification overhead: see Difficulty below
 - Regulatory fines if data published: narrative-only (GDPR-scale)</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - Remediation advances are <strong>halved</strong> until ACTION-13 is declared (operational paralysis while the decision hangs)
 - Use ACTION-13 exactly as printed; the ransom deadline is start of Turn 5</p>
 <hr />
@@ -3941,12 +4089,28 @@ Attacker not only encrypted data but also stole data and threatens public disclo
 <strong>Vector:</strong> Breach compromises customers' data at YOUR company's data store
 <strong>Primary Challenge:</strong> Managing responsibility for vendor compromise</p>
 <p><strong>Description:</strong>
+A vendor storing your customer data was breached. You remain liable to customers. The vendor may deny liability or fail. Forensics need vendor access you do not control.</p>
+<p><strong>Special Events:</strong>
+- Turn 1: Vendor breach discovered
+- Turn 2: Vendor denies liability
+- Turn 3: Regulator demands vendor details
+- Turn 4: First customer lawsuit against you and vendor
+- Turn 5: Vendor declares bankruptcy (see Difficulty)</p>
+<p><strong>Cost Implications:</strong>
+- Vendor forensics +8 Budget; legal +20 Budget; vendor transition +15 Budget. Fines may be full amount</p>
+<p><strong>Difficulty (v2.2):</strong>
+- Investigation advances -5% (minimum +5%)
+- Set aside 10 Budget at setup as a legal reserve
+- Turn 5: vendor bankruptcy; Board trust -10</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Investigation reveals attacker didn't target your company directly—they compromised a vendor you use:
 - Your company uses cloud storage vendor (e.g., competitor to AWS)
 - That vendor was breached
 - Attacker gained access to YOUR customer data stored at vendor
 - <strong>Question:</strong> Who is responsible? You? Vendor? Both?</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Liability Question:</strong>
   - You're liable to customers (you selected vendor)
   - Vendor is liable (their security failure)
@@ -3964,34 +4128,34 @@ Investigation reveals attacker didn't target your company directly—they compro
   - Vendor may not cooperate
   - Limited forensic access (you don't control vendor systems)
   - Regulatory agencies may blame you anyway</p>
-<p><strong>Responsibility &amp; Liability:</strong>
+<p><strong>Responsibility &amp; Liability (full):</strong>
 - Customer lawsuits: "You failed to vet vendor properly"
 - Regulatory fines: "You failed to oversee third-party risk"
 - Vendor lawsuits: "Vendor refuses to pay damages"
 - Vendor bankruptcy: "Vendor can't pay, customers turn to you"</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Blame vendor (legally risky, looks bad)
 2. Share responsibility (legally safer, but costs more)
 3. Quickly terminate vendor relationship (looks reactive)
 4. Demand vendor pay for notification/remediation (vendor may refuse)</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 1: Discovery that vendor was breached
 - Turn 2: Vendor denies liability / claims it's your responsibility
 - Turn 3: Regulatory agency demands to know vendor details
 - Turn 4: First customer lawsuit against both you AND vendor
 - Turn 5: Vendor declares bankruptcy (can't pay damages)</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Investigation into vendor: +8 Budget (forensics at vendor site)
 - Legal: +20 Budget (defending against liability claims)
 - Regulatory fines: Potentially full amount (you're still liable)
 - Customer lawsuits: Likely regardless of vendor's role
 - Vendor transition: +15 Budget (switch to new vendor, migrate data)</p>
-<p><strong>Communication Challenge:</strong>
+<p><strong>Communication Challenge (full):</strong>
 - Customers angry at you (you chose bad vendor)
 - Media: "Company failed to vet third-party security"
 - Regulatory: "Poor third-party risk management"
 - Board: "Why did we use this vendor?"</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - Investigation advances -5% (no direct access to vendor systems; minimum +5%)
 - Set aside 10 Budget at setup as a legal reserve (unavailable for actions)
 - Turn-5 Special Event: vendor declares bankruptcy — Board trust -10</p>
@@ -4001,12 +4165,27 @@ Investigation reveals attacker didn't target your company directly—they compro
 <strong>Attacker:</strong> Current employee, not external hacker
 <strong>Primary Challenge:</strong> Organizational trauma and trust collapse</p>
 <p><strong>Description:</strong>
+Forensics find an insider helped the attacker. The employee still works here and may have exfiltrated data. Scope, motive and other insiders are unknown.</p>
+<p><strong>Special Events:</strong>
+- Turn 2: Insider involvement discovered
+- Turn 3: HR and Legal decide: fire or investigate
+- Turn 4: If fired, wrongful termination lawsuit likely; if not fired, employee may destroy evidence
+- Turn 5: Law enforcement investigation if reported</p>
+<p><strong>Cost Implications:</strong>
+- Extended forensics +15 Budget; legal +25 Budget; HR investigation +8 Budget; remediation +20 Budget</p>
+<p><strong>Difficulty (v2.2):</strong>
+- Investigation advances are <strong>halved</strong> until Investigation reaches 50%
+- Executive trust starts at 60% (instead of 80%)
+- Complete ACTION-08 by end of Turn 6 or EVENT-08 fires automatically</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 During investigation of external breach, forensic team discovers:
 - The "external breach" had help from insider
 - Employee provided attacker with access/credentials
 - Employee may have also exfiltrated data
 - Employee is still working at company (not yet caught)</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Who is involved?</strong>
   - Single rogue employee?
   - Conspiracy (multiple employees)?
@@ -4026,40 +4205,40 @@ During investigation of external breach, forensic team discovers:
   - Continue employment while investigating (ethics question)
   - Involve law enforcement (police investigation)
   - Civil litigation from employee (wrongful termination claims)</p>
-<p><strong>Organizational Impact:</strong>
+<p><strong>Organizational Impact (full):</strong>
 - Trust in employees collapses
 - Morale plummets (people suspect each other)
 - Staff paranoia increases
 - Executive distraction (investigating insider)</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 2: Forensics discovers insider involvement
 - Turn 3: HR/Legal team must decide: fire or investigate?
 - Turn 4: If fired, wrongful termination lawsuit likely
 - Turn 4: If not fired, employee may destroy more evidence
 - Turn 5: Law enforcement investigation (if reported to police)</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Immediately fire employee (legal risk but stops damage)
 2. Continue employment while investigating (ethical but risky)
 3. Involve law enforcement (criminal investigation, slow)
 4. Settle potential lawsuits preemptively (expensive)</p>
-<p><strong>Investigation Complexity:</strong>
+<p><strong>Investigation Complexity (full):</strong>
 - Cannot trust employee's explanations
 - Must verify what employee had access to
 - Must recover deleted data/logs
 - Must interview other employees
 - Investigation takes much longer (suspicious of everyone)</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Extended forensics: +15 Budget (investigating employee)
 - Legal: +25 Budget (employment law, potential settlements)
 - HR investigation: +8 Budget (interview staff, background checks)
 - Remediation: +20 Budget (credential reset, system rebuild)
 - Potential lawsuit: Millions if significant</p>
-<p><strong>Communication Challenge:</strong>
+<p><strong>Communication Challenge (full):</strong>
 - Cannot publicly disclose insider involvement (defamation risk)
 - Regulators and customers demand explanation
 - Media: "Company had insider threat"
 - Board: "Why was security so bad?"</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - Investigation advances are <strong>halved</strong> until Investigation reaches 50% (internal accounts cannot be trusted)
 - Executive trust starts at 60% (instead of 80%)
 - ACTION-08 (Credential Reset) is effectively mandatory — if not completed by end of Turn 6, EVENT-08 (Second Breach) fires automatically</p>
@@ -4069,6 +4248,21 @@ During investigation of external breach, forensic team discovers:
 <strong>Sector:</strong> Utilities, Healthcare, Transportation, Manufacturing
 <strong>Primary Challenge:</strong> Physical safety takes priority over cybersecurity response</p>
 <p><strong>Description:</strong>
+Breach hits critical infrastructure; shutdown could cause physical harm. Priorities: Safety, then Containment, then Investigation. Systems must stay operational.</p>
+<p><strong>Special Events:</strong>
+- Turn 1: CISA declares a critical infrastructure incident
+- Turn 2: Government takes partial control; may override company decisions
+- Turn 3-4: Attacker threatens system shutdown
+- Turn 5: Coordinated media and government briefings</p>
+<p><strong>Cost Implications:</strong>
+- Immediate government response +50 Budget. No downtime for remediation; investigation deferred for safety</p>
+<p><strong>Difficulty (v2.2):</strong>
+- Remediation advances are <strong>halved</strong>; Communication advances -5% (minimum +5%)
+- ACTION-13 PAY is unavailable
+- Regulator trust starts at 50%; ACTION-10 gives +25 instead of +20</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Breach affects critical infrastructure where compromise could cause physical harm:
 - <strong>Healthcare:</strong> Hospital network compromise during surgery (patient safety risk)
 - <strong>Utilities:</strong> Power grid compromise during storm (people without power/heat)
@@ -4079,39 +4273,39 @@ Breach affects critical infrastructure where compromise could cause physical har
 - Cannot remediate if it requires system downtime
 - Incident response must preserve operational safety
 - Balances security investigation with operational continuity</p>
-<p><strong>Regulatory Escalation:</strong>
+<p><strong>Regulatory Escalation (full):</strong>
 - CISA (Cybersecurity Infrastructure Security Agency) involved immediately
 - National Incident Command System (NICS) may take over
 - Government mandates response (not optional)
 - Military/intelligence agencies may be involved
 - Cannot investigate without government approval</p>
-<p><strong>Special Considerations:</strong>
+<p><strong>Special Considerations (full):</strong>
 - Lives are at stake (not just data)
 - Response priorities are: Safety → Containment → Investigation
 - Traditional forensics may be impossible (system must stay operational)
 - Attacker knows system is critical (leverage for negotiation)</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 1: CISA declaration of critical infrastructure incident
 - Turn 2: Government takes partial control of response (may override company decisions)
 - Turn 3-4: Attacker threatens system shutdown (extortion using safety risk)
 - Turn 5: Coordinated media/government briefings (national security implications)</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Continue operations (risk of safety incident) or shut down (risk to people without service)?
 2. Engage with government agencies (lose control of response)
 3. Negotiate with attacker (payment may violate OFAC sanctions if the actor is sanctioned; government will weigh in)
 4. Accept potential service interruption (for safety)</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Immediate government response: +50 Budget (federal agencies)
 - Operational impact: Unknown (depends on what breaks)
 - Remediation: Cannot shut down system (very limited options)
 - Investigation: Deferred (safety is priority)
 - National security classification: Investigation may be classified (cannot discuss publicly)</p>
-<p><strong>Communication Challenge:</strong>
+<p><strong>Communication Challenge (full):</strong>
 - Cannot disclose security details (national security)
 - Cannot disclose full scope (might encourage copycat attacks)
 - Public panic risk (if people know infrastructure is vulnerable)
 - Media cannot report full details (government requests)</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - Remediation advances are <strong>halved</strong> (systems must stay operational — no downtime allowed)
 - Communication advances -5% (national security disclosure restrictions; minimum +5%)
 - ACTION-13 PAY is unavailable (government prohibits payment)
@@ -4122,6 +4316,23 @@ Breach affects critical infrastructure where compromise could cause physical har
 <strong>Trigger:</strong> Negative media coverage + analyst downgrades
 <strong>Primary Challenge:</strong> Managing financial crisis alongside security crisis</p>
 <p><strong>Description:</strong>
+Stock drops 10-20% on breach news, then 30-50% or more as analysts downgrade and investors sell. Market value loss can exceed $1B.</p>
+<p><strong>Special Events:</strong>
+- Turn 1: Stock drops 20%
+- Turn 2: Analyst downgrades; stock drops another 15%
+- Turn 3: Media death-spiral narrative
+- Turn 4: Short-seller report
+- Turn 5: Activist investor demands board change
+- Turn 6: Lowball acquisition offer
+- Turn 7: Board may accept acquisition</p>
+<p><strong>Cost Implications:</strong>
+- Investor relations +10 Budget; board and shareholder meetings -10 effectiveness</p>
+<p><strong>Difficulty (v2.2):</strong>
+- Board trust starts at 50% (instead of 70%); Budget -10 at setup
+- EVENT-09 fires at Turn 3 and Turn 5</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Public company stock price crashes following breach announcement:
 - News of breach announced
 - Stock drops 10-20% in first day
@@ -4129,7 +4340,7 @@ Public company stock price crashes following breach announcement:
 - Analysts downgrade stock rating
 - Institutional investors sell (panic selling)
 - Stock drops 30-50% or more</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Financial Crisis:</strong>
   - Company loses market value ($1B+ in some cases)
   - Credit rating downgrade possible
@@ -4146,12 +4357,12 @@ Public company stock price crashes following breach announcement:
   - Customer confidence drops
   - Supplier payment delays (credit rating issue)
   - Business slows due to loss of employee focus</p>
-<p><strong>Investor Psychology:</strong>
+<p><strong>Investor Psychology (full):</strong>
 - Fear-driven selling (stock is "falling knife")
 - Rumors spread (company is bankruptcy risk)
 - Technical traders amplify selling (algorithmic trading)
 - Recovery takes months/years even if breach is minor</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 1: Stock drops 20% (breach announcement)
 - Turn 2: Analyst downgrades (stock drops another 15%)
 - Turn 3: Media "Death Spiral" narrative ("Company Doomed")
@@ -4159,29 +4370,29 @@ Public company stock price crashes following breach announcement:
 - Turn 5: Activist investor demands board change
 - Turn 6: Acquisition offer from vulture investor (lowball)
 - Turn 7: Board may accept acquisition (loses independence)</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Focus on crisis response (stock takes care of itself)
 2. Spend effort on investor relations (PR effort)
 3. Respond to activist pressure (appeasement or defiance?)
 4. Accept acquisition offer or fight it?</p>
-<p><strong>Indirect Crisis Complications:</strong>
+<p><strong>Indirect Crisis Complications (full):</strong>
 - Cannot spend freely on response (stock-based credit)
 - May need to cut crisis response budget (unexpected)
 - Board becomes distracted (shareholder meetings, hostile negotiations)
 - Executives leave (job market is competitive)
 - Crisis response effectiveness drops</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Investor relations campaign: +10 Budget
 - Board/shareholder meetings: Distraction (-10 effectiveness)
 - Potential acquisition: Loss of independence
 - Employee departures: Loss of key expertise
 - Credit access: May be restricted (raises costs)</p>
-<p><strong>Communication Challenge:</strong>
+<p><strong>Communication Challenge (full):</strong>
 - Must manage investor narrative (balance hope + realism)
 - Must appear competent (or stock collapses more)
 - Media attention is intense (every statement scrutinized)
 - Cannot show weakness (stock market punishes)</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - Board trust starts at 50% (instead of 70%)
 - Budget -10 at setup (credit crunch)
 - EVENT-09 (Shareholder Pressure) fires at Turn 3 AND Turn 5 (it is scheduled twice this game)</p>
@@ -4191,11 +4402,27 @@ Public company stock price crashes following breach announcement:
 <strong>Multiple Simultaneous Compromises:</strong> Systems encrypted + data stolen + email account compromised
 <strong>Primary Challenge:</strong> Responding to multiple attack objectives simultaneously</p>
 <p><strong>Description:</strong>
+Three compromises at once: ransomware encrypts file servers; customer database stolen; CEO email account compromised. Attacker can send mail as CEO.</p>
+<p><strong>Special Events:</strong>
+- Turn 1: Ransomware and data breach discovered
+- Turn 2: CEO email compromise discovered
+- Turn 3: Fake CEO email orders an emergency transfer
+- Turn 4: Attacker threatens more fake emails
+- Turn 5: Ransom, publication and email deadlines converge</p>
+<p><strong>Cost Implications:</strong>
+- Triple forensics +20 Budget; demands $10M+ total; remediation +25 Budget; communication +15 Budget</p>
+<p><strong>Difficulty (v2.2):</strong>
+- <strong>+2 turns of events:</strong> EVENT-08 is pre-armed and fires at Turn 6 (once); game runs 10 turns
+- All track advances -5% (minimum +5%)
+- One ACTION-13 decision resolves all three threats</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Not a single attack but multiple overlapping compromises:
 1. <strong>Ransomware:</strong> File servers encrypted (production stops, cannot access files)
 2. <strong>Data Breach:</strong> Database stolen (customer data exfiltrated)
 3. <strong>Email Compromise:</strong> CEO's email account compromised (attacker can send as CEO)</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Attacker has multiple leverage points:</strong>
   - "Pay ransom or systems stay encrypted" (operational pressure)
   - "Pay to prevent data publication" (financial/reputational pressure)
@@ -4210,7 +4437,7 @@ Not a single attack but multiple overlapping compromises:
   - Recover stolen data (prevent publication)
   - Secure CEO email account (prevent further compromise)
   - Cannot do all three at once (budget/time constraints)</p>
-<p><strong>Special Complications:</strong>
+<p><strong>Special Complications (full):</strong>
 - <strong>Fake CEO Email Risk:</strong>
   - Attacker sends email as CEO
   - "Approves" emergency spending
@@ -4222,34 +4449,34 @@ Not a single attack but multiple overlapping compromises:
   - Attacker can impersonate executives
   - Must immediately notify all employees
   - Breach of trust (employees distrust CEO emails)</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 1: Discovery of ransomware + data breach
 - Turn 2: Discovery of CEO email compromise
 - Turn 3: Fake CEO email sends "emergency transfer" (employees confused)
 - Turn 4: Attacker threatens to send more fake emails (escalation)
 - Turn 5: Ransom deadline, data publication deadline, email account deadline (all converging)</p>
-<p><strong>Investigation Complexity:</strong>
+<p><strong>Investigation Complexity (full):</strong>
 - Three separate forensics investigations (expensive)
 - Each compromise requires different approach
 - Timelines may overlap (more complexity)
 - May be related (same attacker) or unrelated (unlucky)</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Triple forensics: +20 Budget (investigating all three)
 - Triple ransom/extortion demands: $10M+ total
 - Remediation: +25 Budget (rebuild files, backup, email security)
 - Communication: +15 Budget (notifying employees about fake emails)
 - Regulatory fines: Stacked (multiple breach types)</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Which compromise to prioritize? (Cannot fix all simultaneously)
 2. Pay multiple ransoms or negotiate single amount?
 3. How to prevent fake CEO emails during investigation?
 4. How to rebuild trust after email compromise?</p>
-<p><strong>Communication Challenge:</strong>
+<p><strong>Communication Challenge (full):</strong>
 - Must warn employees about fake emails (careful wording)
 - Cannot fully disclose CEO email compromise (executive embarrassment)
 - Must appear to have control (or stock crashes)
 - Media narrative: "Multiple breaches mean security is very bad"</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - <strong>+2 turns of events:</strong> EVENT-08 (Second Breach) is pre-armed and fires automatically at Turn 6 (once) — the game runs 10 turns
 - All track advances -5% (three simultaneous investigations; minimum +5%)
 - The ransom deadline covers all three extortion threats — one ACTION-13 decision resolves them together</p>
@@ -4259,6 +4486,22 @@ Not a single attack but multiple overlapping compromises:
 <strong>Context:</strong> Breach happens while company is being acquired or merging
 <strong>Primary Challenge:</strong> Managing breach while deal dynamics change</p>
 <p><strong>Description:</strong>
+Breach found mid-merger; deal closes in 30-45 days and due diligence is underway. Acquirer may cut price or walk away; regulators may delay or block.</p>
+<p><strong>Special Events:</strong>
+- Turn 1: Acquirer learns of breach in due diligence
+- Turn 2: Acquirer threatens to walk away
+- Turn 3: Price renegotiation; offer lowered 10-20% (see Difficulty)
+- Turn 4: Regulatory delay; FTC requests documents
+- Turn 5: Deal extension negotiations
+- Turn 6: Shareholder lawsuit alleges breach was hidden</p>
+<p><strong>Cost Implications:</strong>
+- Breach response +20-30 Budget. Deal value loss, escrow and lawsuit costs are narrative only</p>
+<p><strong>Difficulty (v2.2):</strong>
+- Communication advances are <strong>halved</strong>; Board trust starts at 50%
+- Turn 3: Board trust -10 if Investigation is below 25%</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Breach is discovered during critical phase of M&amp;A transaction:
 - Company announced acquisition/merger
 - Deal close in 30-45 days
@@ -4266,7 +4509,7 @@ Breach is discovered during critical phase of M&amp;A transaction:
 - <strong>Breach discovered mid-deal</strong>
 - Acquirer may walk away (reduces deal value or terminates)
 - Regulators may block deal (antitrust, security concerns)</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Deal Dynamics:</strong>
   - Acquirer discovers breach during due diligence
   - Acquirer may lower offer price (leverage)
@@ -4287,24 +4530,24 @@ Breach is discovered during critical phase of M&amp;A transaction:
   - May demand minimal response (to not disclose full scope)
   - May pressure executives to downplay breach
   - Creates pressure for inadequate response</p>
-<p><strong>Timeline Pressure:</strong>
+<p><strong>Timeline Pressure (full):</strong>
 - Deal must close in 30-45 days
 - Breach response takes time
 - Regulatory review adds time
 - Conflicting priorities: Deal vs. Response</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 1: Breach discovered, acquirer learns in due diligence
 - Turn 2: Acquirer threatens to walk away (leverage)
 - Turn 3: Price renegotiation (acquirer lowers offer 10-20%)
 - Turn 4: Regulatory delay (FTC requests documents)
 - Turn 5: Deal extension negotiations (need more time for breach response)
 - Turn 6: Shareholder lawsuit (shareholders allege breach was hidden)</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Full disclosure to acquirer (cooperation but deal value drops)
 2. Minimal disclosure (preserve deal but fraud risk)
 3. Separate negotiation: breach response vs. acquisition terms
 4. Push for deal delay (to respond properly to breach)</p>
-<p><strong>Complex Incentives:</strong>
+<p><strong>Complex Incentives (full):</strong>
 - <strong>Company wants:</strong>
   - Deal to close at good price
   - Breach to be minimized
@@ -4318,18 +4561,18 @@ Breach is discovered during critical phase of M&amp;A transaction:
   - Breach remediation
   - Assurance of future security
   - May block if combined entity is too powerful</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Breach response: Standard costs (+20-30 Budget)
 - Deal renegotiation: Millions in lost value
 - Regulatory review: Delays (may block deal)
 - Shareholder lawsuit: If breach was hidden, liability
 - Escrow/warranty: Seller may have to hold money as security</p>
-<p><strong>Communication Challenge:</strong>
+<p><strong>Communication Challenge (full):</strong>
 - Cannot disclose full breach details (acquirer has leverage)
 - Cannot hide breach (fraud risk)
 - Must negotiate simultaneously with acquirer + regulators + investigators
 - Media discovery complicates (stock price pressure)</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - Communication advances are <strong>halved</strong> (every statement is reviewed by two legal teams)
 - Board trust starts at 50% (deal-preservation pressure to under-respond)
 - Turn-3 Special Event: price renegotiation — Board trust -10 if Investigation is below 25% (the board can't answer the acquirer's questions)</p>

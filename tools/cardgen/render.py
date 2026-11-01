@@ -12,6 +12,11 @@ from PIL import Image, ImageDraw, ImageFont
 CARD_W, CARD_H = 750, 1040  # 63.5 x 88 mm at 300 DPI
 MARGIN = 46
 
+# Build-report registries: builders read these to write the trimmed-cards
+# report and to fail the build on overflow. Reset per build_deck if needed.
+TRIMMED: list[str] = []
+OVERFLOWING: list[str] = []
+
 # Color coding from cards/print-templates/a4-layout-guide.md
 TYPE_COLORS = {
     "Threat Card": "#A63028",
@@ -37,26 +42,22 @@ PAPER = "#FFFFFF"
 MUTED = "#5A5A5A"
 GLOW = "#2E9E4F"  # phosphor green accent, matches the back art
 
-_FONT_DIRS = [
-    "/System/Library/Fonts/Supplemental/Courier New Bold.ttf",
-    "/System/Library/Fonts/Supplemental/Courier New.ttf",
-    "/System/Library/Fonts/Menlo.ttc",
-]
-
-
 def _font(path, size):
     return ImageFont.truetype(path, size)
 
 
 def fonts(scale=1.0):
+    from fonts import bold_path, mono_path
+
+    bold, mono = bold_path(), mono_path()
     s = lambda px: max(12, round(px * scale))
     return {
-        "type": _font(_FONT_DIRS[0], s(30)),
-        "title": _font(_FONT_DIRS[0], s(44)),
-        "label": _font(_FONT_DIRS[0], s(24)),
-        "field": _font(_FONT_DIRS[1], s(26)),
-        "body": _font(_FONT_DIRS[2], s(26)),
-        "footer": _font(_FONT_DIRS[1], s(20)),
+        "type": _font(bold, s(30)),
+        "title": _font(bold, s(44)),
+        "label": _font(bold, s(24)),
+        "field": _font(mono, s(26)),
+        "body": _font(mono, s(26)),
+        "footer": _font(mono, s(20)),
     }
 
 
@@ -131,8 +132,10 @@ def render_face(card, module=""):
         card["sections"].pop()
         truncated = True
     if truncated:
+        TRIMMED.append(card["id"])
         print(f"  note: {card['id']} trimmed to fit; card points to module rules")
     if _layout_height(draw, card, f, max_w) > avail:
+        OVERFLOWING.append(card["id"])
         print(f"  WARNING: {card['id']} still overflows at minimum text size")
 
     # frame + header band
@@ -163,7 +166,7 @@ def render_face(card, module=""):
         for line in lines:
             draw.text((x, y), line, font=f["field"], fill=INK)
             y += round(f["field"].size * 1.5)
-        if label.lower().rstrip("s") in ("vector", "countermeasure"):
+        if lines and label.lower().rstrip("s") in ("vector", "countermeasure"):
             ix = x + draw.textlength(lines[-1], font=f["field"]) + 18
             size = f["field"].size + 6
             for name in vector_icons_for(value):
@@ -214,7 +217,9 @@ def render_back(art_path, deck_name):
     art = art.resize((CARD_W, CARD_H), Image.LANCZOS)
 
     draw = ImageDraw.Draw(art, "RGBA")
-    label_font = _font(_FONT_DIRS[0], 46)
+    from fonts import bold_path
+
+    label_font = _font(bold_path(), 46)
     text = " ".join(deck_name.upper())  # letterspacing via literal spaces
     tw = draw.textlength(text, font=label_font)
     band_y = CARD_H - 172
@@ -273,6 +278,7 @@ ILL_BY_VECTOR = {
 ILL_BY_ID_PREFIX = {
     "DISK": "inv-disk", "MEM": "inv-memory", "LOG": "inv-logs",
     "NET": "inv-net", "MALW": "vec-malware", "TIMELINE": "inv-timeline",
+    "THREAT": "inv-attribution",
     "EVD": "typ-evidence", "SRV": "typ-server", "SEC": "typ-device",
     "ARCH": "typ-architecture", "LEGACY": "typ-server", "CLOUD": "typ-server",
 }

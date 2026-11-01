@@ -16,7 +16,7 @@ cards/
 │
 ├── incident-response/
 │   ├── core-deck/
-│   │   └── threat-defense-cards.md (12 threat cards + 24 defense cards)
+│   │   └── threat-defense-cards.md (12 threat cards; defenses are the shared deck below)
 │   └── expansion-deck/
 │       ├── advanced-threats.md (8 additional threat cards, T-13 to T-20)
 │       └── advanced-defenses.md (19 additional defense cards, D-25 to D-43)
@@ -62,7 +62,7 @@ cards/
                                        + 8 remediation action cards)
 ```
 
-**Note:** The 24-card Defense deck is shared between Incident Response and Hardening. Rather than a separate `shared/` folder, the same deck appears in both module folders (`incident-response/core-deck/threat-defense-cards.md` and `hardening/core-deck/defense-cards.md`) — print one physical set and use it in both modules.
+**Note:** The 24-card Defense deck is shared between Incident Response and Hardening and lives in exactly one file, `hardening/core-deck/defense-cards.md`. Print one physical set and use it in both modules.
 
 ---
 
@@ -236,7 +236,7 @@ Some cards are used across multiple modules:
 - DLP (DATA_EXFIL)
 - And others...
 
-The shared defense deck is documented in **both** module folders — `incident-response/core-deck/threat-defense-cards.md` (printable layouts) and `hardening/core-deck/defense-cards.md` (compact reference). They are the same 24 cards; print once, use in both modules.
+The shared defense deck is documented once, in `hardening/core-deck/defense-cards.md`. Print one set and use it in both modules.
 
 **Asset/Server Cards** (referenced across modules):
 - Email Server, Web Server, Database Server, etc.

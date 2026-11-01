@@ -7,7 +7,7 @@
 
 ## Overview
 
-These 24 Defense Cards are **shared between the Incident Response and Hardening modules**. In Hardening, teams deploy these same defenses to build defense-in-depth and test them against Pentester Tactics.
+These 24 Defense Cards are **shared between the Incident Response and Hardening modules**, and this file is their single canonical source. In Hardening, teams deploy these same defenses to build defense-in-depth and test them against Pentester Tactics. Both modules' print decks and bundles build the defense cards from here.
 
 - **Total Cards:** 24
 - **Tiers:** BASIC (10 Budget), ADVANCED (15 Budget), ELITE (25 Budget)

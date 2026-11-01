@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install fonts and Python deps
+        run: |
+          sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+          pip install -r tools/requirements.txt pytest
+      - name: Consistency checks
+        run: python3 tools/check.py
+      - name: Parser tests
+        run: python3 -m pytest tools/tests -q
+      - name: Bundles are current
+        run: |
+          python3 tools/build_bundles.py
+          git diff --exit-code downloads/
+      - name: Print pack builds on Linux (one deck)
+        run: python3 tools/cardgen/build_print_pack.py ir-core

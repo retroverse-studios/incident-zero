@@ -37,7 +37,7 @@ a { color: #0b5394; }
   <p><strong>Incident Response</strong> — Print &amp; Play Bundle · v2.2 Playtest Edition</p>
   <p>A cybersecurity board game by RetroVerse Studios · CC BY-NC-SA 4.0</p>
   <p>Print this file (Ctrl/Cmd+P) or read on screen. Card pages print best on cardstock.</p>
-  <div class="toc"><strong>Contents:</strong><ol><li>docs/HOW_TO_PLAY.md</li><li>docs/TO_GUIDE.md</li><li>docs/rules/core-rules.md</li><li>docs/rules/module-incident-response.md</li><li>docs/standalone-games/incident-response.md</li><li>cards/incident-response/core-deck/threat-defense-cards.md</li><li>cards/incident-response/expansion-deck/advanced-threats.md</li><li>cards/incident-response/expansion-deck/advanced-defenses.md</li><li>cards/print-templates/tracker-sheets.md</li></ol></div>
+  <div class="toc"><strong>Contents:</strong><ol><li>docs/HOW_TO_PLAY.md</li><li>docs/TO_GUIDE.md</li><li>docs/rules/core-rules.md</li><li>docs/rules/module-incident-response.md</li><li>docs/standalone-games/incident-response.md</li><li>cards/incident-response/core-deck/threat-defense-cards.md</li><li>cards/hardening/core-deck/defense-cards.md</li><li>cards/incident-response/expansion-deck/advanced-threats.md</li><li>cards/incident-response/expansion-deck/advanced-defenses.md</li><li>cards/print-templates/tracker-sheets.md</li></ol></div>
 </div>
 <section class=""><p class="doc-src">docs/HOW_TO_PLAY.md</p><h1>How to Play Incident Zero</h1>
 <p><strong>Version:</strong> 2.2 - Playtest Edition
@@ -379,7 +379,7 @@ a { color: #0b5394; }
 - <strong>Tier:</strong> BASIC (10 Budget), ADVANCED (15 Budget), or ELITE (25 Budget)
 - <strong>Description:</strong> What the defense does and when it applies</p>
 <p><strong>Deck Composition:</strong>
-- <strong>24 Base Defense Cards</strong> (see cards/incident-response/core-deck/threat-defense-cards.md)
+- <strong>24 Base Defense Cards</strong> (see cards/hardening/core-deck/defense-cards.md, the shared canonical deck)
 - <strong>19 Expansion Defenses</strong> (see cards/incident-response/expansion-deck/advanced-defenses.md)</p>
 <p><strong>Examples:</strong>
 - BASIC: Email Authentication Setup, User Security Training, Firewall Rules (10 Budget)
@@ -2624,634 +2624,11 @@ Example (4-card chain):
 </code></pre>
 <hr />
 <h2>DEFENSE CARDS</h2>
-<h3>Tier System</h3>
-<ul>
-<li><strong>BASIC (10 Budget):</strong> Fundamental tools and procedures</li>
-<li><strong>ADVANCED (15 Budget):</strong> Specialized investigative techniques</li>
-<li><strong>ELITE (25 Budget):</strong> Cutting-edge detection and response</li>
-</ul>
-<h3>Countermeasure Vectors</h3>
-<p>Defense cards counter specific Attack Vectors:
-- <code>SOCIAL ENGINEERING</code>
-- <code>WEB EXPLOIT</code>
-- <code>CREDENTIAL ABUSE</code>
-- <code>MALWARE</code>
-- <code>NETWORK</code>
-- <code>DATA EXFIL</code></p>
-<hr />
-<h2>SAMPLE DEFENSE CARD DECK (24 Cards)</h2>
-<p><strong>Note (v2.2):</strong> This deck is identical to <code>cards/hardening/core-deck/defense-cards.md</code> (the two modules share one physical deck). Cards are grouped by tier; card IDs are stable and do not renumber when a card's tier changes, so IDs within a section are not always contiguous. D-18, D-19, D-23, and D-24 were retiered in v2.2, and D-24 is dual-tagged (counts as a match for either listed vector).</p>
-<h3>BASIC DEFENSES (10 Budget Each)</h3>
-<h4>Card D-01: Email Authentication Setup</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ EMAIL AUTHENTICATION SETUP          │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: SOCIAL ENGINEERING  │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy SPF (Sender Policy           │
-│ Framework), DKIM (DomainKeys        │
-│ Identified Mail), and DMARC (Domain │
-│ Message Authentication, Reporting &amp; │
-│ Conformance) to prevent email       │
-│ spoofing. Implement enforcement     │
-│ policies to reject spoofed emails.  │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Blocks phishing emails claiming to  │
-│ be from your domain. Requires       │
-│ attackers to find alternative       │
-│ vectors. Also provides reporting on │
-│ spoofing attempts.                  │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-02: User Security Training</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ USER SECURITY TRAINING              │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: SOCIAL ENGINEERING  │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Conduct phishing awareness training │
-│ for all staff. Teach recognition of │
-│ suspicious links, sender spoofing,  │
-│ urgency tactics, and credential     │
-│ harvesting attempts. Run simulated  │
-│ phishing campaigns.                 │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Reduces successful phishing rate by │
-│ 70-80%. Users become your first     │
-│ line of defense. Works best when    │
-│ combined with technical controls.   │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-03: Windows Update Patching</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ WINDOWS UPDATE PATCHING             │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: WEB EXPLOIT         │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy automated Windows Update     │
-│ management across all systems.      │
-│ Establish patch deployment timelines│
-│ (critical = 48 hours, high = 2      │
-│ weeks). Audit compliance with patch │
-│ reporting.                          │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Closes browser and kernel           │
-│ vulnerabilities. Prevents watering  │
-│ hole and exploit kit attacks.       │
-│ Should be combined with vulnerability│
-│ scanning to identify gaps.          │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-04: Network Firewall Rules</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ NETWORK FIREWALL RULES              │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: NETWORK             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy perimeter firewall rules to  │
-│ block unauthorized outbound         │
-│ protocols. Default-deny for unusual │
-│ ports and known malware C2 domains. │
-│ Whitelist only necessary business   │
-│ traffic.                            │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Prevents early-stage lateral        │
-│ movement and C2 beaconing.          │
-│ Slows attacker reconnaissance.      │
-│ Must be maintained with threat      │
-│ intelligence feeds.                 │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-05: Log Centralization</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ LOG CENTRALIZATION                  │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy centralized log aggregation  │
-│ (syslog, Splunk, ELK). Forward      │
-│ Windows Event Logs, firewall logs,  │
-│ DNS queries, and proxy logs to      │
-│ central SIEM. Configure syslog      │
-│ integrity protection.               │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Makes local log tampering difficult.│
-│ Provides investigative visibility   │
-│ into attacker activities. Foundation│
-│ for threat hunting and compliance.  │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-06: Basic Antivirus Deployment</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ BASIC ANTIVIRUS DEPLOYMENT          │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy signature-based antivirus    │
-│ across all endpoints. Enable        │
-│ automatic definition updates        │
-│ (daily). Configure real-time file   │
-│ and email scanning.                 │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Catches known malware variants.     │
-│ Does not detect zero-day or        │
-│ polymorphic malware. Useful as part │
-│ of defense-in-depth but insufficient│
-│ as primary defense.                 │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-19: Backup &amp; Disaster Recovery</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ BACKUP &amp; DISASTER RECOVERY          │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Implement the 3-2-1 backup          │
-│ strategy: 3 copies of data, 2       │
-│ different storage types, 1 offsite  │
-│ copy. Test restore procedures       │
-│ quarterly.                          │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Enables rapid recovery from         │
-│ ransomware. Ensures data            │
-│ availability even if primary        │
-│ systems are compromised. Critical   │
-│ for business continuity.            │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-23: IR Program &amp; Runbooks</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ IR PROGRAM &amp; RUNBOOKS               │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: NETWORK             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Establish an incident response      │
-│ program with detailed runbooks for  │
-│ common scenarios: malware infection,│
-│ data exfiltration, ransomware,      │
-│ insider threats, supply chain       │
-│ compromise. Include roles,          │
-│ responsibilities, and communication │
-│ plans.                              │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Enables faster, more coordinated    │
-│ response when incidents occur.      │
-│ Reduces confusion during high-      │
-│ pressure situations. Improves       │
-│ incident containment and recovery   │
-│ time.                               │
-└─────────────────────────────────────┘
-</code></pre>
-<hr />
-<h3>ADVANCED DEFENSES (15 Budget Each)</h3>
-<h4>Card D-07: Multi-Factor Authentication (MFA)</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ MULTI-FACTOR AUTHENTICATION (MFA)   │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: CREDENTIAL ABUSE    │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy MFA for all remote access    │
-│ (VPN, RDP), email, and admin        │
-│ portals. Use authenticator apps or  │
-│ hardware tokens (not SMS). Enforce  │
-│ MFA on sensitive user accounts.     │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Makes compromised credentials       │
-│ useless without the second factor.  │
-│ Blocks credential stuffing attacks. │
-│ Most effective single security      │
-│ measure against account takeover.   │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-08: EDR (Endpoint Detection &amp; Response)</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ EDR (ENDPOINT DETECTION &amp; RESPONSE) │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy EDR agent on all endpoints.  │
-│ Monitor process execution, file     │
-│ creation, registry modifications,   │
-│ and memory injection attempts.      │
-│ Enable behavioral analytics and     │
-│ automated response.                 │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Detects living-off-the-land attacks │
-│ (PowerShell, cmd, scheduled tasks). │
-│ Enables fast incident response and  │
-│ threat hunting. Provides deep       │
-│ visibility into attack progression. │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-09: Network Segmentation</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ NETWORK SEGMENTATION                │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: NETWORK             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Implement VLANs and microsegmentation│
-│ to separate user workstations from  │
-│ servers. Deploy firewall rules      │
-│ between segments. Implement zero-   │
-│ trust network access controls.      │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Prevents lateral movement via SMB   │
-│ and other internal protocols.       │
-│ Limits blast radius of compromise.  │
-│ Forces attackers to find alternate  │
-│ paths. Combined with MFA, highly    │
-│ effective.                          │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-10: SIEM Correlation Rules</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ SIEM CORRELATION RULES              │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: NETWORK             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Create SIEM rules to detect attack  │
-│ patterns: failed login spikes,      │
-│ privilege escalation attempts,      │
-│ unusual process creation, scheduled │
-│ task creation, and data exfil       │
-│ indicators.                         │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Correlates events across logs to    │
-│ detect multi-step attacks. Reduces  │
-│ alert fatigue through smart         │
-│ aggregation. Enables faster         │
-│ investigation and response.         │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-11: Data Loss Prevention (DLP)</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ DATA LOSS PREVENTION (DLP)          │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: DATA EXFIL          │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy DLP to monitor outbound data │
-│ transfers. Classify sensitive data  │
-│ (customer PII, source code, trade   │
-│ secrets). Block or alert on         │
-│ unauthorized transfers to cloud     │
-│ storage, email, USB, or external    │
-│ networks.                           │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Prevents SQL database exfiltration  │
-│ and bulk data theft. Detects        │
-│ unusual data access patterns.       │
-│ Enforces data security policies.    │
-│ Works best with strong authentication│
-│ and encryption.                     │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-12: Password Manager &amp; Vault</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ PASSWORD MANAGER &amp; VAULT            │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: CREDENTIAL ABUSE    │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy enterprise password vault    │
-│ (CyberArk, HashiCorp Vault). Enforce│
-│ strong unique passwords. Implement  │
-│ password rotation policies for      │
-│ service accounts. Enable audit      │
-│ logging for credential access.      │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Prevents credential reuse attacks.  │
-│ Makes credential stuffing difficult.│
-│ Provides audit trail for compliance │
-│ and incident investigation.         │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-18: Intrusion Prevention System (IPS)</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ INTRUSION PREVENTION SYSTEM (IPS)   │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: WEB EXPLOIT         │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy network-based IPS with       │
-│ exploit signatures. Monitor for     │
-│ known CVE exploitation patterns.    │
-│ Configure WAF (Web Application      │
-│ Firewall) rules for SQL injection,  │
-│ XSS, and other OWASP Top 10 attacks.│
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Blocks exploitation attempts in     │
-│ transit. Prevents watering hole and │
-│ web exploit attacks. Most effective │
-│ when combined with patching.        │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-24: Threat Intelligence Integration</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ THREAT INTELLIGENCE INTEGRATION     │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasures: NETWORK,           │
-│                  DATA EXFIL         │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Subscribe to threat intelligence    │
-│ feeds (MISP, VirusTotal, AlienVault │
-│ OTX). Integrate IOCs (Indicators of │
-│ Compromise) into firewall, SIEM,    │
-│ and proxy. Participate in           │
-│ information sharing communities.    │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Enables faster detection of known   │
-│ malicious IPs and domains.          │
-│ Identifies emerging threats         │
-│ targeting your industry. Reduces    │
-│ detection time from days to minutes.│
-└─────────────────────────────────────┘
-</code></pre>
-<hr />
-<h3>ELITE DEFENSES (25 Budget Each)</h3>
-<h4>Card D-13: Threat Hunting Program</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ THREAT HUNTING PROGRAM              │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Establish proactive threat hunting  │
-│ using MITRE ATT&amp;CK framework.       │
-│ Hunt for living-off-the-land        │
-│ techniques, anomalous processes,    │
-│ suspicious registry changes, and    │
-│ memory injection. Use automated     │
-│ tools (OSQuery, Velociraptor).      │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Finds advanced attacks that bypass  │
-│ signature-based detection. Detects  │
-│ LSASS dumping, scheduled task       │
-│ persistence, and registry backdoors.│
-│ Reduces dwell time significantly.   │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-14: Memory Forensics</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ MEMORY FORENSICS                    │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy memory capture and analysis  │
-│ (Volatility, Memoryze). Create      │
-│ memory images of suspicious systems.│
-│ Analyze for credential dumping,     │
-│ injected code, and rootkits. Extract│
-│ evidence for incident response.     │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Detects Mimikatz attacks and        │
-│ credential harvesting. Reveals      │
-│ attacker activities hidden from     │
-│ disk forensics. Critical for        │
-│ identifying advanced persistence    │
-│ mechanisms.                         │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-15: Deception Technology (Honeypots)</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ DECEPTION TECHNOLOGY (HONEYPOTS)    │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: NETWORK             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy decoy systems (fake file     │
-│ servers, databases, credentials)    │
-│ to detect lateral movement. Create  │
-│ canary tokens that alert when       │
-│ accessed. Deploy honeypots for web  │
-│ exploit detection.                  │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Any access to honeypots indicates   │
-│ active compromise. Detects lateral  │
-│ movement with zero false positives. │
-│ Slows attacker progress and forces  │
-│ reconnaissance, increasing detection│
-│ time.                               │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-16: Credential Guard &amp; Secure Boot</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ CREDENTIAL GUARD &amp; SECURE BOOT      │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: CREDENTIAL ABUSE    │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Enable Windows Credential Guard to  │
-│ isolate LSASS in virtualized        │
-│ container. Implement UEFI Secure    │
-│ Boot to prevent bootkit attacks.    │
-│ Enable TPM attestation for device   │
-│ integrity validation.               │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Makes Mimikatz credential dumping   │
-│ ineffective. Prevents bootloader    │
-│ manipulation. Ensures firmware      │
-│ integrity. Blocks entire classes of │
-│ attacks targeting early boot stage. │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-17: Advanced Malware Sandbox</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ ADVANCED MALWARE SANDBOX            │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy advanced sandboxing solution │
-│ (Cuckoo, Detonate, hybrid-analysis).│
-│ Analyze suspicious files/URLs in    │
-│ isolated environments. Generate     │
-│ behavioral indicators and YARA      │
-│ rules. Share IOCs with threat intel.│
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Detects zero-day malware and unknown│
-│ exploits. Analyzes evasion tactics. │
-│ Generates detection rules for SIEM. │
-│ Prevents spread of novel malware.   │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-20: Zero Trust Access Control</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ ZERO TRUST ACCESS CONTROL           │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: CREDENTIAL ABUSE    │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Implement zero-trust architecture:  │
-│ verify every access request         │
-│ regardless of source. Deploy device │
-│ identity, user identity, and        │
-│ behavior analytics. Implement       │
-│ conditional access policies.        │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Eliminates implicit trust based on  │
-│ network location. Even compromised  │
-│ devices cannot access sensitive     │
-│ resources without proper            │
-│ authentication and behavior         │
-│ validation.                         │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-21: Container Security &amp; Orchestration</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ CONTAINER SECURITY &amp; ORCHESTRATION  │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy container runtime security   │
-│ (Falco, Sysdig). Implement image    │
-│ scanning for vulnerabilities. Use   │
-│ policy enforcement engines (OPA/    │
-│ Gatekeeper). Implement network      │
-│ policies for container              │
-│ segmentation.                       │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Detects container escape attempts.  │
-│ Prevents vulnerable images from     │
-│ running. Limits lateral movement    │
-│ within containerized environments.  │
-│ Critical for modern cloud           │
-│ applications.                       │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-22: Security Information &amp; Event Management (SIEM)</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ SECURITY INFO &amp; EVENT MGMT (SIEM)   │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: NETWORK             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy enterprise SIEM (Splunk,     │
-│ ELK, QRadar). Centralize logs from  │
-│ all sources. Implement automated    │
-│ correlation rules, threat           │
-│ intelligence integration, and       │
-│ incident response workflows.        │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Provides centralized visibility     │
-│ into all security events. Enables   │
-│ rapid threat detection and          │
-│ investigation. Foundation for a     │
-│ mature incident response program.   │
-└─────────────────────────────────────┘
-</code></pre>
-<hr />
+<p>The 24 defense cards (D-01 to D-24) are the shared defense deck, used by
+both Incident Response and Hardening. They are defined once, in
+cards/hardening/core-deck/defense-cards.md,
+which is the canonical source. Edit them there; both modules' print
+decks and bundles build from that file.</p>
 <h2>Sample Printable Card Layouts</h2>
 <h3>Print Instructions</h3>
 <ol>
@@ -3324,7 +2701,276 @@ Example (4-card chain):
 <p>Application whitelisting, behavioral analytics, container security, cloud security posture management, response playbooks, and backup/DR variants — see <code>../expansion-deck/advanced-defenses.md</code>.</p>
 <hr />
 <p><em>Sample card sheets for Incident Zero board game</em>
-<em>For complete game rules, see <code>docs/rules/core-rules.md</code> and <code>docs/rules/module-incident-response.md</code></em></p></section><section class="doc-break"><p class="doc-src">cards/incident-response/expansion-deck/advanced-threats.md</p><h1>Incident Zero: Expansion Threat Cards</h1>
+<em>For complete game rules, see <code>docs/rules/core-rules.md</code> and <code>docs/rules/module-incident-response.md</code></em></p></section><section class="doc-break"><p class="doc-src">cards/hardening/core-deck/defense-cards.md</p><h1>Hardening Module: Defense Cards (Shared with Incident Response)</h1>
+<p><strong>Version:</strong> 2.2 - Playtest Edition
+<strong>Last Updated:</strong> July 2026</p>
+<hr />
+<h2>Overview</h2>
+<p>These 24 Defense Cards are <strong>shared between the Incident Response and Hardening modules</strong>, and this file is their single canonical source. In Hardening, teams deploy these same defenses to build defense-in-depth and test them against Pentester Tactics. Both modules' print decks and bundles build the defense cards from here.</p>
+<ul>
+<li><strong>Total Cards:</strong> 24</li>
+<li><strong>Tiers:</strong> BASIC (10 Budget), ADVANCED (15 Budget), ELITE (25 Budget)</li>
+<li><strong>Distribution:</strong> 8 cards per tier, 6 threat vectors represented</li>
+<li><strong>Used In:</strong> Both Incident Response and Hardening modules</li>
+</ul>
+<hr />
+<h2>Defense Card Organization</h2>
+<h3>Tier System</h3>
+<ul>
+<li><strong>BASIC (10 Budget):</strong> Fundamental tools and procedures (8 cards)</li>
+<li><strong>ADVANCED (15 Budget):</strong> Specialized investigative techniques (8 cards)</li>
+<li><strong>ELITE (25 Budget):</strong> Cutting-edge detection and response (8 cards)</li>
+</ul>
+<p><strong>Note (v2.2):</strong> Tiers are grouped by section below. Card IDs are stable and do not renumber when a card's tier changes, so IDs within a section are not always contiguous.</p>
+<h3>Countermeasure Vectors</h3>
+<ul>
+<li><code>SOCIAL_ENGINEERING</code></li>
+<li><code>WEB_EXPLOIT</code></li>
+<li><code>CREDENTIAL_ABUSE</code></li>
+<li><code>MALWARE</code></li>
+<li><code>NETWORK</code></li>
+<li><code>DATA_EXFIL</code></li>
+</ul>
+<p><strong>Vectors: plural convention (v2.2):</strong> Most defenses list a single vector. A few list two (marked "Vectors:"). A dual-tagged defense counts as a vector match for <strong>either</strong> listed vector.</p>
+<hr />
+<h2>BASIC TIER DEFENSES (10 Budget Each)</h2>
+<h3>D-01: Email Authentication Setup</h3>
+<p><strong>Tier:</strong> BASIC (10 Budget)
+<strong>Vector:</strong> SOCIAL_ENGINEERING</p>
+<p>Deploy SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), and DMARC (Domain Message Authentication, Reporting &amp; Conformance) to prevent email spoofing.</p>
+<p><strong>Effect:</strong> Blocks phishing emails claiming to be from your domain. Requires attackers to find alternative vectors.</p>
+<p><strong>Used Against:</strong> T-01 (Phishing Campaign)</p>
+<hr />
+<h3>D-02: User Security Training</h3>
+<p><strong>Tier:</strong> BASIC (10 Budget)
+<strong>Vector:</strong> SOCIAL_ENGINEERING</p>
+<p>Conduct phishing awareness training for all staff. Teach recognition of suspicious links, sender spoofing, urgency tactics, and credential harvesting attempts.</p>
+<p><strong>Effect:</strong> Reduces successful phishing rate by 70-80%. Users become your first line of defense.</p>
+<p><strong>Used Against:</strong> T-01, T-02 (Phishing, Watering Hole)</p>
+<hr />
+<h3>D-03: Windows Update Patching</h3>
+<p><strong>Tier:</strong> BASIC (10 Budget)
+<strong>Vector:</strong> WEB_EXPLOIT</p>
+<p>Deploy automated Windows Update management across all systems. Establish patch deployment timelines (critical = 48 hours, high = 2 weeks).</p>
+<p><strong>Effect:</strong> Closes browser and kernel vulnerabilities. Prevents watering hole and exploit kit attacks.</p>
+<p><strong>Used Against:</strong> T-02 (Watering Hole), T-05 (Privilege Escalation)</p>
+<hr />
+<h3>D-04: Network Firewall Rules</h3>
+<p><strong>Tier:</strong> BASIC (10 Budget)
+<strong>Vector:</strong> NETWORK</p>
+<p>Deploy perimeter firewall rules to block unauthorized outbound protocols. Default-deny for unusual ports and known malware C2 domains.</p>
+<p><strong>Effect:</strong> Prevents early-stage lateral movement and C2 beaconing. Slows attacker reconnaissance.</p>
+<p><strong>Used Against:</strong> T-04 (Lateral Movement), T-09 (C2 Beaconing)</p>
+<hr />
+<h3>D-05: Log Centralization</h3>
+<p><strong>Tier:</strong> BASIC (10 Budget)
+<strong>Vector:</strong> MALWARE</p>
+<p>Deploy centralized log aggregation (syslog, Splunk, ELK). Forward Windows Event Logs, firewall logs, DNS queries, and proxy logs to central SIEM.</p>
+<p><strong>Effect:</strong> Makes local log tampering difficult. Provides investigative visibility into attacker activities. Foundation for threat hunting.</p>
+<p><strong>Used Against:</strong> T-07, T-08 (Persistence attacks)</p>
+<hr />
+<h3>D-06: Basic Antivirus Deployment</h3>
+<p><strong>Tier:</strong> BASIC (10 Budget)
+<strong>Vector:</strong> MALWARE</p>
+<p>Deploy signature-based antivirus across all endpoints. Enable automatic definition updates (daily). Configure real-time file and email scanning.</p>
+<p><strong>Effect:</strong> Catches known malware variants. Does not detect zero-day or polymorphic malware. Useful as part of defense-in-depth.</p>
+<p><strong>Used Against:</strong> T-05, T-07, T-08 (Malware-based attacks)</p>
+<hr />
+<h3>D-19: Backup &amp; Disaster Recovery</h3>
+<p><strong>Tier:</strong> BASIC (10 Budget) <em>(v2.2 — retiered from ELITE; 3-2-1 backups are fundamental hygiene)</em>
+<strong>Vector:</strong> MALWARE</p>
+<p>Implement 3-2-1 backup strategy: 3 copies of data, 2 different storage types, 1 offsite copy. Test restore procedures quarterly.</p>
+<p><strong>Effect:</strong> Enables rapid recovery from ransomware. Ensures data availability even if primary systems are compromised. Critical for business continuity.</p>
+<p><strong>Used Against:</strong> T-07, T-08, T-10, T-11, T-12 (Persistence and exfil attacks)</p>
+<hr />
+<h3>D-23: IR Program &amp; Runbooks</h3>
+<p><strong>Tier:</strong> BASIC (10 Budget) <em>(v2.2 — retiered from ELITE and renamed from "Incident Response Playbooks" to avoid confusion with the Hardening "Create Playbook" action)</em>
+<strong>Vector:</strong> NETWORK</p>
+<p>Establish an incident response program with detailed runbooks for common scenarios: malware infection, data exfiltration, ransomware, insider threats, supply chain compromise. Include roles, responsibilities, communication plans.</p>
+<p><strong>Effect:</strong> Enables faster, more coordinated response when incidents occur. Reduces confusion during high-pressure situations. Improves incident containment and recovery time.</p>
+<p><strong>Used Against:</strong> T-09, T-10, T-11, T-12 (All C2 &amp; Exfil attacks)</p>
+<hr />
+<h2>ADVANCED TIER DEFENSES (15 Budget Each)</h2>
+<h3>D-07: Multi-Factor Authentication (MFA)</h3>
+<p><strong>Tier:</strong> ADVANCED (15 Budget)
+<strong>Vector:</strong> CREDENTIAL_ABUSE</p>
+<p>Deploy MFA for all remote access (VPN, RDP), email, and admin portals. Use authenticator apps or hardware tokens (not SMS).</p>
+<p><strong>Effect:</strong> Makes compromised credentials useless without the second factor. Blocks credential stuffing attacks.</p>
+<p><strong>Used Against:</strong> T-03 (Compromised Credentials), T-06 (Mimikatz)</p>
+<hr />
+<h3>D-08: EDR (Endpoint Detection &amp; Response)</h3>
+<p><strong>Tier:</strong> ADVANCED (15 Budget)
+<strong>Vector:</strong> MALWARE</p>
+<p>Deploy EDR agent on all endpoints. Monitor process execution, file creation, registry modifications, and memory injection attempts. Enable behavioral analytics.</p>
+<p><strong>Effect:</strong> Detects living-off-the-land attacks (PowerShell, cmd, scheduled tasks). Provides deep visibility into attack progression.</p>
+<p><strong>Used Against:</strong> T-05 (Priv Esc), T-07, T-08 (Persistence)</p>
+<hr />
+<h3>D-09: Network Segmentation</h3>
+<p><strong>Tier:</strong> ADVANCED (15 Budget)
+<strong>Vector:</strong> NETWORK</p>
+<p>Implement VLANs and microsegmentation to separate user workstations from servers. Deploy firewall rules between segments. Implement zero-trust network access controls.</p>
+<p><strong>Effect:</strong> Prevents lateral movement via SMB and other internal protocols. Limits blast radius of compromise.</p>
+<p><strong>Used Against:</strong> T-04 (Lateral Movement), T-06 (Credential Dumping spread)</p>
+<hr />
+<h3>D-10: SIEM Correlation Rules</h3>
+<p><strong>Tier:</strong> ADVANCED (15 Budget)
+<strong>Vector:</strong> NETWORK</p>
+<p>Create SIEM rules to detect attack patterns: failed login spikes, privilege escalation attempts, unusual process creation, scheduled task creation, and data exfil indicators.</p>
+<p><strong>Effect:</strong> Correlates events across logs to detect multi-step attacks. Enables faster investigation and response.</p>
+<p><strong>Used Against:</strong> T-04, T-05, T-06, T-07, T-08, T-09 (Detection across entire chain)</p>
+<hr />
+<h3>D-11: Data Loss Prevention (DLP)</h3>
+<p><strong>Tier:</strong> ADVANCED (15 Budget)
+<strong>Vector:</strong> DATA_EXFIL</p>
+<p>Deploy DLP to monitor outbound data transfers. Classify sensitive data (customer PII, source code, trade secrets). Block or alert on unauthorized transfers.</p>
+<p><strong>Effect:</strong> Prevents SQL database exfiltration and bulk data theft. Detects unusual data access patterns. Enforces data security policies.</p>
+<p><strong>Used Against:</strong> T-10, T-11, T-12 (Data exfiltration attacks)</p>
+<hr />
+<h3>D-12: Password Manager &amp; Vault</h3>
+<p><strong>Tier:</strong> ADVANCED (15 Budget)
+<strong>Vector:</strong> CREDENTIAL_ABUSE</p>
+<p>Deploy enterprise password vault (CyberArk, HashiCorp Vault). Enforce strong unique passwords. Implement password rotation policies for service accounts.</p>
+<p><strong>Effect:</strong> Prevents credential reuse attacks. Makes credential stuffing difficult. Provides audit trail for compliance and incident investigation.</p>
+<p><strong>Used Against:</strong> T-03, T-06 (Credential attacks)</p>
+<hr />
+<h3>D-18: Intrusion Prevention System (IPS)</h3>
+<p><strong>Tier:</strong> ADVANCED (15 Budget) <em>(v2.2 — retiered from ELITE; IPS/WAF appliances are standard mid-tier controls)</em>
+<strong>Vector:</strong> WEB_EXPLOIT</p>
+<p>Deploy network-based IPS with exploit signatures. Monitor for known CVE exploitation patterns. Configure WAF (Web Application Firewall) rules for SQL injection, XSS, and OWASP Top 10 attacks.</p>
+<p><strong>Effect:</strong> Blocks exploitation attempts in transit. Prevents watering hole and web exploit attacks. Most effective when combined with patching.</p>
+<p><strong>Used Against:</strong> T-02 (Watering Hole), T-05 (Exploits)</p>
+<hr />
+<h3>D-24: Threat Intelligence Integration</h3>
+<p><strong>Tier:</strong> ADVANCED (15 Budget) <em>(v2.2 — retiered from ELITE; community feeds like MISP/OTX are affordable)</em>
+<strong>Vectors:</strong> NETWORK, DATA_EXFIL <em>(v2.2 — dual-tagged; counts as a match for either vector)</em></p>
+<p>Subscribe to threat intelligence feeds (MISP, VirusTotal, AlienVault OTX). Integrate IOCs (Indicators of Compromise) into firewall, SIEM, and proxy. Participate in information sharing communities.</p>
+<p><strong>Effect:</strong> Enables faster detection of known malicious IPs and domains. Identifies emerging threats targeting your industry. Reduces detection time from days to minutes.</p>
+<p><strong>Used Against:</strong> T-09 (C2 Beaconing), T-10, T-11, T-12 (Exfil detection)</p>
+<hr />
+<h2>ELITE TIER DEFENSES (25 Budget Each)</h2>
+<h3>D-13: Threat Hunting Program</h3>
+<p><strong>Tier:</strong> ELITE (25 Budget)
+<strong>Vector:</strong> MALWARE</p>
+<p>Establish proactive threat hunting using MITRE ATT&amp;CK framework. Hunt for living-off-the-land techniques, anomalous processes, suspicious registry changes, and memory injection.</p>
+<p><strong>Effect:</strong> Finds advanced attacks that bypass signature-based detection. Detects LSASS dumping, scheduled task persistence, and registry backdoors. Reduces dwell time significantly.</p>
+<p><strong>Used Against:</strong> T-05, T-07, T-08 (Advanced persistence)</p>
+<hr />
+<h3>D-14: Memory Forensics</h3>
+<p><strong>Tier:</strong> ELITE (25 Budget)
+<strong>Vector:</strong> MALWARE</p>
+<p>Deploy memory capture and analysis (Volatility, Memoryze). Create memory images of suspicious systems. Analyze for credential dumping, injected code, and rootkits.</p>
+<p><strong>Effect:</strong> Detects Mimikatz attacks and credential harvesting. Reveals attacker activities hidden from disk forensics. Critical for identifying advanced persistence mechanisms.</p>
+<p><strong>Used Against:</strong> T-06 (Mimikatz), T-07, T-08 (In-memory attacks)</p>
+<hr />
+<h3>D-15: Deception Technology (Honeypots)</h3>
+<p><strong>Tier:</strong> ELITE (25 Budget)
+<strong>Vector:</strong> NETWORK</p>
+<p>Deploy decoy systems (fake file servers, databases, credentials) to detect lateral movement. Create canary tokens that alert when accessed.</p>
+<p><strong>Effect:</strong> Any access to honeypots indicates active compromise. Detects lateral movement with zero false positives. Slows attacker progress and forces reconnaissance.</p>
+<p><strong>Used Against:</strong> T-04 (Lateral Movement), T-06 (Credential abuse)</p>
+<hr />
+<h3>D-16: Credential Guard &amp; Secure Boot</h3>
+<p><strong>Tier:</strong> ELITE (25 Budget)
+<strong>Vector:</strong> CREDENTIAL_ABUSE</p>
+<p>Enable Windows Credential Guard to isolate LSASS in virtualized container. Implement UEFI Secure Boot to prevent bootkit attacks. Enable TPM attestation.</p>
+<p><strong>Effect:</strong> Makes Mimikatz credential dumping ineffective. Prevents bootloader manipulation. Ensures firmware integrity. Blocks entire classes of early-boot attacks.</p>
+<p><strong>Used Against:</strong> T-06 (Mimikatz), T-07, T-08 (Persistence)</p>
+<hr />
+<h3>D-17: Advanced Malware Sandbox</h3>
+<p><strong>Tier:</strong> ELITE (25 Budget)
+<strong>Vector:</strong> MALWARE</p>
+<p>Deploy advanced sandboxing solution (Cuckoo, Detonate, hybrid-analysis). Analyze suspicious files/URLs in isolated environments. Generate behavioral indicators and YARA rules.</p>
+<p><strong>Effect:</strong> Detects zero-day malware and unknown exploits. Analyzes evasion tactics. Generates detection rules for SIEM. Prevents spread of novel malware.</p>
+<p><strong>Used Against:</strong> T-05 (Privilege Escalation), T-07, T-08 (Malware persistence)</p>
+<hr />
+<h3>D-20: Zero Trust Access Control</h3>
+<p><strong>Tier:</strong> ELITE (25 Budget)
+<strong>Vector:</strong> CREDENTIAL_ABUSE</p>
+<p>Implement zero-trust architecture: verify every access request regardless of source. Deploy device identity, user identity, and behavior analytics. Implement conditional access policies.</p>
+<p><strong>Effect:</strong> Eliminates implicit trust based on network location. Even compromised devices cannot access sensitive resources without proper authentication and behavior validation.</p>
+<p><strong>Used Against:</strong> T-03, T-06 (Credential abuse), T-04 (Lateral movement)</p>
+<hr />
+<h3>D-21: Container Security &amp; Orchestration</h3>
+<p><strong>Tier:</strong> ELITE (25 Budget)
+<strong>Vector:</strong> MALWARE</p>
+<p>Deploy container runtime security (Falco, Sysdig). Implement image scanning for vulnerabilities. Use policy enforcement engines (OPA/Gatekeeper). Implement network policies for container segmentation.</p>
+<p><strong>Effect:</strong> Detects container escape attempts. Prevents vulnerable images from running. Limits lateral movement within containerized environments. Critical for modern cloud applications.</p>
+<p><strong>Used Against:</strong> T-05 (Priv Esc), T-04 (Lateral Movement in cloud)</p>
+<hr />
+<h3>D-22: Security Information &amp; Event Management (SIEM)</h3>
+<p><strong>Tier:</strong> ELITE (25 Budget)
+<strong>Vector:</strong> NETWORK</p>
+<p>Deploy enterprise SIEM (Splunk, ELK, QRadar). Centralize logs from all sources. Implement automated correlation rules, threat intelligence integration, and incident response workflows.</p>
+<p><strong>Effect:</strong> Provides centralized visibility into all security events. Enables rapid threat detection and investigation. Foundation for mature incident response program.</p>
+<p><strong>Used Against:</strong> T-04, T-06, T-07, T-08, T-09, T-10 (Detection across entire attack chain)</p>
+<hr />
+<h2>Defense Card Summary</h2>
+<h3>Distribution by Tier (v2.2)</h3>
+<ul>
+<li><strong>BASIC (10 Budget):</strong> 8 cards — D-01, D-02, D-03, D-04, D-05, D-06, D-19, D-23</li>
+<li><strong>ADVANCED (15 Budget):</strong> 8 cards — D-07, D-08, D-09, D-10, D-11, D-12, D-18, D-24</li>
+<li><strong>ELITE (25 Budget):</strong> 8 cards — D-13, D-14, D-15, D-16, D-17, D-20, D-21, D-22</li>
+</ul>
+<h3>Distribution by Vector (v2.2)</h3>
+<ul>
+<li><strong>SOCIAL_ENGINEERING:</strong> D-01, D-02 (2 cards)</li>
+<li><strong>WEB_EXPLOIT:</strong> D-03, D-18 (2 cards)</li>
+<li><strong>CREDENTIAL_ABUSE:</strong> D-07, D-12, D-16, D-20 (4 cards)</li>
+<li><strong>MALWARE:</strong> D-05, D-06, D-08, D-13, D-14, D-17, D-19, D-21 (8 cards)</li>
+<li><strong>NETWORK:</strong> D-04, D-09, D-10, D-15, D-22, D-23, D-24 (7 cards)</li>
+<li><strong>DATA_EXFIL:</strong> D-11, D-24 (2 cards)</li>
+</ul>
+<p><strong>Note:</strong> 24 cards total. D-24 is dual-tagged (NETWORK + DATA_EXFIL) and appears in both rows, so vector-row counts sum to 25 tags across 24 cards.</p>
+<hr />
+<h2>How These Cards Are Used in Hardening</h2>
+<h3>Deploy Action</h3>
+<p>Blue Team selects a Defense Card from their hand and deploys it:
+- <strong>Cost:</strong> 10/15/25 Budget depending on tier
+- <strong>Roll Required:</strong> None—automatic success
+- <strong>Effect:</strong> Defense immediately becomes active and counts toward Security Score
+- <strong>(v2.2)</strong> Two BASIC defenses may be deployed together as a single action</p>
+<h3>Pentester Challenge (v2.2 — one canonical formula)</h3>
+<p>When a Pentester Tactic is drawn (see Pentester Tactic Cards file), the Blue Team chooses <strong>one</strong> deployed defense to resolve it with:</p>
+<blockquote>
+<p><strong>Defense roll = d20 + printed defense bonus for the chosen defense (from the tactic card's bonus list) + hardening upgrades on that defense (+2 each) + relevant playbook (+3)</strong></p>
+<p>Success if the total is <strong>≥ the tactic card's printed DC</strong>.</p>
+</blockquote>
+<p>See Module: Hardening for the full resolution procedure and a worked example.</p>
+<h3>Strategic Layering</h3>
+<p>Multiple defenses work together:
+- BASIC defenses are cheap but carry small printed bonuses against tactics
+- ADVANCED defenses provide good cost/effectiveness balance
+- ELITE defenses are expensive but carry the largest printed bonuses against sophisticated tactics
+- Layering across vectors matters: each tactic card lists which defenses earn bonuses, so broad coverage means you always have a strong defense to choose</p>
+<hr />
+<h2>Print Instructions</h2>
+<ol>
+<li>Print on cardstock (250 gsm minimum) for durability</li>
+<li>Cut along dotted lines</li>
+<li>Optional: Laminate or use sleeves for durability and reusability</li>
+<li>Consider color-coding by vector for visual quick reference:</li>
+<li><strong>SOCIAL_ENGINEERING:</strong> Red</li>
+<li><strong>WEB_EXPLOIT:</strong> Orange</li>
+<li><strong>CREDENTIAL_ABUSE:</strong> Blue</li>
+<li><strong>MALWARE:</strong> Purple</li>
+<li><strong>NETWORK:</strong> Green</li>
+<li><strong>DATA_EXFIL:</strong> Cyan</li>
+</ol>
+<hr />
+<h2>Notes on Card Reusability</h2>
+<p>These 24 Defense Cards are the <strong>same cards used in Incident Response module</strong>. The difference in usage:</p>
+<ul>
+<li><strong>In Incident Response:</strong> Blue Team deploys defenses to reveal hidden threats and earn points</li>
+<li><strong>In Hardening:</strong> Blue Team deploys defenses to prepare for Pentester Tactics and build resilience</li>
+</ul>
+<p>This allows educators to:
+- Use one physical deck for both modules
+- Teach defense-in-depth concepts in sequence
+- Show how defenses complement each other</p>
+<hr />
+<p><em>Hardening Module: Defense Cards</em>
+<em>Part of Incident Zero, a modular cybersecurity board game</em>
+<em>v2.2 - Playtest Edition</em></p></section><section class="doc-break"><p class="doc-src">cards/incident-response/expansion-deck/advanced-threats.md</p><h1>Incident Zero: Expansion Threat Cards</h1>
 <h2>Advanced Attack Scenarios &amp; Additional Threats</h2>
 <p>This document provides additional Threat Cards for expanding <strong>Incident Zero</strong> gameplay beyond the base 12-card deck. These cards introduce more sophisticated attack vectors and modern threat landscape scenarios.</p>
 <hr />

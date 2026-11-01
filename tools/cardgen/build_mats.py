@@ -15,8 +15,10 @@ W, H = 3508, 2480  # A4 landscape at 300 DPI
 M = 130            # page margin
 INK, PAPER, MUTED, GLOW = "#161616", "#FFFFFF", "#5A5A5A", "#2E9E4F"
 
-BOLD = "/System/Library/Fonts/Supplemental/Courier New Bold.ttf"
-MONO = "/System/Library/Fonts/Menlo.ttc"
+from fonts import bold_path, mono_path
+
+BOLD = bold_path()
+MONO = mono_path()
 
 
 def F(path, size):

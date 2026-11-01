@@ -26,9 +26,36 @@
 **Application Type:** Modern cloud-native applications built as multiple small services
 
 **Description:**
+Microservices in containers (Docker), orchestrated by Kubernetes, Swarm or ECS; each service scales on its own. Works with ARCH-05; needs a container registry.
+
+**Key Concerns (Security Perspective):**
+- Many attack surfaces
+- Container escape to host
+- Compromised registry images
+- Exposed secrets/API keys
+- Lateral movement without network policies
+- Distributed logs; hard data tracing
+
+**Defense Strategy:**
+- Runtime security monitoring (Falco, Sysdig)
+- Scan and sign images before deployment
+- Network policies between services
+- Pod security: no privilege escalation
+- Secrets in a vault, not environment variables
+- Aggregate logs to SIEM
+
+**Incident Response Impact:**
+- Compromise can stay isolated if network policies hold
+- Container escape gives host access
+- Poisoned image hits all deployments
+- Forensics need aggregated logs
+
+<!-- print:stop -->
+
+**Description (full):**
 Applications broken into microservices running in containers (Docker). Each service is a separate container that can scale independently. Containers are orchestrated by a platform (Kubernetes, Docker Swarm, ECS).
 
-**Key Characteristics:**
+**Key Characteristics (full):**
 - **Services:** Application broken into small, focused services
 - **Containers:** Each service runs in a container (isolated environment)
 - **Orchestration:** Platform automatically manages container deployment, scaling, and recovery
@@ -43,7 +70,7 @@ Applications broken into microservices running in containers (Docker). Each serv
 - Velocity: Deploy microservices independently (faster development)
 - Cost: Pay only for resources used (serverless principles)
 
-**Key Concerns (Security Perspective):**
+**Key Concerns (Security Perspective) (full):**
 - Complexity: Many moving parts, many potential attack surfaces
 - Container Escape: Attacker in one container might escape to host
 - Supply Chain: Container images come from registries (may be compromised)
@@ -52,7 +79,7 @@ Applications broken into microservices running in containers (Docker). Each serv
 - Compliance: Tracing data across microservices complicated
 - Logging: Distributed across many containers (aggregation required)
 
-**Defense Strategy:**
+**Defense Strategy (full):**
 - **Container Runtime Security:** Monitor and restrict container behavior (Falco, Sysdig)
 - **Image Scanning:** Scan images for vulnerabilities before deployment
 - **Network Policies:** Kubernetes network policies restrict inter-service communication
@@ -61,14 +88,14 @@ Applications broken into microservices running in containers (Docker). Each serv
 - **Secrets Vault:** Use HashiCorp Vault or cloud native secrets (not environment variables)
 - **SIEM Integration:** Aggregate logs from all containers
 
-**Network Interactions:**
+**Network Interactions (full):**
 - **Works with:** Cloud-native architecture (ARCH-05)
 - **Requires:** Container orchestration platform (Kubernetes)
 - **Requires:** Container registry (Docker Hub, ECR, ACR, GCR)
 - **Requires:** Secrets management (HashiCorp Vault, AWS Secrets Manager)
 - **Integrates with:** Microservices architecture (multiple services)
 
-**Incident Response Impact:**
+**Incident Response Impact (full):**
 - Container compromise may be isolated (if network policies work)
 - Container escape would give attacker access to host
 - Supply chain attack on container images affects all deployments
@@ -94,9 +121,36 @@ Applications broken into microservices running in containers (Docker). Each serv
 **Use Cases:** Event-driven processing, API backends, scheduled jobs, data transformation
 
 **Description:**
+Event-driven, stateless functions on provider infrastructure. No servers to manage; auto-scales from zero; 15 minute maximum runtime; pay per execution millisecond.
+
+**Key Concerns (Security Perspective):**
+- Vulnerable or compromised dependencies
+- Secrets in environment variables
+- Overly broad IAM permissions
+- Ephemeral; logs need aggregation
+- Repeat invocation attack (cost/DoS)
+- Hard to audit (multi-tenant)
+
+**Defense Strategy:**
+- Scan dependencies; pin exact versions
+- Secrets manager, not environment variables
+- IAM least privilege
+- Log every invocation (CloudTrail)
+- Rate limit invocations
+- Validate all input strictly
+- VPC for private resources
+
+**Incident Response Impact:**
+- Invocation logs are the only audit trail
+- One vulnerable library hits all functions using it
+- Multi-tenant platform complicates forensics
+
+<!-- print:stop -->
+
+**Description (full):**
 Functions deployed to serverless platform. You write code, platform handles scaling, infrastructure, and execution. You pay only for actual execution time (milliseconds).
 
-**Key Characteristics:**
+**Key Characteristics (full):**
 - **No Infrastructure:** You don't manage servers/containers/VMs
 - **Event-Driven:** Functions triggered by events (API call, message queue, schedule, etc.)
 - **Auto-Scaling:** Automatically scales from zero to thousands of concurrent executions
@@ -111,7 +165,7 @@ Functions deployed to serverless platform. You write code, platform handles scal
 - Velocity: Rapid deployment cycle (seconds)
 - Reduced Attack Surface: No server to compromise (provider manages infrastructure)
 
-**Key Concerns (Security Perspective):**
+**Key Concerns (Security Perspective) (full):**
 - Dependency Management: Function depends on libraries (vulnerable packages)
 - Secrets in Environment Variables: Function needs credentials (hardcoded or env vars)
 - Supply Chain: Libraries may be compromised (dependency attack)
@@ -121,7 +175,7 @@ Functions deployed to serverless platform. You write code, platform handles scal
 - Denial of Service: Function can be invoked repeatedly (cost/resource attack)
 - Compliance: Difficult to audit function execution (multi-tenant platform)
 
-**Defense Strategy:**
+**Defense Strategy (full):**
 - **Dependency Scanning:** Scan dependencies for vulnerabilities
 - **Secrets Management:** Use cloud secrets manager (not environment variables)
 - **IAM Least Privilege:** Function has minimum required permissions
@@ -131,14 +185,14 @@ Functions deployed to serverless platform. You write code, platform handles scal
 - **Input Validation:** Strict validation of all inputs (injection attacks)
 - **Library Pinning:** Pin exact library versions (prevent supply chain attacks)
 
-**Network Interactions:**
+**Network Interactions (full):**
 - **Works with:** Cloud-first architecture (ARCH-05)
 - **Integrates with:** API Gateway (exposes function as HTTP endpoint)
 - **Integrates with:** Message Queues (event-driven triggers)
 - **Requires:** Secrets Manager (for credentials)
 - **Optional:** VPC integration for private resource access
 
-**Incident Response Impact:**
+**Incident Response Impact (full):**
 - Function compromise is possible (code vulnerability or dependency)
 - Function invocation logs are critical (only audit trail)
 - Multi-tenant platform may complicate forensics
@@ -163,9 +217,36 @@ Functions deployed to serverless platform. You write code, platform handles scal
 **Database Types:** Relational (SQL Server, PostgreSQL, MySQL, Oracle), NoSQL (MongoDB, DynamoDB, Cassandra)
 
 **Description:**
+Provider manages the database: backups, patching, failover, replication, encryption, monitoring. Point-in-time recovery built in. Works with ARCH-04/ARCH-05; poor fit for on-premises applications.
+
+**Key Concerns (Security Perspective):**
+- IAM misconfiguration can expose data
+- May be internet-accessible if not restricted
+- Provider-managed keys limit control
+- Audit logging may be off by default
+- Data residency and backups need checks
+- Vendor and multi-tenant trust
+
+**Defense Strategy:**
+- Private endpoints only; disable public IP
+- Access only from the application tier
+- IAM least privilege
+- Customer-managed encryption keys
+- Enable audit logging; alert on suspicious queries
+- Verify backup encryption; credentials in secrets vault
+
+**Incident Response Impact:**
+- Prime target: holds the most valuable data
+- Audit logs may be the only forensics
+- Verify restore to pre-attack state
+- Provider owns baseline security
+
+<!-- print:stop -->
+
+**Description (full):**
 Database managed entirely by cloud provider. You provision database capacity, cloud provider handles: backups, patching, failover, replication, encryption, monitoring.
 
-**Key Characteristics:**
+**Key Characteristics (full):**
 - **Managed:** Cloud provider manages infrastructure (patches, backups, upgrades)
 - **Automated Backup:** Point-in-time recovery (no manual backup configuration)
 - **Replication:** Automatic geo-replication for disaster recovery
@@ -182,7 +263,7 @@ Database managed entirely by cloud provider. You provision database capacity, cl
 - Disaster Recovery: Automated backups and geo-replication
 - Scalability: Transparent scaling without downtime
 
-**Key Concerns (Security Perspective):**
+**Key Concerns (Security Perspective) (full):**
 - IAM Configuration: Database access via IAM roles (misconfiguration exposes data)
 - Network Exposure: Database may be internet-accessible (must restrict)
 - Encryption Keys: Cloud provider manages keys (limited control)
@@ -192,7 +273,7 @@ Database managed entirely by cloud provider. You provision database capacity, cl
 - Supply Chain: Vendor is now part of attack surface
 - Multi-Tenant: Data may share hardware with other customers (trust model)
 
-**Defense Strategy:**
+**Defense Strategy (full):**
 - **Network Isolation:** Database accessible only from application (not internet)
 - **IAM Least Privilege:** Only application has access (not human users)
 - **Encryption Keys:** Use customer-managed keys (not provider-managed)
@@ -202,13 +283,13 @@ Database managed entirely by cloud provider. You provision database capacity, cl
 - **Access Control:** Disable public IP, use private endpoints only
 - **Secrets Management:** Database credentials in secrets vault (not hardcoded)
 
-**Network Interactions:**
+**Network Interactions (full):**
 - **Works with:** Cloud-first architecture (ARCH-05) or Cloud Hybrid (ARCH-04)
 - **Integrates with:** Application tier (via private endpoint)
 - **Requires:** Secrets management (for credentials)
 - **Incompatible with:** On-premises applications (latency/connectivity issues)
 
-**Incident Response Impact:**
+**Incident Response Impact (full):**
 - Database compromise likely primary attack goal (most valuable data)
 - Cloud provider manages baseline security (shifts responsibility model)
 - Audit logs are critical evidence (may be only forensics available)
@@ -234,9 +315,35 @@ Database managed entirely by cloud provider. You provision database capacity, cl
 **Use Cases:** Static assets (images, JS, CSS), web application acceleration, DDoS mitigation
 
 **Description:**
+Content cached at 100+ edge locations; users fetch from the nearest edge. Origin hides behind the CDN, which absorbs DDoS and terminates SSL/TLS. Works with ARCH-04/ARCH-05.
+
+**Key Concerns (Security Perspective):**
+- Cache poisoning serves malicious content
+- Found origin IP bypasses CDN security
+- CDN decrypts traffic; provider must be trusted
+- Sensitive or personalized content may be cached
+- Wrong cache settings can expose user data
+
+**Defense Strategy:**
+- Do not cache sensitive content (cache headers)
+- WAF on the origin server
+- Enable DDoS protection and rate limiting
+- Verify SSL certificates
+- Set security headers (HSTS, CSP, X-Frame-Options)
+- Hide the origin IP; monitor CDN traffic
+
+**Incident Response Impact:**
+- CDN compromise can push malware to all users
+- Cache poisoning hits the whole user base
+- Exposed origin IP invites direct attack
+- CDN logs record attacker and DDoS patterns
+
+<!-- print:stop -->
+
+**Description (full):**
 CDN caches content across globally distributed edge servers. When users request content, they get it from nearest edge server (fast). Reduces load on origin server and improves user experience.
 
-**Key Characteristics:**
+**Key Characteristics (full):**
 - **Distributed Caching:** Content cached at 100+ edge locations worldwide
 - **Fast Delivery:** Users get content from nearest edge (milliseconds)
 - **Origin Protection:** Origin server behind CDN (hides IP, reduces load)
@@ -252,7 +359,7 @@ CDN caches content across globally distributed edge servers. When users request 
 - Cost Efficiency: Reduces origin server bandwidth costs
 - Geo-Location: Can route users to different content based on location
 
-**Key Concerns (Security Perspective):**
+**Key Concerns (Security Perspective) (full):**
 - Cache Poisoning: Attacker poisons CDN cache with malicious content
 - Origin Bypass: Attacker finds origin IP, bypasses CDN security
 - SSL Stripping: CDN can decrypt traffic (must trust CDN provider)
@@ -262,7 +369,7 @@ CDN caches content across globally distributed edge servers. When users request 
 - Origin Protection: Still need to protect origin server (CDN is not complete solution)
 - Bot Attack: Attackers can still target origin through CDN
 
-**Defense Strategy:**
+**Defense Strategy (full):**
 - **Cache Settings:** Do not cache sensitive content (set cache headers)
 - **Origin Protection:** Implement Web Application Firewall (WAF) on origin
 - **Rate Limiting:** Configure CDN rate limiting rules
@@ -273,13 +380,13 @@ CDN caches content across globally distributed edge servers. When users request 
 - **Origin IP Hiding:** Use origin concealment (hide real IP)
 - **Monitoring:** Monitor for suspicious CDN patterns
 
-**Network Interactions:**
+**Network Interactions (full):**
 - **Works with:** Web application (static assets + dynamic content)
 - **Works with:** Cloud Hybrid (ARCH-04) or Cloud First (ARCH-05)
 - **Complements:** Web Application Firewall (WAF)
 - **Optional with:** Infrastructure (performance enhancement, not required)
 
-**Incident Response Impact:**
+**Incident Response Impact (full):**
 - CDN compromise could distribute malware to all users (supply chain attack)
 - Cache poisoning affects entire user base
 - Origin IP exposure could enable direct attacks on origin server

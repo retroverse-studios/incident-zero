@@ -379,7 +379,7 @@ a { color: #0b5394; }
 - <strong>Tier:</strong> BASIC (10 Budget), ADVANCED (15 Budget), or ELITE (25 Budget)
 - <strong>Description:</strong> What the defense does and when it applies</p>
 <p><strong>Deck Composition:</strong>
-- <strong>24 Base Defense Cards</strong> (see cards/incident-response/core-deck/threat-defense-cards.md)
+- <strong>24 Base Defense Cards</strong> (see cards/hardening/core-deck/defense-cards.md, the shared canonical deck)
 - <strong>19 Expansion Defenses</strong> (see cards/incident-response/expansion-deck/advanced-defenses.md)</p>
 <p><strong>Examples:</strong>
 - BASIC: Email Authentication Setup, User Security Training, Firewall Rules (10 Budget)
@@ -2116,7 +2116,7 @@ TOTAL SECURITY SCORE:                                          65 points → Str
 <strong>Last Updated:</strong> July 2026</p>
 <hr />
 <h2>Overview</h2>
-<p>These 24 Defense Cards are <strong>shared between the Incident Response and Hardening modules</strong>. In Hardening, teams deploy these same defenses to build defense-in-depth and test them against Pentester Tactics.</p>
+<p>These 24 Defense Cards are <strong>shared between the Incident Response and Hardening modules</strong>, and this file is their single canonical source. In Hardening, teams deploy these same defenses to build defense-in-depth and test them against Pentester Tactics. Both modules' print decks and bundles build the defense cards from here.</p>
 <ul>
 <li><strong>Total Cards:</strong> 24</li>
 <li><strong>Tiers:</strong> BASIC (10 Budget), ADVANCED (15 Budget), ELITE (25 Budget)</li>
@@ -2773,12 +2773,23 @@ A pentester exploits a previously unknown vulnerability (zero-day) in a critical
 <strong>Target Vectors:</strong> MALWARE, DATA_EXFIL, NETWORK
 <strong>Difficulty:</strong> EXPERT (defeat DC 15)</p>
 <p><strong>Description:</strong>
-A pentester deploys ransomware that encrypts critical business data and demands payment for decryption keys. The attack combines malware execution, persistence, and data exfiltration (to threaten public disclosure if ransom not paid). This is the culmination of a successful attack chain. Can your defenses prevent data encryption, and can your backup strategy save you?</p>
+Pentester deploys ransomware. It encrypts critical data; demands payment for keys; exfiltrates data to threaten disclosure.</p>
 <p><strong>Attack Details:</strong>
+Roll 1d20 to (A) prevent deployment or (B) recover from backup. Targets data availability and backup resilience.</p>
+<p><strong>Defending Defenses:</strong>
+A Prevent: D-08 (EDR) +3; D-13 (Threat Hunting) +2; D-14 (Memory Forensics) +1; D-17 (Sandbox) +2; D-21 (Container Security) +2. B Recover (DC 12): D-19 (Backup &amp; Disaster Recovery, 3-2-1) +4; D-21 (Container Security) +1.</p>
+<p><strong>Outcome:</strong>
+Succeed (15+ prevention, or 12+ recovery): ransomware prevented or recovered. Fail: data encrypted; lose 25% of remaining Budget; data-dependent operations -2 for remainder of game.</p>
+<p><strong>Special Rule - Immutable Backup Check:</strong> If Blue Team deployed D-19, they also need verification that backups are immutable and tested. If backup testing procedures weren't mentioned in D-19 deployment, the bonus only applies if they roll 15+.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
+A pentester deploys ransomware that encrypts critical business data and demands payment for decryption keys. The attack combines malware execution, persistence, and data exfiltration (to threaten public disclosure if ransom not paid). This is the culmination of a successful attack chain. Can your defenses prevent data encryption, and can your backup strategy save you?</p>
+<p><strong>Attack Details (full):</strong>
 - Targets: Data availability, backup resilience, recovery procedures
 - Success indicates: Lack of backup redundancy or immutable backup protection
 - Blue Team rolls 1d20 to either: (A) prevent ransomware deployment, OR (B) recover from backup</p>
-<p><strong>Defending Defenses:</strong>
+<p><strong>Defending Defenses (full):</strong>
 - <strong>Option A: Prevent Deployment</strong>
   - D-08 (EDR): +3 bonus (detects ransomware execution)
   - D-13 (Threat Hunting): +2 bonus (proactive hunting finds ransomware)
@@ -2791,10 +2802,9 @@ A pentester deploys ransomware that encrypts critical business data and demands 
 <li>D-21 (Container Security): +1 bonus (containerized backups easier to restore)</li>
 <li>DC becomes 12 (easier to recover than prevent)</li>
 </ul>
-<p><strong>Outcome:</strong>
+<p><strong>Outcome (full):</strong>
 - <strong>Blue Team Succeeds (15+ on prevention roll, or 12+ on recovery roll under Option B):</strong> Ransomware prevented or successfully recovered from backup
 - <strong>Blue Team Fails:</strong> Data encrypted; immediate loss of 25% of remaining Budget, and all data-dependent operations suffer -2 penalty for remainder of game</p>
-<p><strong>Special Rule - Immutable Backup Check:</strong> If Blue Team deployed D-19, they also need verification that backups are immutable and tested. If backup testing procedures weren't mentioned in D-19 deployment, the bonus only applies if they roll 15+.</p>
 <p><strong>Teaching Point:</strong> Ransomware is now the #1 cybersecurity threat. Prevention through detection is important, but backup resilience is the ultimate defense. Immutable backups that survive ransomware attacks are essential business continuity strategy. Regular restore testing is critical.</p>
 <hr />
 <h3>PT-12: APT Campaign - Multi-Turn Persistent Threat</h3>
@@ -2802,19 +2812,32 @@ A pentester deploys ransomware that encrypts critical business data and demands 
 <strong>Target Vectors:</strong> CREDENTIAL_ABUSE, MALWARE, NETWORK, DATA_EXFIL
 <strong>Difficulty:</strong> EXPERT+ (defeat DC 16)</p>
 <p><strong>Description:</strong>
-A pentester simulates an Advanced Persistent Threat (APT) campaign that maintains presence across multiple turns. Each turn, the APT performs new reconnaissance, persistence, lateral movement, or data exfiltration activities. The Blue Team must detect and eradicate the APT before it achieves critical objectives. This is a multi-turn challenge that escalates difficulty.</p>
+Pentester runs an APT campaign across turns. Each turn it acts. Detect and eradicate it before 3 objectives.</p>
 <p><strong>Attack Details:</strong>
+Multi-turn challenge, 2-3 turns. Each turn APT acts; Blue Team rolls to detect and respond. APT at 3 objectives: game lost.</p>
+<p><strong>Turn-by-Turn APT Actions:</strong>
+Turn 1 reconnaissance; Turn 2 lateral movement; Turn 3 persistence; Turn 4 data exfiltration; Turn 5+ destruction.</p>
+<p><strong>Defending Against APT:</strong>
+Each turn roll 1d20. Detection: D-05 +1; D-10 +2; D-13 +3; D-22 +3; D-23 +1; D-24 +2. Eradication if detected: D-09 +1; D-15 +2; D-20 +2.</p>
+<p><strong>Outcome:</strong>
+Succeed (roll ≥ current DC, base 16): APT eradicated before 3 objectives. Fail (roll &lt; current DC): APT advances; at 3 objectives, game lost.</p>
+<p><strong>Special Rule - Escalating Difficulty:</strong> Each turn the APT remains undetected, DC increases by 1 (Turn 1: DC 16, Turn 2: DC 17, Turn 3: DC 18, etc.)</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
+A pentester simulates an Advanced Persistent Threat (APT) campaign that maintains presence across multiple turns. Each turn, the APT performs new reconnaissance, persistence, lateral movement, or data exfiltration activities. The Blue Team must detect and eradicate the APT before it achieves critical objectives. This is a multi-turn challenge that escalates difficulty.</p>
+<p><strong>Attack Details (full):</strong>
 - Multi-turn challenge (lasts 2-3 turns of main game)
 - Targets: Long-term detection, threat hunting, incident response procedures
 - Each turn the APT performs an action; Blue Team must detect and respond
 - If APT achieves 3 objectives (e.g., 3 successful data exfils), game is lost</p>
-<p><strong>Turn-by-Turn APT Actions:</strong>
+<p><strong>Turn-by-Turn APT Actions (full):</strong>
 - <strong>Turn 1:</strong> Reconnaissance (scan network, enumerate users, identify critical assets)
 - <strong>Turn 2:</strong> Lateral movement (move to file server, domain controller)
 - <strong>Turn 3:</strong> Persistence establishment (add backdoor, create hidden user account)
 - <strong>Turn 4 (if still active):</strong> Data exfiltration (steal customer database)
 - <strong>Turn 5+ (if still active):</strong> Destruction phase (delete logs, trigger ransomware)</p>
-<p><strong>Defending Against APT:</strong></p>
+<p><strong>Defending Against APT (full):</strong></p>
 <p>Each turn, Blue Team must roll 1d20 to detect the APT activity:</p>
 <ul>
 <li><strong>Detection Phase:</strong></li>
@@ -2833,10 +2856,9 @@ A pentester simulates an Advanced Persistent Threat (APT) campaign that maintain
 <li>D-15 (Honeypots): +2 bonus (APT triggers honeypot canaries)</li>
 <li>D-20 (Zero Trust): +2 bonus (APT cannot spread even with stolen credentials)</li>
 </ul>
-<p><strong>Outcome:</strong>
+<p><strong>Outcome (full):</strong>
 - <strong>Blue Team Succeeds (roll ≥ current DC, base 16):</strong> APT detected and eradicated before achieving 3 objectives
 - <strong>Blue Team Fails (roll &lt; current DC):</strong> APT progresses to next action; if 3 objectives achieved, game is lost</p>
-<p><strong>Special Rule - Escalating Difficulty:</strong> Each turn the APT remains undetected, DC increases by 1 (Turn 1: DC 16, Turn 2: DC 17, Turn 3: DC 18, etc.)</p>
 <p><strong>Teaching Point:</strong> APTs are sophisticated, well-resourced, and patient. They expect to remain undetected for months or years. Early detection is critical. Continuous monitoring, threat intelligence integration, and advanced hunting are essential for APT detection.</p>
 <hr />
 <h3>PT-13: Cloud-Specific Attack - Misconfigured Cloud Resources</h3>

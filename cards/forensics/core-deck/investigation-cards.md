@@ -233,54 +233,91 @@ Each Investigation Action Card includes:
 ║ Duration: 3 turns (expert-level analysis)                      ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ DESCRIPTION:                                                   ║
-║ Expert-level memory analysis including malware behavior        ║
-║ simulation, deobfuscation of shellcode, reverse engineering    ║
-║ of code injected into memory, and recovery of encryption keys. ║
-║ Requires deep expertise in assembly language, malware tactics, ║
-║ and memory layouts.                                            ║
+║ Simulate malware; deobfuscate shellcode;        ║
+║ reverse injected code; recover keys,    ║
+║ passphrases. ║
+║   ║
+║                                              ║
 ║                                                                 ║
 ║ What You're Looking For:                                       ║
-║ - Obfuscated/encrypted malware payloads (deobfuscate them)     ║
-║ - Code injection techniques (understand HOW malware hides)     ║
-║ - Encryption keys and passphrases in memory (crypto recovery)  ║
-║ - Malware command history (recent attacker commands)           ║
-║ - Process hollowing or code caves (anti-analysis techniques)   ║
-║ - Privilege escalation vulnerabilities in use                  ║
+║ - Obfuscated payloads; injections     ║
+║ - Command history; hollowing     ║
+║ - Code caves; priv-esc flaws  ║
+║             ║
+║     ║
+║                    ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ SUCCESS (roll ≥ DC 15):                                        ║
-║ Discover TWO Evidence cards: One from malware behavior set     ║
-║ (e.g., Encryption Keys, Command History) + one from attack     ║
-║ technique set (e.g., Code Injection Method, Exploitation Used).║
+║ Discover TWO Evidence: behavior     ║
+║ (Encryption Keys, Command History);     ║
+║ technique (Code Injection Method, Exploitation Used).║
 ║ Advance (only if no Evidence card produced):                   ║
 ║ Attack Chain +25%, Attribution +20%                            ║
 ║                                                                 ║
 ║ PARTIAL SUCCESS (roll 13-14):                                  ║
-║ Discover ONE complete Evidence + incomplete second evidence.   ║
+║ ONE complete plus incomplete second.   ║
 ║ Advance: Attack Chain +15%, Attribution +10%                   ║
 ║                                                                 ║
 ║ FAILURE (roll < 13):                                           ║
-║ Malware uses sophisticated anti-analysis; analysis fails.      ║
+║ Anti-analysis; analysis fails.      ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ CHAIN OF CUSTODY:                                              ║
-║ Analysis documentation critical (how did you reach conclusions)║
-║ Chain of Custody: Strong if reverse engineering is documented. ║
-║ ⚠ Conclusions must be explained clearly for court admissibility║
+║ Strong if reverse engineering║
+║ documented. Explain for court. ║
+║  ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ SKILL MODIFIERS:                                               ║
-║ +3 if investigator has GCFA (Certified Forensic Analyst)       ║
-║ +2 if malware reverse engineering background                   ║
-║ +1 if Malware Analysis card already completed                  ║
-║ +1 if detailed explanation of deobfuscation approach           ║
-║ -2 if malware is heavily obfuscated or virtualized             ║
+║ +3 if GCFA; +2 if reverse engineering;       ║
+║ +1 if Malware Analysis done;                   ║
+║ +1 if deobfuscation explained;                  ║
+║ -2 if heavily obfuscated/virtualized.           ║
+║               ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ NOTES:                                                         ║
-║ • Most expensive memory analysis (20 budget)                   ║
-║ • Requires reverse engineering expertise                       ║
-║ • Discovers "why" the malware works, not just "what"          ║
-║ • Essential for understanding sophisticated attacks            ║
-║ • Can take weeks in real investigations; represented as 3 turns║
+║ • Reveals why malware works.                   ║
+║                         ║
+║            ║
+║              ║
+║  ║
 ╚════════════════════════════════════════════════════════════════╝
 ```
+
+<!-- print:stop -->
+
+**Description (full):**
+Expert-level memory analysis including malware behavior simulation, deobfuscation of shellcode, reverse engineering of code injected into memory, and recovery of encryption keys. Requires deep expertise in assembly language, malware tactics, and memory layouts.
+
+What You're Looking For:
+- Obfuscated/encrypted malware payloads (deobfuscate them)
+- Code injection techniques (understand HOW malware hides)
+- Encryption keys and passphrases in memory (crypto recovery)
+- Malware command history (recent attacker commands)
+- Process hollowing or code caves (anti-analysis techniques)
+- Privilege escalation vulnerabilities in use
+
+**Success (full):**
+SUCCESS (roll ≥ DC 15): Discover TWO Evidence cards: One from malware behavior set (e.g., Encryption Keys, Command History) + one from attack technique set (e.g., Code Injection Method, Exploitation Used). Advance (only if no Evidence card produced): Attack Chain +25%, Attribution +20%
+
+PARTIAL SUCCESS (roll 13-14): Discover ONE complete Evidence + incomplete second evidence. Advance: Attack Chain +15%, Attribution +10%
+
+FAILURE (roll < 13): Malware uses sophisticated anti-analysis; analysis fails.
+
+**Chain of Custody (full):**
+Analysis documentation critical (how did you reach conclusions) Chain of Custody: Strong if reverse engineering is documented. ⚠ Conclusions must be explained clearly for court admissibility
+
+**Skill Modifiers (full):**
++3 if investigator has GCFA (Certified Forensic Analyst)
++2 if malware reverse engineering background
++1 if Malware Analysis card already completed
++1 if detailed explanation of deobfuscation approach
+-2 if malware is heavily obfuscated or virtualized
+
+**Notes (full):**
+• Most expensive memory analysis (20 budget)
+• Requires reverse engineering expertise
+• Discovers "why" the malware works, not just "what"
+• Essential for understanding sophisticated attacks
+• Can take weeks in real investigations; represented as 3 turns
 
 ---
 
@@ -740,55 +777,93 @@ Each Investigation Action Card includes:
 ║ Duration: 3 turns                                              ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ DESCRIPTION:                                                   ║
-║ Synthesize all collected evidence (malware, infrastructure,    ║
-║ tactics, timeline, timeline) to attribute the attack to a      ║
-║ known threat group, nation-state, or attacker profile. Includes║
-║ cross-referencing with threat intelligence databases, academic ║
-║ papers, and law enforcement data. This is the highest-level    ║
-║ attribution analysis.                                          ║
+║ Attribute attack to known group,    ║
+║ nation-state, or profile from all      ║
+║ evidence. Check CTI data.║
+║   ║
+║      ║
+║                                            ║
 ║                                                                 ║
 ║ What You're Looking For:                                       ║
-║ - Similar attacks in CTI databases (VirusTotal, OSINT, etc)   ║
-║ - Malware signatures matching known threat groups              ║
-║ - Tactics & Techniques (TTPs) matching known profiles          ║
-║ - Infrastructure (domains, IPs) linked to known campaigns      ║
-║ - Language/coding style hints about attacker origin            ║
-║ - Geolocation clues from timestamps and infrastructure         ║
-║ - Victim profile matching known group targeting patterns       ║
+║ - Known signatures; TTPs   ║
+║ - Known infrastructure              ║
+║ - Origin; victim patterns          ║
+║        ║
+║              ║
+║           ║
+║         ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ SUCCESS (roll ≥ DC 15):                                        ║
-║ Discover ONE Evidence card: Threat Attribution Report with     ║
-║ confidence level (60-90%) linking to specific threat group.    ║
+║ Discover ONE Evidence: Threat     ║
+║ Attribution Report, named group, 60-90%.    ║
 ║ Advance (only if no Evidence card produced):                   ║
 ║ Attribution Confidence +35%, Attack Chain +10%                 ║
 ║                                                                 ║
 ║ PARTIAL SUCCESS (roll 13-14):                                  ║
-║ Partial attribution (likely group/profile but not 100% certain)║
+║ Likely group/profile; not 100% certain.║
 ║ Advance: Attribution Confidence +25%, Attack Chain +5%         ║
 ║                                                                 ║
 ║ FAILURE (roll < 13):                                           ║
-║ Insufficient evidence for reliable attribution.                ║
+║ Insufficient evidence.                ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ CHAIN OF CUSTODY:                                              ║
-║ Attribution must cite specific evidence for each finding.      ║
-║ Chain of Custody: Moderate (depends on CTI source reliability) ║
-║ ⚠ Confidence level must be documented (70% vs. 90% certainty) ║
+║ Moderate; cite evidence.      ║
+║   ║
+║ Document confidence (70% vs. 90%). ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ SKILL MODIFIERS:                                               ║
-║ +2 if investigator has threat intelligence background          ║
-║ +1 if access to premium CTI services (CrowdStrike, Mandiant)  ║
-║ +1 per prior investigation showing strong evidence patterns    ║
-║ +2 if detailed narrative synthesizes multiple evidence sources ║
+║ +2 if threat intelligence background;          ║
+║ +1 if premium CTI access;  ║
+║ +1 per prior strong-pattern investigation;    ║
+║ +2 if narrative synthesizes sources; ║
 ║ -2 if evidence is sparse or conflicting                        ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ NOTES:                                                         ║
-║ • Highest difficulty (DC 15) requires extensive prior evidence ║
-║ • Cannot be done until sufficient evidence collected           ║
-║ • Most valuable action for reaching Victory Condition 1        ║
-║ • Attribution confidence matters: 60% vs. 95% is significant   ║
-║ • Final step in forensic investigation                         ║
+║ • Needs prior evidence. Key for Victory Condition 1. ║
+║             ║
+║          ║
+║     ║
+║                           ║
 ╚════════════════════════════════════════════════════════════════╝
 ```
+
+<!-- print:stop -->
+
+**Description (full):**
+Synthesize all collected evidence (malware, infrastructure, tactics, timeline, timeline) to attribute the attack to a known threat group, nation-state, or attacker profile. Includes cross-referencing with threat intelligence databases, academic papers, and law enforcement data. This is the highest-level attribution analysis.
+
+What You're Looking For:
+- Similar attacks in CTI databases (VirusTotal, OSINT, etc)
+- Malware signatures matching known threat groups
+- Tactics & Techniques (TTPs) matching known profiles
+- Infrastructure (domains, IPs) linked to known campaigns
+- Language/coding style hints about attacker origin
+- Geolocation clues from timestamps and infrastructure
+- Victim profile matching known group targeting patterns
+
+**Success (full):**
+SUCCESS (roll ≥ DC 15): Discover ONE Evidence card: Threat Attribution Report with confidence level (60-90%) linking to specific threat group. Advance (only if no Evidence card produced): Attribution Confidence +35%, Attack Chain +10%
+
+PARTIAL SUCCESS (roll 13-14): Partial attribution (likely group/profile but not 100% certain) Advance: Attribution Confidence +25%, Attack Chain +5%
+
+FAILURE (roll < 13): Insufficient evidence for reliable attribution.
+
+**Chain of Custody (full):**
+Attribution must cite specific evidence for each finding. Chain of Custody: Moderate (depends on CTI source reliability) ⚠ Confidence level must be documented (70% vs. 90% certainty)
+
+**Skill Modifiers (full):**
++2 if investigator has threat intelligence background
++1 if access to premium CTI services (CrowdStrike, Mandiant)
++1 per prior investigation showing strong evidence patterns
++2 if detailed narrative synthesizes multiple evidence sources
+-2 if evidence is sparse or conflicting
+
+**Notes (full):**
+• Highest difficulty (DC 15) requires extensive prior evidence
+• Cannot be done until sufficient evidence collected
+• Most valuable action for reaching Victory Condition 1
+• Attribution confidence matters: 60% vs. 95% is significant
+• Final step in forensic investigation
 
 ---
 

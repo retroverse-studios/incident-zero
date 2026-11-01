@@ -27,7 +27,7 @@ Complete index of all cards across all six modules. This index is **generated fr
 | Deck | File | Card IDs | Count | Description |
 |------|------|----------|-------|-------------|
 | Core Threats | [threat-defense-cards.md](incident-response/core-deck/threat-defense-cards.md) | T-01 – T-12 | 12 | Attack chain steps for the Threat Orchestrator, organized by kill chain phase |
-| Core Defenses (shared) | [threat-defense-cards.md](incident-response/core-deck/threat-defense-cards.md) | D-01 – D-24 | 24 | Shared with Hardening — see [Shared Defense Deck](#shared-defense-deck-ir--hardening) |
+| Core Defenses (shared) | [defense-cards.md](hardening/core-deck/defense-cards.md) | D-01 – D-24 | 24 | Canonical shared deck, also used by Hardening — see [Shared Defense Deck](#shared-defense-deck-ir--hardening) |
 | Expansion Threats | [advanced-threats.md](incident-response/expansion-deck/advanced-threats.md) | T-13 – T-20 | 8 | Supply chain, insider, IoT, cloud, DNS tunneling, and physical attacks |
 | Expansion Defenses | [advanced-defenses.md](incident-response/expansion-deck/advanced-defenses.md) | D-25 – D-43 | 19 | Whitelisting, behavioral analytics, container/cloud security, playbooks, backup/DR |
 

@@ -50,7 +50,7 @@ Represent security controls. Each card includes:
 - **Description:** What the defense does and when it applies
 
 **Deck Composition:**
-- **24 Base Defense Cards** (see [cards/incident-response/core-deck/threat-defense-cards.md](../../cards/incident-response/core-deck/threat-defense-cards.md))
+- **24 Base Defense Cards** (see [cards/hardening/core-deck/defense-cards.md](../../cards/hardening/core-deck/defense-cards.md), the shared canonical deck)
 - **19 Expansion Defenses** (see [cards/incident-response/expansion-deck/advanced-defenses.md](../../cards/incident-response/expansion-deck/advanced-defenses.md))
 
 **Examples:**

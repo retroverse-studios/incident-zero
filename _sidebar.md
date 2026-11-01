@@ -57,7 +57,8 @@
   - **Incident Response Module**
     - [Module Overview](cards/incident-response/README.md)
     - Core Deck
-      - [Threats & Defenses (T-01 to T-12, D-01 to D-24)](cards/incident-response/core-deck/threat-defense-cards.md)
+      - [Threats (T-01 to T-12)](cards/incident-response/core-deck/threat-defense-cards.md)
+      - [Shared Defenses (D-01 to D-24)](cards/hardening/core-deck/defense-cards.md)
     - Expansion Deck
       - [Advanced Threats (T-13 to T-20)](cards/incident-response/expansion-deck/advanced-threats.md)
       - [Advanced Defenses (D-25 to D-43)](cards/incident-response/expansion-deck/advanced-defenses.md)

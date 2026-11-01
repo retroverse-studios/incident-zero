@@ -109,6 +109,9 @@ def _parse_fields(body_lines):
 
     for line in body_lines:
         stripped = line.strip()
+        if stripped == "<!-- print:stop -->":
+            # Everything below stays in bundles/docs but does not print.
+            break
         if stripped == "---":
             continue
         m = FIELD_RE.match(stripped)
@@ -186,4 +189,5 @@ if __name__ == "__main__":
     for p in sys.argv[1:]:
         cards = parse_file(p)
         print(f"{p}: {len(cards)} cards")
-        print(json.dumps(cards[0], indent=2)[:800])
+        if cards:
+            print(json.dumps(cards[0], indent=2)[:800])

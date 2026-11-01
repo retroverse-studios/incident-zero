@@ -379,7 +379,7 @@ a { color: #0b5394; }
 - <strong>Tier:</strong> BASIC (10 Budget), ADVANCED (15 Budget), or ELITE (25 Budget)
 - <strong>Description:</strong> What the defense does and when it applies</p>
 <p><strong>Deck Composition:</strong>
-- <strong>24 Base Defense Cards</strong> (see cards/incident-response/core-deck/threat-defense-cards.md)
+- <strong>24 Base Defense Cards</strong> (see cards/hardening/core-deck/defense-cards.md, the shared canonical deck)
 - <strong>19 Expansion Defenses</strong> (see cards/incident-response/expansion-deck/advanced-defenses.md)</p>
 <p><strong>Examples:</strong>
 - BASIC: Email Authentication Setup, User Security Training, Firewall Rules (10 Budget)
@@ -4801,6 +4801,33 @@ Organization has both on-premises infrastructure AND cloud resources. Some appli
 <strong>Security Posture:</strong> Medium (cloud provider security + customer configuration)
 <strong>Performance:</strong> Excellent (cloud provider optimization)</p>
 <p><strong>Description:</strong>
+All infrastructure is cloud-based, with no on-premises data center. Applications, data and users sit in cloud (AWS, Azure, GCP, or SaaS).</p>
+<p><strong>Deployment Models:</strong>
+- IaaS: you manage VMs, provider manages infrastructure
+- PaaS: you manage the app, provider manages the platform
+- SaaS: vendor manages everything</p>
+<p><strong>Cloud Provider Responsibilities:</strong>
+- Physical security of data centers
+- Network infrastructure and hardware maintenance
+- Some network and storage security controls</p>
+<p><strong>Customer Responsibilities:</strong>
+- IAM configuration
+- Network configuration (security groups, VPCs)
+- Encryption keys
+- Application security</p>
+<p><strong>Cloud-Specific Risks:</strong>
+- IAM overly permissive
+- Public buckets/storage visible to internet
+- Unused exposed resources
+- Cross-account/cross-tenant misconfiguration
+- Cloud API abuse with stolen credentials</p>
+<p><strong>Against Incident Response Threats:</strong>
+- <strong>T-08 (Cloud-specific):</strong> Entirely new threat surface
+- <strong>T-13 (Misconfiguration):</strong> Most common cloud vulnerability
+- <strong>T-07 (API abuse):</strong> Cloud APIs are attack surface</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 All infrastructure is cloud-based. No on-premises data center. Applications, data, and users all in cloud (AWS, Azure, GCP, or SaaS).</p>
 <p><strong>Network Design:</strong></p>
 <pre><code>Internet → Cloud Edge
@@ -4810,16 +4837,16 @@ All infrastructure is cloud-based. No on-premises data center. Applications, dat
             ├─ Storage (cloud)
             └─ All managed by cloud provider
 </code></pre>
-<p><strong>Deployment Models:</strong>
+<p><strong>Deployment Models (full):</strong>
 1. <strong>IaaS (Infrastructure as a Service):</strong> You manage VMs, they manage infrastructure
 2. <strong>PaaS (Platform as a Service):</strong> You manage app, they manage platform
 3. <strong>SaaS (Software as a Service):</strong> Vendor manages everything (Microsoft 365, Salesforce, Slack)</p>
-<p><strong>Cloud Provider Responsibilities:</strong>
+<p><strong>Cloud Provider Responsibilities (full):</strong>
 - Physical security of data centers
 - Network infrastructure
 - Hardware maintenance
 - Some security controls (network, storage)</p>
-<p><strong>Customer Responsibilities:</strong>
+<p><strong>Customer Responsibilities (full):</strong>
 - IAM configuration (who can access what)
 - Network configuration (security groups, VPCs)
 - Encryption keys (customer-managed or provider-managed)
@@ -4827,7 +4854,7 @@ All infrastructure is cloud-based. No on-premises data center. Applications, dat
 <p><strong>What This Means for Security:</strong>
 - <strong>Advantages:</strong> Offload infrastructure security to cloud provider, auto-scaling, built-in redundancy
 - <strong>Disadvantages:</strong> New threat landscape (cloud-specific attacks, misconfiguration)</p>
-<p><strong>Cloud-Specific Risks:</strong>
+<p><strong>Cloud-Specific Risks (full):</strong>
 - IAM overly permissive (everyone can do everything)
 - Public buckets/storage (data visible to internet)
 - Unused resources (exposed services)
@@ -4838,7 +4865,7 @@ All infrastructure is cloud-based. No on-premises data center. Applications, dat
 - SaaS vendors (cloud is core offering)
 - Organizations with distributed teams (no office)
 - Modern organizations building on cloud-native architecture</p>
-<p><strong>Against Incident Response Threats:</strong>
+<p><strong>Against Incident Response Threats (full):</strong>
 - <strong>T-08 (Cloud-specific):</strong> Entirely new threat surface
 - <strong>T-13 (Misconfiguration):</strong> Most common cloud vulnerability
 - <strong>T-07 (API abuse):</strong> Cloud APIs are attack surface</p>
@@ -6010,15 +6037,36 @@ VPN or similar remote access solution for employees working from home, traveling
 <strong>Availability Requirement:</strong> 99.95% (financial/mission-critical)
 <strong>Supported Operating System:</strong> Mainframe OS (z/OS, VSE, VM), Not patchable</p>
 <p><strong>Description:</strong>
+Business-critical mainframe, often 20-30+ years old, running custom COBOL applications. Perimeter security model trusts internal traffic. Replacement costs $5M-100M+; few experts remain.</p>
+<p><strong>Key Concerns:</strong>
+- No patches (vendor EOL); known CVEs stay open
+- Unencrypted protocols; weak authentication
+- Access control predates modern standards
+- Holds the organization's critical data
+- Business depends on it; replacement takes years</p>
+<p><strong>Defense Strategy (Cannot Fix, Must Isolate):</strong>
+- Restricted segment, minimal connectivity
+- Segmentation and firewall required: only authorized systems, specific ports
+- No direct user access; use a secure application tier
+- SIEM required: monitor all connections; central immutable logs
+- No internet or cloud connection
+- Assume breach; defend everything else</p>
+<p><strong>Incident Response Impact:</strong>
+- Compromise can take the whole organization; may be immediate game-loss
+- Legacy authentication lets an attacker move freely
+- Prime exfiltration target</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Large centralized mainframe computer running business-critical applications. Banks, insurance companies, government agencies, and utilities often depend on mainframes for core operations. Mainframes are designed for availability and stability, but security model is outdated (predates internet security concerns).</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Age:</strong> Often 20-30+ years old
 - <strong>Software:</strong> Custom applications written in COBOL or other legacy languages
 - <strong>Security:</strong> Perimeter security model (assume all internal traffic is trusted)
 - <strong>Expertise:</strong> Few experts remain (knowledge leaving the industry)
 - <strong>Vendor Support:</strong> Vendor may no longer exist; in-house expertise critical
 - <strong>Cost of Replacement:</strong> $5M-100M+ (impossible to replace)</p>
-<p><strong>Key Concerns:</strong>
+<p><strong>Key Concerns (full):</strong>
 - No regular security patches available (vendor EOL)
 - Known CVEs published but cannot be patched
 - Legacy protocols (unencrypted connections, weak authentication)
@@ -6026,20 +6074,20 @@ Large centralized mainframe computer running business-critical applications. Ban
 - Directly connected to corporate network (not isolated)
 - Often contains entire organization's critical data
 - Business process depends on it (replacement would take years)</p>
-<p><strong>Defense Strategy (Cannot Fix, Must Isolate):</strong>
+<p><strong>Defense Strategy (Cannot Fix, Must Isolate) (full):</strong>
 - <strong>Network Isolation:</strong> Mainframe in restricted segment, minimal connectivity
 - <strong>Firewall Rules:</strong> Only authorized systems can connect to specific ports
 - <strong>Monitoring:</strong> SIEM must monitor all mainframe connections (detect anomalies)
 - <strong>Assumption of Breach:</strong> Assume mainframe will be compromised; defend everything else
 - <strong>No Direct User Access:</strong> Users should not directly access mainframe (access via secure application tier)
 - <strong>Log Aggregation:</strong> All mainframe activities logged centrally (immutable audit trail)</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Requires:</strong> Firewall rules isolating mainframe
 - <strong>Requires:</strong> Network Segmentation to restrict access
 - <strong>Requires:</strong> SIEM monitoring for anomaly detection
 - <strong>Incompatible with:</strong> Direct internet access (perimeter firewall only)
 - <strong>Incompatible with:</strong> Cloud integration (data residency and connectivity issues)</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - If mainframe is compromised, entire organization may be compromised
 - Mainframe compromise may be immediate game-loss in Incident Response
 - Legacy authentication means attacker can move freely once inside
@@ -6057,6 +6105,27 @@ Large centralized mainframe computer running business-critical applications. Ban
 <strong>Availability Requirement:</strong> 99% (business depends on it)
 <strong>Operating System:</strong> Windows Server 2008/2012, or older Linux, or proprietary OS</p>
 <p><strong>Description:</strong>
+Unmaintained mission-critical application (accounting, ERP, claims, manufacturing or legal), often 10-20 years old. Vendor gone or support ended; replacement costs $500K-$5M+; few people understand the code.</p>
+<p><strong>Key Concerns:</strong>
+- Possible hardcoded credentials; plaintext passwords
+- Unencrypted database connections
+- Pre-2005 flaws such as SQL injection
+- Little or no audit logging
+- OS patches or upgrades may break it
+- Security testing tools may break it</p>
+<p><strong>Defense Strategy (Isolate and Monitor):</strong>
+- Isolate application (SRV-06 or custom server) and database in restricted segments
+- Firewall: only users who need it get access
+- Never expose to internet; not cloud-hosted
+- SIEM logs and monitors all access
+- Assume SQL injection; encrypt and access-control the database</p>
+<p><strong>Incident Response Impact:</strong>
+- Flaws can enable lateral movement
+- Database compromise exposes sensitive business data
+- Logs may be missing; source code may be extracted</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Specialized business application written by external vendor or in-house team that is no longer maintained. Application may be:
 - Accounting system (custom financial software)
 - Manufacturing control system (production scheduling)
@@ -6068,7 +6137,7 @@ Specialized business application written by external vendor or in-house team tha
 - Cost to replace: $500K-$5M+ (economically infeasible)
 - Business process deeply embedded in application (replacement would require major restructuring)
 - Knowledge of application is scarce (original developers left, documentation poor)</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Age:</strong> Often 10-20 years old
 - <strong>Language:</strong> Written in outdated languages (Visual Basic 6, old Java, COBOL)
 - <strong>Vendor:</strong> Vendor may no longer exist; purchased "as-is"
@@ -6076,7 +6145,7 @@ Specialized business application written by external vendor or in-house team tha
 - <strong>Expertise:</strong> Few people understand the code
 - <strong>Database:</strong> Proprietary or very old database (SQL Server 2005, Oracle 10g, etc.)
 - <strong>Integration:</strong> Deeply integrated into business workflow</p>
-<p><strong>Key Concerns:</strong>
+<p><strong>Key Concerns (full):</strong>
 - Application may contain hardcoded credentials
 - Application may store passwords in plaintext
 - Application may use unencrypted connections to database
@@ -6085,7 +6154,7 @@ Specialized business application written by external vendor or in-house team tha
 - Upgrading operating system may break application
 - Patches to operating system may be incompatible with application
 - Security testing tools may break application</p>
-<p><strong>Defense Strategy (Isolate and Monitor):</strong>
+<p><strong>Defense Strategy (Isolate and Monitor) (full):</strong>
 - <strong>Application Server Isolation:</strong> Application in restricted segment
 - <strong>Database Isolation:</strong> Application database encrypted and access-controlled
 - <strong>Network Firewall:</strong> Only users/systems needing application can access it
@@ -6093,13 +6162,13 @@ Specialized business application written by external vendor or in-house team tha
 - <strong>SIEM Monitoring:</strong> All application access logged and monitored
 - <strong>Assumption:</strong> Assume application has SQL injection or similar vulnerabilities; defend database
 - <strong>Access Control:</strong> Limit who can use application (risk vs. benefit analysis)</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Requires:</strong> Application Server (SRV-06 or custom server)
 - <strong>Requires:</strong> Database Server isolated from other systems
 - <strong>Requires:</strong> Firewall rules limiting access
 - <strong>Requires:</strong> SIEM monitoring application access
 - <strong>Incompatible with:</strong> Cloud hosting (licensing, data residency issues)</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - Custom application vulnerability could be exploited for lateral movement
 - Application database compromise exposes sensitive business data
 - Application logs may be missing or inaccessible
@@ -6118,13 +6187,34 @@ Specialized business application written by external vendor or in-house team tha
 <strong>Availability Requirement:</strong> 99.9%+ (safety-critical, cannot fail)
 <strong>Operating System:</strong> Proprietary Industrial OS, real-time OS, or very old Linux</p>
 <p><strong>Description:</strong>
+Controls physical machinery or critical infrastructure in real time (milliseconds). Built for 99.99%+ availability, not security: no authentication, no encryption. Downtime costs $10K-$1M+ per minute.</p>
+<p><strong>Key Concerns (from IT Perspective):</strong>
+- Cannot be patched
+- Cannot tolerate EDR/antivirus, intrusion detection or encryption (latency)
+- Insecure legacy protocols (Modbus, Profibus, DNP3)
+- Corporate-network links expose it
+- Compromise can affect physical safety</p>
+<p><strong>Defense Strategy (Strict Isolation):</strong>
+- Keep air-gapped from corporate network; any link is a unidirectional gateway (data out only)
+- No workstation internet; no cloud; no traditional IT security tools on ICS
+- Locked room; authorized engineers only
+- ICS-specific monitoring, not traditional SIEM
+- Availability first; test all changes extensively</p>
+<p><strong>Incident Response Impact:</strong>
+- Physical safety outranks data protection
+- Compromise can shut down production
+- Investigation needs ICS specialists
+- Forensics must not disrupt safe operation</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Specialized system that controls physical machinery, manufacturing processes, power generation, utilities, or other critical infrastructure. Examples:
 - Manufacturing: Assembly line control, robotic systems
 - Utilities: Power distribution, water treatment, smart grid
 - Building Systems: HVAC, access control, fire systems
 - Transportation: Traffic signals, rail systems</p>
 <p>Industrial Control Systems (ICS) are purpose-built for reliability and real-time control, not information security. They predate cybersecurity concerns.</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Purpose:</strong> Controls physical machinery or critical infrastructure
 - <strong>Real-time:</strong> Must respond in milliseconds (cannot tolerate latency)
 - <strong>Reliability:</strong> Designed for 99.99%+ availability
@@ -6133,7 +6223,7 @@ Specialized system that controls physical machinery, manufacturing processes, po
 - <strong>Expertise:</strong> Requires specialized engineering expertise (electrical, mechanical, control systems)
 - <strong>Cost of Downtime:</strong> $10K-$1M+ per minute of downtime
 - <strong>Lifecycle:</strong> 10-30 year lifespan (different than IT systems)</p>
-<p><strong>Key Concerns (from IT Perspective):</strong>
+<p><strong>Key Concerns (from IT Perspective) (full):</strong>
 - Cannot be patched (real-time systems cannot tolerate OS updates)
 - Cannot tolerate intrusion detection (latency would affect operations)
 - Cannot install EDR/antivirus (would slow down real-time responses)
@@ -6147,7 +6237,7 @@ Specialized system that controls physical machinery, manufacturing processes, po
 - ICS engineers don't understand IT security
 - IT security tools and practices may break ICS
 - ICS changes must be tested extensively (downtime is unacceptable)</p>
-<p><strong>Defense Strategy (Strict Isolation):</strong>
+<p><strong>Defense Strategy (Strict Isolation) (full):</strong>
 - <strong>Never Connect to Corporate Network:</strong> ICS should remain air-gapped
 - <strong>If Connection Required:</strong> Use unidirectional gateway (ICS can send data out, nothing comes in)
 - <strong>Network Segmentation:</strong> ICS in completely isolated segment from corporate systems
@@ -6155,13 +6245,13 @@ Specialized system that controls physical machinery, manufacturing processes, po
 - <strong>Physical Security:</strong> ICS room locked, access restricted to authorized engineers
 - <strong>Monitoring:</strong> Use ICS-specific monitoring tools (not traditional SIEM)
 - <strong>Assumption:</strong> Assume ICS network will be compromised; focus on preventing spread to corporate</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Isolation:</strong> Complete separation from corporate network (air-gapped preferred)
 - <strong>If Bridge Required:</strong> Unidirectional gateway (one-way data flow)
 - <strong>Incompatible with:</strong> Corporate firewall (ICS cannot tolerate intrusion detection latency)
 - <strong>Incompatible with:</strong> EDR/Antivirus (would slow down real-time control)
 - <strong>Incompatible with:</strong> Cloud integration (real-time latency requirements)</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - ICS compromise may cause physical safety issues (priority = physical safety over data)
 - ICS compromise may cause production shutdown (significant financial impact)
 - ICS security investigation requires specialized expertise (not standard IT)
@@ -6181,6 +6271,26 @@ Specialized system that controls physical machinery, manufacturing processes, po
 <strong>Availability Requirement:</strong> 80-95% (business can tolerate occasional downtime)
 <strong>Operating System Examples:</strong> Windows XP, Windows Server 2003, old Linux kernels, custom UNIX variants</p>
 <p><strong>Description:</strong>
+Unsupported OS with no vendor patches; public exploit code exists for its known vulnerabilities. An OS upgrade would break dependent applications, and replacing them is prohibitively costly.</p>
+<p><strong>Key Concerns:</strong>
+- Every known vulnerability is exploitable with public tools
+- Malware and ransomware target EOL systems
+- Modern antivirus/EDR and encryption often cannot run
+- Easy staging point for lateral movement</p>
+<p><strong>Defense Strategy (Assume Compromise, Isolate):</strong>
+- Assume compromise; isolated segment, minimal connectivity
+- Strict default-deny firewall; block movement to other systems
+- Store no sensitive data on it; no cloud access; air-gap if possible
+- Close SIEM monitoring; restricted physical access
+- Replacement timeline required</p>
+<p><strong>Incident Response Impact:</strong>
+- Likely first target and entry point
+- Used to stage attacks on hardened systems
+- Compromise may be inevitable
+- Modern forensics tools may not support it</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Systems running operating systems that are no longer supported by vendor or open-source community. Vendor has stopped releasing security patches. Public exploit code for known vulnerabilities exists and is freely available.</p>
 <p><strong>Examples:</strong>
 - Windows XP (support ended 2014)
@@ -6188,14 +6298,14 @@ Systems running operating systems that are no longer supported by vendor or open
 - Linux 2.4/2.6 kernels (EOL for 10+ years)
 - Solaris 8/9 (Sun Microsystems EOL)
 - Other commercial UNIX variants EOL decades ago</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Support:</strong> No security patches from vendor
 - <strong>Exploits:</strong> All known vulnerabilities are published (no zero-days)
 - <strong>Tools:</strong> Modern security tools often don't run on EOL OS
 - <strong>Compatibility:</strong> Cannot run modern applications
 - <strong>Patching OS:</strong> OS upgrade would break dependent applications
 - <strong>Cost of Replacement:</strong> Application replacement cost makes OS upgrade prohibitive</p>
-<p><strong>Key Concerns:</strong>
+<p><strong>Key Concerns (full):</strong>
 - All known vulnerabilities can be exploited (no patches)
 - Public exploits readily available (trivial for attacker)
 - Modern malware often targets these systems (profitable attacks)
@@ -6203,7 +6313,7 @@ Systems running operating systems that are no longer supported by vendor or open
 - System cannot run modern antivirus/EDR (not compatible)
 - System cannot use modern encryption protocols
 - System is prone to exploitation for lateral movement into modern systems</p>
-<p><strong>Defense Strategy (Assume Compromise, Isolate):</strong>
+<p><strong>Defense Strategy (Assume Compromise, Isolate) (full):</strong>
 - <strong>Assumption:</strong> Assume EOL system will be compromised (all vulnerabilities are public)
 - <strong>Network Isolation:</strong> EOL system in restricted segment, minimal connectivity
 - <strong>Firewall Rules:</strong> Only necessary traffic to/from EOL system
@@ -6212,13 +6322,13 @@ Systems running operating systems that are no longer supported by vendor or open
 - <strong>Monitoring:</strong> SIEM monitors EOL system closely (detect compromise signs)
 - <strong>Replacement Planning:</strong> Have timeline to replace/upgrade EOL system
 - <strong>Physical Security:</strong> Restrict physical access to EOL system</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Isolation:</strong> EOL system in isolated segment
 - <strong>Firewall:</strong> Strict firewall rules (default deny)
 - <strong>Monitoring:</strong> SIEM alerts on any unusual EOL system activity
 - <strong>No Cloud Access:</strong> EOL system does not connect to cloud systems
 - <strong>Air-gapped Preferred:</strong> If possible, keep EOL system air-gapped</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - EOL system compromise may be inevitable (all vulnerabilities public)
 - Attacker will target EOL system as entry point (easier than hardened systems)
 - EOL system may be used as staging point for attacks on hardened systems
@@ -6364,8 +6474,31 @@ Systems running operating systems that are no longer supported by vendor or open
 <strong>Supported Platforms:</strong> AWS ECS, Azure Container Instances, Google Cloud Run, Kubernetes
 <strong>Application Type:</strong> Modern cloud-native applications built as multiple small services</p>
 <p><strong>Description:</strong>
+Microservices in containers (Docker), orchestrated by Kubernetes, Swarm or ECS; each service scales on its own. Works with ARCH-05; needs a container registry.</p>
+<p><strong>Key Concerns (Security Perspective):</strong>
+- Many attack surfaces
+- Container escape to host
+- Compromised registry images
+- Exposed secrets/API keys
+- Lateral movement without network policies
+- Distributed logs; hard data tracing</p>
+<p><strong>Defense Strategy:</strong>
+- Runtime security monitoring (Falco, Sysdig)
+- Scan and sign images before deployment
+- Network policies between services
+- Pod security: no privilege escalation
+- Secrets in a vault, not environment variables
+- Aggregate logs to SIEM</p>
+<p><strong>Incident Response Impact:</strong>
+- Compromise can stay isolated if network policies hold
+- Container escape gives host access
+- Poisoned image hits all deployments
+- Forensics need aggregated logs</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Applications broken into microservices running in containers (Docker). Each service is a separate container that can scale independently. Containers are orchestrated by a platform (Kubernetes, Docker Swarm, ECS).</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Services:</strong> Application broken into small, focused services
 - <strong>Containers:</strong> Each service runs in a container (isolated environment)
 - <strong>Orchestration:</strong> Platform automatically manages container deployment, scaling, and recovery
@@ -6378,7 +6511,7 @@ Applications broken into microservices running in containers (Docker). Each serv
 - Efficiency: Containers share OS kernel (more efficient than VMs)
 - Velocity: Deploy microservices independently (faster development)
 - Cost: Pay only for resources used (serverless principles)</p>
-<p><strong>Key Concerns (Security Perspective):</strong>
+<p><strong>Key Concerns (Security Perspective) (full):</strong>
 - Complexity: Many moving parts, many potential attack surfaces
 - Container Escape: Attacker in one container might escape to host
 - Supply Chain: Container images come from registries (may be compromised)
@@ -6386,7 +6519,7 @@ Applications broken into microservices running in containers (Docker). Each serv
 - Lateral Movement: Multiple containers in same cluster, network policies must isolate
 - Compliance: Tracing data across microservices complicated
 - Logging: Distributed across many containers (aggregation required)</p>
-<p><strong>Defense Strategy:</strong>
+<p><strong>Defense Strategy (full):</strong>
 - <strong>Container Runtime Security:</strong> Monitor and restrict container behavior (Falco, Sysdig)
 - <strong>Image Scanning:</strong> Scan images for vulnerabilities before deployment
 - <strong>Network Policies:</strong> Kubernetes network policies restrict inter-service communication
@@ -6394,13 +6527,13 @@ Applications broken into microservices running in containers (Docker). Each serv
 - <strong>Registry Security:</strong> Scan images in registry, require signing
 - <strong>Secrets Vault:</strong> Use HashiCorp Vault or cloud native secrets (not environment variables)
 - <strong>SIEM Integration:</strong> Aggregate logs from all containers</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Works with:</strong> Cloud-native architecture (ARCH-05)
 - <strong>Requires:</strong> Container orchestration platform (Kubernetes)
 - <strong>Requires:</strong> Container registry (Docker Hub, ECR, ACR, GCR)
 - <strong>Requires:</strong> Secrets management (HashiCorp Vault, AWS Secrets Manager)
 - <strong>Integrates with:</strong> Microservices architecture (multiple services)</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - Container compromise may be isolated (if network policies work)
 - Container escape would give attacker access to host
 - Supply chain attack on container images affects all deployments
@@ -6422,8 +6555,31 @@ Applications broken into microservices running in containers (Docker). Each serv
 <strong>Supported Platforms:</strong> AWS Lambda, Azure Functions, Google Cloud Functions, IBM Cloud Functions
 <strong>Use Cases:</strong> Event-driven processing, API backends, scheduled jobs, data transformation</p>
 <p><strong>Description:</strong>
+Event-driven, stateless functions on provider infrastructure. No servers to manage; auto-scales from zero; 15 minute maximum runtime; pay per execution millisecond.</p>
+<p><strong>Key Concerns (Security Perspective):</strong>
+- Vulnerable or compromised dependencies
+- Secrets in environment variables
+- Overly broad IAM permissions
+- Ephemeral; logs need aggregation
+- Repeat invocation attack (cost/DoS)
+- Hard to audit (multi-tenant)</p>
+<p><strong>Defense Strategy:</strong>
+- Scan dependencies; pin exact versions
+- Secrets manager, not environment variables
+- IAM least privilege
+- Log every invocation (CloudTrail)
+- Rate limit invocations
+- Validate all input strictly
+- VPC for private resources</p>
+<p><strong>Incident Response Impact:</strong>
+- Invocation logs are the only audit trail
+- One vulnerable library hits all functions using it
+- Multi-tenant platform complicates forensics</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Functions deployed to serverless platform. You write code, platform handles scaling, infrastructure, and execution. You pay only for actual execution time (milliseconds).</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>No Infrastructure:</strong> You don't manage servers/containers/VMs
 - <strong>Event-Driven:</strong> Functions triggered by events (API call, message queue, schedule, etc.)
 - <strong>Auto-Scaling:</strong> Automatically scales from zero to thousands of concurrent executions
@@ -6436,7 +6592,7 @@ Functions deployed to serverless platform. You write code, platform handles scal
 - Scalability: Automatic scaling without configuration
 - Velocity: Rapid deployment cycle (seconds)
 - Reduced Attack Surface: No server to compromise (provider manages infrastructure)</p>
-<p><strong>Key Concerns (Security Perspective):</strong>
+<p><strong>Key Concerns (Security Perspective) (full):</strong>
 - Dependency Management: Function depends on libraries (vulnerable packages)
 - Secrets in Environment Variables: Function needs credentials (hardcoded or env vars)
 - Supply Chain: Libraries may be compromised (dependency attack)
@@ -6445,7 +6601,7 @@ Functions deployed to serverless platform. You write code, platform handles scal
 - Privilege Escalation: Function may have overly broad IAM permissions
 - Denial of Service: Function can be invoked repeatedly (cost/resource attack)
 - Compliance: Difficult to audit function execution (multi-tenant platform)</p>
-<p><strong>Defense Strategy:</strong>
+<p><strong>Defense Strategy (full):</strong>
 - <strong>Dependency Scanning:</strong> Scan dependencies for vulnerabilities
 - <strong>Secrets Management:</strong> Use cloud secrets manager (not environment variables)
 - <strong>IAM Least Privilege:</strong> Function has minimum required permissions
@@ -6454,13 +6610,13 @@ Functions deployed to serverless platform. You write code, platform handles scal
 - <strong>Rate Limiting:</strong> Prevent function invocation DoS
 - <strong>Input Validation:</strong> Strict validation of all inputs (injection attacks)
 - <strong>Library Pinning:</strong> Pin exact library versions (prevent supply chain attacks)</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Works with:</strong> Cloud-first architecture (ARCH-05)
 - <strong>Integrates with:</strong> API Gateway (exposes function as HTTP endpoint)
 - <strong>Integrates with:</strong> Message Queues (event-driven triggers)
 - <strong>Requires:</strong> Secrets Manager (for credentials)
 - <strong>Optional:</strong> VPC integration for private resource access</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - Function compromise is possible (code vulnerability or dependency)
 - Function invocation logs are critical (only audit trail)
 - Multi-tenant platform may complicate forensics
@@ -6481,8 +6637,31 @@ Functions deployed to serverless platform. You write code, platform handles scal
 <strong>Supported Platforms:</strong> AWS RDS, Azure SQL Database, Google Cloud SQL, MongoDB Atlas, DynamoDB
 <strong>Database Types:</strong> Relational (SQL Server, PostgreSQL, MySQL, Oracle), NoSQL (MongoDB, DynamoDB, Cassandra)</p>
 <p><strong>Description:</strong>
+Provider manages the database: backups, patching, failover, replication, encryption, monitoring. Point-in-time recovery built in. Works with ARCH-04/ARCH-05; poor fit for on-premises applications.</p>
+<p><strong>Key Concerns (Security Perspective):</strong>
+- IAM misconfiguration can expose data
+- May be internet-accessible if not restricted
+- Provider-managed keys limit control
+- Audit logging may be off by default
+- Data residency and backups need checks
+- Vendor and multi-tenant trust</p>
+<p><strong>Defense Strategy:</strong>
+- Private endpoints only; disable public IP
+- Access only from the application tier
+- IAM least privilege
+- Customer-managed encryption keys
+- Enable audit logging; alert on suspicious queries
+- Verify backup encryption; credentials in secrets vault</p>
+<p><strong>Incident Response Impact:</strong>
+- Prime target: holds the most valuable data
+- Audit logs may be the only forensics
+- Verify restore to pre-attack state
+- Provider owns baseline security</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Database managed entirely by cloud provider. You provision database capacity, cloud provider handles: backups, patching, failover, replication, encryption, monitoring.</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Managed:</strong> Cloud provider manages infrastructure (patches, backups, upgrades)
 - <strong>Automated Backup:</strong> Point-in-time recovery (no manual backup configuration)
 - <strong>Replication:</strong> Automatic geo-replication for disaster recovery
@@ -6497,7 +6676,7 @@ Database managed entirely by cloud provider. You provision database capacity, cl
 - Cost: No ops team needed to maintain database
 - Disaster Recovery: Automated backups and geo-replication
 - Scalability: Transparent scaling without downtime</p>
-<p><strong>Key Concerns (Security Perspective):</strong>
+<p><strong>Key Concerns (Security Perspective) (full):</strong>
 - IAM Configuration: Database access via IAM roles (misconfiguration exposes data)
 - Network Exposure: Database may be internet-accessible (must restrict)
 - Encryption Keys: Cloud provider manages keys (limited control)
@@ -6506,7 +6685,7 @@ Database managed entirely by cloud provider. You provision database capacity, cl
 - Backup Security: Backups must be encrypted and access-controlled
 - Supply Chain: Vendor is now part of attack surface
 - Multi-Tenant: Data may share hardware with other customers (trust model)</p>
-<p><strong>Defense Strategy:</strong>
+<p><strong>Defense Strategy (full):</strong>
 - <strong>Network Isolation:</strong> Database accessible only from application (not internet)
 - <strong>IAM Least Privilege:</strong> Only application has access (not human users)
 - <strong>Encryption Keys:</strong> Use customer-managed keys (not provider-managed)
@@ -6515,12 +6694,12 @@ Database managed entirely by cloud provider. You provision database capacity, cl
 - <strong>Backup Encryption:</strong> Verify backups are encrypted
 - <strong>Access Control:</strong> Disable public IP, use private endpoints only
 - <strong>Secrets Management:</strong> Database credentials in secrets vault (not hardcoded)</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Works with:</strong> Cloud-first architecture (ARCH-05) or Cloud Hybrid (ARCH-04)
 - <strong>Integrates with:</strong> Application tier (via private endpoint)
 - <strong>Requires:</strong> Secrets management (for credentials)
 - <strong>Incompatible with:</strong> On-premises applications (latency/connectivity issues)</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - Database compromise likely primary attack goal (most valuable data)
 - Cloud provider manages baseline security (shifts responsibility model)
 - Audit logs are critical evidence (may be only forensics available)
@@ -6542,8 +6721,30 @@ Database managed entirely by cloud provider. You provision database capacity, cl
 <strong>Supported Platforms:</strong> CloudFlare, AWS CloudFront, Azure CDN, Google Cloud CDN, Akamai
 <strong>Use Cases:</strong> Static assets (images, JS, CSS), web application acceleration, DDoS mitigation</p>
 <p><strong>Description:</strong>
+Content cached at 100+ edge locations; users fetch from the nearest edge. Origin hides behind the CDN, which absorbs DDoS and terminates SSL/TLS. Works with ARCH-04/ARCH-05.</p>
+<p><strong>Key Concerns (Security Perspective):</strong>
+- Cache poisoning serves malicious content
+- Found origin IP bypasses CDN security
+- CDN decrypts traffic; provider must be trusted
+- Sensitive or personalized content may be cached
+- Wrong cache settings can expose user data</p>
+<p><strong>Defense Strategy:</strong>
+- Do not cache sensitive content (cache headers)
+- WAF on the origin server
+- Enable DDoS protection and rate limiting
+- Verify SSL certificates
+- Set security headers (HSTS, CSP, X-Frame-Options)
+- Hide the origin IP; monitor CDN traffic</p>
+<p><strong>Incident Response Impact:</strong>
+- CDN compromise can push malware to all users
+- Cache poisoning hits the whole user base
+- Exposed origin IP invites direct attack
+- CDN logs record attacker and DDoS patterns</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 CDN caches content across globally distributed edge servers. When users request content, they get it from nearest edge server (fast). Reduces load on origin server and improves user experience.</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Distributed Caching:</strong> Content cached at 100+ edge locations worldwide
 - <strong>Fast Delivery:</strong> Users get content from nearest edge (milliseconds)
 - <strong>Origin Protection:</strong> Origin server behind CDN (hides IP, reduces load)
@@ -6557,7 +6758,7 @@ CDN caches content across globally distributed edge servers. When users request 
 - Security: Origin IP hidden, security scanning at edge
 - Cost Efficiency: Reduces origin server bandwidth costs
 - Geo-Location: Can route users to different content based on location</p>
-<p><strong>Key Concerns (Security Perspective):</strong>
+<p><strong>Key Concerns (Security Perspective) (full):</strong>
 - Cache Poisoning: Attacker poisons CDN cache with malicious content
 - Origin Bypass: Attacker finds origin IP, bypasses CDN security
 - SSL Stripping: CDN can decrypt traffic (must trust CDN provider)
@@ -6566,7 +6767,7 @@ CDN caches content across globally distributed edge servers. When users request 
 - Configuration Mistakes: Wrong cache settings may cache sensitive content
 - Origin Protection: Still need to protect origin server (CDN is not complete solution)
 - Bot Attack: Attackers can still target origin through CDN</p>
-<p><strong>Defense Strategy:</strong>
+<p><strong>Defense Strategy (full):</strong>
 - <strong>Cache Settings:</strong> Do not cache sensitive content (set cache headers)
 - <strong>Origin Protection:</strong> Implement Web Application Firewall (WAF) on origin
 - <strong>Rate Limiting:</strong> Configure CDN rate limiting rules
@@ -6576,12 +6777,12 @@ CDN caches content across globally distributed edge servers. When users request 
 - <strong>Security Headers:</strong> Implement security headers (HSTS, CSP, X-Frame-Options)
 - <strong>Origin IP Hiding:</strong> Use origin concealment (hide real IP)
 - <strong>Monitoring:</strong> Monitor for suspicious CDN patterns</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Works with:</strong> Web application (static assets + dynamic content)
 - <strong>Works with:</strong> Cloud Hybrid (ARCH-04) or Cloud First (ARCH-05)
 - <strong>Complements:</strong> Web Application Firewall (WAF)
 - <strong>Optional with:</strong> Infrastructure (performance enhancement, not required)</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - CDN compromise could distribute malware to all users (supply chain attack)
 - Cache poisoning affects entire user base
 - Origin IP exposure could enable direct attacks on origin server
@@ -7790,7 +7991,7 @@ TOTAL SECURITY SCORE:                                          65 points → Str
 <strong>Last Updated:</strong> July 2026</p>
 <hr />
 <h2>Overview</h2>
-<p>These 24 Defense Cards are <strong>shared between the Incident Response and Hardening modules</strong>. In Hardening, teams deploy these same defenses to build defense-in-depth and test them against Pentester Tactics.</p>
+<p>These 24 Defense Cards are <strong>shared between the Incident Response and Hardening modules</strong>, and this file is their single canonical source. In Hardening, teams deploy these same defenses to build defense-in-depth and test them against Pentester Tactics. Both modules' print decks and bundles build the defense cards from here.</p>
 <ul>
 <li><strong>Total Cards:</strong> 24</li>
 <li><strong>Tiers:</strong> BASIC (10 Budget), ADVANCED (15 Budget), ELITE (25 Budget)</li>
@@ -8447,12 +8648,23 @@ A pentester exploits a previously unknown vulnerability (zero-day) in a critical
 <strong>Target Vectors:</strong> MALWARE, DATA_EXFIL, NETWORK
 <strong>Difficulty:</strong> EXPERT (defeat DC 15)</p>
 <p><strong>Description:</strong>
-A pentester deploys ransomware that encrypts critical business data and demands payment for decryption keys. The attack combines malware execution, persistence, and data exfiltration (to threaten public disclosure if ransom not paid). This is the culmination of a successful attack chain. Can your defenses prevent data encryption, and can your backup strategy save you?</p>
+Pentester deploys ransomware. It encrypts critical data; demands payment for keys; exfiltrates data to threaten disclosure.</p>
 <p><strong>Attack Details:</strong>
+Roll 1d20 to (A) prevent deployment or (B) recover from backup. Targets data availability and backup resilience.</p>
+<p><strong>Defending Defenses:</strong>
+A Prevent: D-08 (EDR) +3; D-13 (Threat Hunting) +2; D-14 (Memory Forensics) +1; D-17 (Sandbox) +2; D-21 (Container Security) +2. B Recover (DC 12): D-19 (Backup &amp; Disaster Recovery, 3-2-1) +4; D-21 (Container Security) +1.</p>
+<p><strong>Outcome:</strong>
+Succeed (15+ prevention, or 12+ recovery): ransomware prevented or recovered. Fail: data encrypted; lose 25% of remaining Budget; data-dependent operations -2 for remainder of game.</p>
+<p><strong>Special Rule - Immutable Backup Check:</strong> If Blue Team deployed D-19, they also need verification that backups are immutable and tested. If backup testing procedures weren't mentioned in D-19 deployment, the bonus only applies if they roll 15+.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
+A pentester deploys ransomware that encrypts critical business data and demands payment for decryption keys. The attack combines malware execution, persistence, and data exfiltration (to threaten public disclosure if ransom not paid). This is the culmination of a successful attack chain. Can your defenses prevent data encryption, and can your backup strategy save you?</p>
+<p><strong>Attack Details (full):</strong>
 - Targets: Data availability, backup resilience, recovery procedures
 - Success indicates: Lack of backup redundancy or immutable backup protection
 - Blue Team rolls 1d20 to either: (A) prevent ransomware deployment, OR (B) recover from backup</p>
-<p><strong>Defending Defenses:</strong>
+<p><strong>Defending Defenses (full):</strong>
 - <strong>Option A: Prevent Deployment</strong>
   - D-08 (EDR): +3 bonus (detects ransomware execution)
   - D-13 (Threat Hunting): +2 bonus (proactive hunting finds ransomware)
@@ -8465,10 +8677,9 @@ A pentester deploys ransomware that encrypts critical business data and demands 
 <li>D-21 (Container Security): +1 bonus (containerized backups easier to restore)</li>
 <li>DC becomes 12 (easier to recover than prevent)</li>
 </ul>
-<p><strong>Outcome:</strong>
+<p><strong>Outcome (full):</strong>
 - <strong>Blue Team Succeeds (15+ on prevention roll, or 12+ on recovery roll under Option B):</strong> Ransomware prevented or successfully recovered from backup
 - <strong>Blue Team Fails:</strong> Data encrypted; immediate loss of 25% of remaining Budget, and all data-dependent operations suffer -2 penalty for remainder of game</p>
-<p><strong>Special Rule - Immutable Backup Check:</strong> If Blue Team deployed D-19, they also need verification that backups are immutable and tested. If backup testing procedures weren't mentioned in D-19 deployment, the bonus only applies if they roll 15+.</p>
 <p><strong>Teaching Point:</strong> Ransomware is now the #1 cybersecurity threat. Prevention through detection is important, but backup resilience is the ultimate defense. Immutable backups that survive ransomware attacks are essential business continuity strategy. Regular restore testing is critical.</p>
 <hr />
 <h3>PT-12: APT Campaign - Multi-Turn Persistent Threat</h3>
@@ -8476,19 +8687,32 @@ A pentester deploys ransomware that encrypts critical business data and demands 
 <strong>Target Vectors:</strong> CREDENTIAL_ABUSE, MALWARE, NETWORK, DATA_EXFIL
 <strong>Difficulty:</strong> EXPERT+ (defeat DC 16)</p>
 <p><strong>Description:</strong>
-A pentester simulates an Advanced Persistent Threat (APT) campaign that maintains presence across multiple turns. Each turn, the APT performs new reconnaissance, persistence, lateral movement, or data exfiltration activities. The Blue Team must detect and eradicate the APT before it achieves critical objectives. This is a multi-turn challenge that escalates difficulty.</p>
+Pentester runs an APT campaign across turns. Each turn it acts. Detect and eradicate it before 3 objectives.</p>
 <p><strong>Attack Details:</strong>
+Multi-turn challenge, 2-3 turns. Each turn APT acts; Blue Team rolls to detect and respond. APT at 3 objectives: game lost.</p>
+<p><strong>Turn-by-Turn APT Actions:</strong>
+Turn 1 reconnaissance; Turn 2 lateral movement; Turn 3 persistence; Turn 4 data exfiltration; Turn 5+ destruction.</p>
+<p><strong>Defending Against APT:</strong>
+Each turn roll 1d20. Detection: D-05 +1; D-10 +2; D-13 +3; D-22 +3; D-23 +1; D-24 +2. Eradication if detected: D-09 +1; D-15 +2; D-20 +2.</p>
+<p><strong>Outcome:</strong>
+Succeed (roll ≥ current DC, base 16): APT eradicated before 3 objectives. Fail (roll &lt; current DC): APT advances; at 3 objectives, game lost.</p>
+<p><strong>Special Rule - Escalating Difficulty:</strong> Each turn the APT remains undetected, DC increases by 1 (Turn 1: DC 16, Turn 2: DC 17, Turn 3: DC 18, etc.)</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
+A pentester simulates an Advanced Persistent Threat (APT) campaign that maintains presence across multiple turns. Each turn, the APT performs new reconnaissance, persistence, lateral movement, or data exfiltration activities. The Blue Team must detect and eradicate the APT before it achieves critical objectives. This is a multi-turn challenge that escalates difficulty.</p>
+<p><strong>Attack Details (full):</strong>
 - Multi-turn challenge (lasts 2-3 turns of main game)
 - Targets: Long-term detection, threat hunting, incident response procedures
 - Each turn the APT performs an action; Blue Team must detect and respond
 - If APT achieves 3 objectives (e.g., 3 successful data exfils), game is lost</p>
-<p><strong>Turn-by-Turn APT Actions:</strong>
+<p><strong>Turn-by-Turn APT Actions (full):</strong>
 - <strong>Turn 1:</strong> Reconnaissance (scan network, enumerate users, identify critical assets)
 - <strong>Turn 2:</strong> Lateral movement (move to file server, domain controller)
 - <strong>Turn 3:</strong> Persistence establishment (add backdoor, create hidden user account)
 - <strong>Turn 4 (if still active):</strong> Data exfiltration (steal customer database)
 - <strong>Turn 5+ (if still active):</strong> Destruction phase (delete logs, trigger ransomware)</p>
-<p><strong>Defending Against APT:</strong></p>
+<p><strong>Defending Against APT (full):</strong></p>
 <p>Each turn, Blue Team must roll 1d20 to detect the APT activity:</p>
 <ul>
 <li><strong>Detection Phase:</strong></li>
@@ -8507,10 +8731,9 @@ A pentester simulates an Advanced Persistent Threat (APT) campaign that maintain
 <li>D-15 (Honeypots): +2 bonus (APT triggers honeypot canaries)</li>
 <li>D-20 (Zero Trust): +2 bonus (APT cannot spread even with stolen credentials)</li>
 </ul>
-<p><strong>Outcome:</strong>
+<p><strong>Outcome (full):</strong>
 - <strong>Blue Team Succeeds (roll ≥ current DC, base 16):</strong> APT detected and eradicated before achieving 3 objectives
 - <strong>Blue Team Fails (roll &lt; current DC):</strong> APT progresses to next action; if 3 objectives achieved, game is lost</p>
-<p><strong>Special Rule - Escalating Difficulty:</strong> Each turn the APT remains undetected, DC increases by 1 (Turn 1: DC 16, Turn 2: DC 17, Turn 3: DC 18, etc.)</p>
 <p><strong>Teaching Point:</strong> APTs are sophisticated, well-resourced, and patient. They expect to remain undetected for months or years. Early detection is critical. Continuous monitoring, threat intelligence integration, and advanced hunting are essential for APT detection.</p>
 <hr />
 <h3>PT-13: Cloud-Specific Attack - Misconfigured Cloud Resources</h3>
@@ -10312,634 +10535,11 @@ Example (4-card chain):
 </code></pre>
 <hr />
 <h2>DEFENSE CARDS</h2>
-<h3>Tier System</h3>
-<ul>
-<li><strong>BASIC (10 Budget):</strong> Fundamental tools and procedures</li>
-<li><strong>ADVANCED (15 Budget):</strong> Specialized investigative techniques</li>
-<li><strong>ELITE (25 Budget):</strong> Cutting-edge detection and response</li>
-</ul>
-<h3>Countermeasure Vectors</h3>
-<p>Defense cards counter specific Attack Vectors:
-- <code>SOCIAL ENGINEERING</code>
-- <code>WEB EXPLOIT</code>
-- <code>CREDENTIAL ABUSE</code>
-- <code>MALWARE</code>
-- <code>NETWORK</code>
-- <code>DATA EXFIL</code></p>
-<hr />
-<h2>SAMPLE DEFENSE CARD DECK (24 Cards)</h2>
-<p><strong>Note (v2.2):</strong> This deck is identical to <code>cards/hardening/core-deck/defense-cards.md</code> (the two modules share one physical deck). Cards are grouped by tier; card IDs are stable and do not renumber when a card's tier changes, so IDs within a section are not always contiguous. D-18, D-19, D-23, and D-24 were retiered in v2.2, and D-24 is dual-tagged (counts as a match for either listed vector).</p>
-<h3>BASIC DEFENSES (10 Budget Each)</h3>
-<h4>Card D-01: Email Authentication Setup</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ EMAIL AUTHENTICATION SETUP          │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: SOCIAL ENGINEERING  │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy SPF (Sender Policy           │
-│ Framework), DKIM (DomainKeys        │
-│ Identified Mail), and DMARC (Domain │
-│ Message Authentication, Reporting &amp; │
-│ Conformance) to prevent email       │
-│ spoofing. Implement enforcement     │
-│ policies to reject spoofed emails.  │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Blocks phishing emails claiming to  │
-│ be from your domain. Requires       │
-│ attackers to find alternative       │
-│ vectors. Also provides reporting on │
-│ spoofing attempts.                  │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-02: User Security Training</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ USER SECURITY TRAINING              │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: SOCIAL ENGINEERING  │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Conduct phishing awareness training │
-│ for all staff. Teach recognition of │
-│ suspicious links, sender spoofing,  │
-│ urgency tactics, and credential     │
-│ harvesting attempts. Run simulated  │
-│ phishing campaigns.                 │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Reduces successful phishing rate by │
-│ 70-80%. Users become your first     │
-│ line of defense. Works best when    │
-│ combined with technical controls.   │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-03: Windows Update Patching</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ WINDOWS UPDATE PATCHING             │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: WEB EXPLOIT         │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy automated Windows Update     │
-│ management across all systems.      │
-│ Establish patch deployment timelines│
-│ (critical = 48 hours, high = 2      │
-│ weeks). Audit compliance with patch │
-│ reporting.                          │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Closes browser and kernel           │
-│ vulnerabilities. Prevents watering  │
-│ hole and exploit kit attacks.       │
-│ Should be combined with vulnerability│
-│ scanning to identify gaps.          │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-04: Network Firewall Rules</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ NETWORK FIREWALL RULES              │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: NETWORK             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy perimeter firewall rules to  │
-│ block unauthorized outbound         │
-│ protocols. Default-deny for unusual │
-│ ports and known malware C2 domains. │
-│ Whitelist only necessary business   │
-│ traffic.                            │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Prevents early-stage lateral        │
-│ movement and C2 beaconing.          │
-│ Slows attacker reconnaissance.      │
-│ Must be maintained with threat      │
-│ intelligence feeds.                 │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-05: Log Centralization</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ LOG CENTRALIZATION                  │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy centralized log aggregation  │
-│ (syslog, Splunk, ELK). Forward      │
-│ Windows Event Logs, firewall logs,  │
-│ DNS queries, and proxy logs to      │
-│ central SIEM. Configure syslog      │
-│ integrity protection.               │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Makes local log tampering difficult.│
-│ Provides investigative visibility   │
-│ into attacker activities. Foundation│
-│ for threat hunting and compliance.  │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-06: Basic Antivirus Deployment</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ BASIC ANTIVIRUS DEPLOYMENT          │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy signature-based antivirus    │
-│ across all endpoints. Enable        │
-│ automatic definition updates        │
-│ (daily). Configure real-time file   │
-│ and email scanning.                 │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Catches known malware variants.     │
-│ Does not detect zero-day or        │
-│ polymorphic malware. Useful as part │
-│ of defense-in-depth but insufficient│
-│ as primary defense.                 │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-19: Backup &amp; Disaster Recovery</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ BACKUP &amp; DISASTER RECOVERY          │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Implement the 3-2-1 backup          │
-│ strategy: 3 copies of data, 2       │
-│ different storage types, 1 offsite  │
-│ copy. Test restore procedures       │
-│ quarterly.                          │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Enables rapid recovery from         │
-│ ransomware. Ensures data            │
-│ availability even if primary        │
-│ systems are compromised. Critical   │
-│ for business continuity.            │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-23: IR Program &amp; Runbooks</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ IR PROGRAM &amp; RUNBOOKS               │
-│ (BASIC - 10 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: NETWORK             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Establish an incident response      │
-│ program with detailed runbooks for  │
-│ common scenarios: malware infection,│
-│ data exfiltration, ransomware,      │
-│ insider threats, supply chain       │
-│ compromise. Include roles,          │
-│ responsibilities, and communication │
-│ plans.                              │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Enables faster, more coordinated    │
-│ response when incidents occur.      │
-│ Reduces confusion during high-      │
-│ pressure situations. Improves       │
-│ incident containment and recovery   │
-│ time.                               │
-└─────────────────────────────────────┘
-</code></pre>
-<hr />
-<h3>ADVANCED DEFENSES (15 Budget Each)</h3>
-<h4>Card D-07: Multi-Factor Authentication (MFA)</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ MULTI-FACTOR AUTHENTICATION (MFA)   │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: CREDENTIAL ABUSE    │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy MFA for all remote access    │
-│ (VPN, RDP), email, and admin        │
-│ portals. Use authenticator apps or  │
-│ hardware tokens (not SMS). Enforce  │
-│ MFA on sensitive user accounts.     │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Makes compromised credentials       │
-│ useless without the second factor.  │
-│ Blocks credential stuffing attacks. │
-│ Most effective single security      │
-│ measure against account takeover.   │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-08: EDR (Endpoint Detection &amp; Response)</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ EDR (ENDPOINT DETECTION &amp; RESPONSE) │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy EDR agent on all endpoints.  │
-│ Monitor process execution, file     │
-│ creation, registry modifications,   │
-│ and memory injection attempts.      │
-│ Enable behavioral analytics and     │
-│ automated response.                 │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Detects living-off-the-land attacks │
-│ (PowerShell, cmd, scheduled tasks). │
-│ Enables fast incident response and  │
-│ threat hunting. Provides deep       │
-│ visibility into attack progression. │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-09: Network Segmentation</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ NETWORK SEGMENTATION                │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: NETWORK             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Implement VLANs and microsegmentation│
-│ to separate user workstations from  │
-│ servers. Deploy firewall rules      │
-│ between segments. Implement zero-   │
-│ trust network access controls.      │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Prevents lateral movement via SMB   │
-│ and other internal protocols.       │
-│ Limits blast radius of compromise.  │
-│ Forces attackers to find alternate  │
-│ paths. Combined with MFA, highly    │
-│ effective.                          │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-10: SIEM Correlation Rules</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ SIEM CORRELATION RULES              │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: NETWORK             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Create SIEM rules to detect attack  │
-│ patterns: failed login spikes,      │
-│ privilege escalation attempts,      │
-│ unusual process creation, scheduled │
-│ task creation, and data exfil       │
-│ indicators.                         │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Correlates events across logs to    │
-│ detect multi-step attacks. Reduces  │
-│ alert fatigue through smart         │
-│ aggregation. Enables faster         │
-│ investigation and response.         │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-11: Data Loss Prevention (DLP)</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ DATA LOSS PREVENTION (DLP)          │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: DATA EXFIL          │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy DLP to monitor outbound data │
-│ transfers. Classify sensitive data  │
-│ (customer PII, source code, trade   │
-│ secrets). Block or alert on         │
-│ unauthorized transfers to cloud     │
-│ storage, email, USB, or external    │
-│ networks.                           │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Prevents SQL database exfiltration  │
-│ and bulk data theft. Detects        │
-│ unusual data access patterns.       │
-│ Enforces data security policies.    │
-│ Works best with strong authentication│
-│ and encryption.                     │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-12: Password Manager &amp; Vault</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ PASSWORD MANAGER &amp; VAULT            │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: CREDENTIAL ABUSE    │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy enterprise password vault    │
-│ (CyberArk, HashiCorp Vault). Enforce│
-│ strong unique passwords. Implement  │
-│ password rotation policies for      │
-│ service accounts. Enable audit      │
-│ logging for credential access.      │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Prevents credential reuse attacks.  │
-│ Makes credential stuffing difficult.│
-│ Provides audit trail for compliance │
-│ and incident investigation.         │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-18: Intrusion Prevention System (IPS)</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ INTRUSION PREVENTION SYSTEM (IPS)   │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasure: WEB EXPLOIT         │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy network-based IPS with       │
-│ exploit signatures. Monitor for     │
-│ known CVE exploitation patterns.    │
-│ Configure WAF (Web Application      │
-│ Firewall) rules for SQL injection,  │
-│ XSS, and other OWASP Top 10 attacks.│
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Blocks exploitation attempts in     │
-│ transit. Prevents watering hole and │
-│ web exploit attacks. Most effective │
-│ when combined with patching.        │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-24: Threat Intelligence Integration</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ THREAT INTELLIGENCE INTEGRATION     │
-│ (ADVANCED - 15 Budget)              │
-├─────────────────────────────────────┤
-│ Countermeasures: NETWORK,           │
-│                  DATA EXFIL         │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Subscribe to threat intelligence    │
-│ feeds (MISP, VirusTotal, AlienVault │
-│ OTX). Integrate IOCs (Indicators of │
-│ Compromise) into firewall, SIEM,    │
-│ and proxy. Participate in           │
-│ information sharing communities.    │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Enables faster detection of known   │
-│ malicious IPs and domains.          │
-│ Identifies emerging threats         │
-│ targeting your industry. Reduces    │
-│ detection time from days to minutes.│
-└─────────────────────────────────────┘
-</code></pre>
-<hr />
-<h3>ELITE DEFENSES (25 Budget Each)</h3>
-<h4>Card D-13: Threat Hunting Program</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ THREAT HUNTING PROGRAM              │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Establish proactive threat hunting  │
-│ using MITRE ATT&amp;CK framework.       │
-│ Hunt for living-off-the-land        │
-│ techniques, anomalous processes,    │
-│ suspicious registry changes, and    │
-│ memory injection. Use automated     │
-│ tools (OSQuery, Velociraptor).      │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Finds advanced attacks that bypass  │
-│ signature-based detection. Detects  │
-│ LSASS dumping, scheduled task       │
-│ persistence, and registry backdoors.│
-│ Reduces dwell time significantly.   │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-14: Memory Forensics</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ MEMORY FORENSICS                    │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy memory capture and analysis  │
-│ (Volatility, Memoryze). Create      │
-│ memory images of suspicious systems.│
-│ Analyze for credential dumping,     │
-│ injected code, and rootkits. Extract│
-│ evidence for incident response.     │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Detects Mimikatz attacks and        │
-│ credential harvesting. Reveals      │
-│ attacker activities hidden from     │
-│ disk forensics. Critical for        │
-│ identifying advanced persistence    │
-│ mechanisms.                         │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-15: Deception Technology (Honeypots)</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ DECEPTION TECHNOLOGY (HONEYPOTS)    │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: NETWORK             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy decoy systems (fake file     │
-│ servers, databases, credentials)    │
-│ to detect lateral movement. Create  │
-│ canary tokens that alert when       │
-│ accessed. Deploy honeypots for web  │
-│ exploit detection.                  │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Any access to honeypots indicates   │
-│ active compromise. Detects lateral  │
-│ movement with zero false positives. │
-│ Slows attacker progress and forces  │
-│ reconnaissance, increasing detection│
-│ time.                               │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-16: Credential Guard &amp; Secure Boot</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ CREDENTIAL GUARD &amp; SECURE BOOT      │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: CREDENTIAL ABUSE    │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Enable Windows Credential Guard to  │
-│ isolate LSASS in virtualized        │
-│ container. Implement UEFI Secure    │
-│ Boot to prevent bootkit attacks.    │
-│ Enable TPM attestation for device   │
-│ integrity validation.               │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Makes Mimikatz credential dumping   │
-│ ineffective. Prevents bootloader    │
-│ manipulation. Ensures firmware      │
-│ integrity. Blocks entire classes of │
-│ attacks targeting early boot stage. │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-17: Advanced Malware Sandbox</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ ADVANCED MALWARE SANDBOX            │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy advanced sandboxing solution │
-│ (Cuckoo, Detonate, hybrid-analysis).│
-│ Analyze suspicious files/URLs in    │
-│ isolated environments. Generate     │
-│ behavioral indicators and YARA      │
-│ rules. Share IOCs with threat intel.│
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Detects zero-day malware and unknown│
-│ exploits. Analyzes evasion tactics. │
-│ Generates detection rules for SIEM. │
-│ Prevents spread of novel malware.   │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-20: Zero Trust Access Control</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ ZERO TRUST ACCESS CONTROL           │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: CREDENTIAL ABUSE    │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Implement zero-trust architecture:  │
-│ verify every access request         │
-│ regardless of source. Deploy device │
-│ identity, user identity, and        │
-│ behavior analytics. Implement       │
-│ conditional access policies.        │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Eliminates implicit trust based on  │
-│ network location. Even compromised  │
-│ devices cannot access sensitive     │
-│ resources without proper            │
-│ authentication and behavior         │
-│ validation.                         │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-21: Container Security &amp; Orchestration</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ CONTAINER SECURITY &amp; ORCHESTRATION  │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: MALWARE             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy container runtime security   │
-│ (Falco, Sysdig). Implement image    │
-│ scanning for vulnerabilities. Use   │
-│ policy enforcement engines (OPA/    │
-│ Gatekeeper). Implement network      │
-│ policies for container              │
-│ segmentation.                       │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Detects container escape attempts.  │
-│ Prevents vulnerable images from     │
-│ running. Limits lateral movement    │
-│ within containerized environments.  │
-│ Critical for modern cloud           │
-│ applications.                       │
-└─────────────────────────────────────┘
-</code></pre>
-<h4>Card D-22: Security Information &amp; Event Management (SIEM)</h4>
-<pre><code>┌─────────────────────────────────────┐
-│ DEFENSE CARD                        │
-├─────────────────────────────────────┤
-│ SECURITY INFO &amp; EVENT MGMT (SIEM)   │
-│ (ELITE - 25 Budget)                 │
-├─────────────────────────────────────┤
-│ Countermeasure: NETWORK             │
-├─────────────────────────────────────┤
-│ DESCRIPTION:                        │
-│ Deploy enterprise SIEM (Splunk,     │
-│ ELK, QRadar). Centralize logs from  │
-│ all sources. Implement automated    │
-│ correlation rules, threat           │
-│ intelligence integration, and       │
-│ incident response workflows.        │
-├─────────────────────────────────────┤
-│ EFFECT:                             │
-│ Provides centralized visibility     │
-│ into all security events. Enables   │
-│ rapid threat detection and          │
-│ investigation. Foundation for a     │
-│ mature incident response program.   │
-└─────────────────────────────────────┘
-</code></pre>
-<hr />
+<p>The 24 defense cards (D-01 to D-24) are the shared defense deck, used by
+both Incident Response and Hardening. They are defined once, in
+cards/hardening/core-deck/defense-cards.md,
+which is the canonical source. Edit them there; both modules' print
+decks and bundles build from that file.</p>
 <h2>Sample Printable Card Layouts</h2>
 <h3>Print Instructions</h3>
 <ol>
@@ -14201,6 +13801,22 @@ Revoke and reset all potentially compromised credentials:
 <strong>Duration:</strong> 1 turn (but affects later turns)
 <strong>Deadline (v2.2):</strong> Recommended by end of <strong>Turn 5</strong>. If not completed by then: Customer trust -10 at the start of each later turn; if never completed in-game: -15 Reputation at final scoring (deferred statutory violation).</p>
 <p><strong>Description:</strong>
+Notify affected customers by email, mail, or phone. Answer their questions.</p>
+<p><strong>Key Details:</strong>
+Breach laws require notice without unreasonable delay. Early notice shows good faith. Notice can cost trust; delay costs more.</p>
+<p><strong>Regulatory Requirements:</strong>
+State what was accessed; recommended actions; contact information; free credit monitoring where required.</p>
+<p><strong>When to Use:</strong>
+Use when customer data was accessed or the law requires notice.</p>
+<p><strong>Risk if Not Done:</strong>
+Regulatory fines and penalties; customers learn elsewhere; lawsuits; trust and reputation fall.</p>
+<p><strong>Regulatory Impact:</strong>
+Many laws require this notice. No notice is a violation with fines. Early notice improves the regulatory position.</p>
+<p><strong>Team Trade-off:</strong>
+10 Budget; 1 turn; usually required by law; affects Customers.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Notify customers that their data may have been breached:
 - Determine which customers were affected
 - Prepare notification message
@@ -14208,14 +13824,14 @@ Notify customers that their data may have been breached:
 - Provide information about what was accessed
 - Offer credit monitoring/identity protection if applicable
 - Field customer questions/complaints</p>
-<p><strong>Key Details:</strong>
+<p><strong>Key Details (full):</strong>
 - Required by breach notification laws ("without unreasonable delay" in California and most U.S. states; GDPR requires notifying individuals without undue delay when risk is high)
 - Can be very expensive if many customers affected
 - Notification can cause loss of customer trust
 - Early notification shows good faith
 - Delayed notification shows company doesn't care
 - Impacts Customers stakeholder directly</p>
-<p><strong>Regulatory Requirements:</strong>
+<p><strong>Regulatory Requirements (full):</strong>
 - Most laws require notification "without unreasonable delay"; some states set specific outer limits
 - California: notify without unreasonable delay; CCPA statutory damages fuel class actions
 - Notification must include:
@@ -14223,22 +13839,22 @@ Notify customers that their data may have been breached:
   - Recommended actions
   - Contact information
   - Free credit monitoring (sometimes)</p>
-<p><strong>When to Use:</strong>
+<p><strong>When to Use (full):</strong>
 - Customer data was accessed in breach
 - Regulatory requirement to notify
 - Want to rebuild customer trust
 - Transparency is important</p>
-<p><strong>Risk if Not Done:</strong>
+<p><strong>Risk if Not Done (full):</strong>
 - Regulatory violation (fines, penalties)
 - Customer discovery + lawsuits
 - Loss of customer trust (worse than notification)
 - Reputation damage from cover-up worse than from breach</p>
-<p><strong>Regulatory Impact:</strong>
+<p><strong>Regulatory Impact (full):</strong>
 - Many states REQUIRE customer notification
 - California law, GDPR, and other state laws all require notification; CCPA statutory damages fuel class actions
 - Without notification = regulatory violation + fines
 - Proactive notification = better regulatory relationship</p>
-<p><strong>Team Trade-off:</strong>
+<p><strong>Team Trade-off (full):</strong>
 - Moderate cost (10 Budget)
 - Can be done quickly (1 turn)
 - Required by law (usually)
@@ -14252,42 +13868,58 @@ Notify customers that their data may have been breached:
 <strong>Duration:</strong> 1 turn (but ongoing for months)
 <strong>Deadline (v2.2):</strong> Must be completed by end of <strong>Turn 8</strong> (the GDPR 72-hour anchor). Escalating penalty from Turn 6: if not yet completed, Regulator trust -10 at the start of Turns 6, 7, and 8. If never completed in-game: -20 Reputation at final scoring (deferred fine).</p>
 <p><strong>Description:</strong>
+Notify the FBI or Secret Service; state attorney general; sector regulator; DHS if critical infrastructure.</p>
+<p><strong>Key Details:</strong>
+Often required by law. May trigger investigation; can aid recovery; may be needed before public disclosure.</p>
+<p><strong>Regulatory Requirements:</strong>
+GDPR: notify the supervisory authority within 72 hours. Other duties may apply under HIPAA; GLBA; PCI-DSS; DHS/CISA rules.</p>
+<p><strong>When to Use:</strong>
+Use when a duty applies, help is needed, or legal advice says report.</p>
+<p><strong>Risk if Not Done:</strong>
+Violation and penalties; no law enforcement help; looks like a cover-up.</p>
+<p><strong>Regulatory Impact:</strong>
+Self-reporting shows cooperation; may aid recovery and reduce penalties.</p>
+<p><strong>Team Trade-off:</strong>
+8 Budget; usually required; affects Regulators. Coordination continues after this turn.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Notify appropriate regulatory agencies:
 - Contact FBI/Secret Service (federal crimes)
 - Contact state attorney general (breach notification)
 - Contact relevant sector regulator (HHS for healthcare, OCC for banking, etc.)
 - Contact DHS (if critical infrastructure)
 - Coordinate with law enforcement</p>
-<p><strong>Key Details:</strong>
+<p><strong>Key Details (full):</strong>
 - Required by law in many cases (healthcare, financial, etc.)
 - May trigger investigation by law enforcement
 - Can help recover stolen data
 - Provides some legal protection
 - Can delay prosecution (if they're investigating)
 - Required before public disclosure in some cases</p>
-<p><strong>Regulatory Requirements:</strong>
+<p><strong>Regulatory Requirements (full):</strong>
 - EU data (GDPR): Must notify the supervisory authority within 72 hours; fines up to €20M or 4% of global turnover, whichever is HIGHER (narrative-only figure)
 - Healthcare (HIPAA): Must report to HHS Office for Civil Rights
 - Financial (GLBA/FFIEC): Must report to banking regulators
 - Payment cards (PCI-DSS): Must report to card networks
 - Critical infrastructure: Must report to DHS/CISA</p>
-<p><strong>When to Use:</strong>
+<p><strong>When to Use (full):</strong>
 - Data breach triggers regulatory requirement
 - Want law enforcement assistance
 - Want to establish good faith investigation
 - Legal team recommends it</p>
-<p><strong>Risk if Not Done:</strong>
+<p><strong>Risk if Not Done (full):</strong>
 - Regulatory violation if required
 - Law enforcement cannot assist
 - Company appears to be hiding breach
 - Regulators may impose penalties</p>
-<p><strong>Regulatory Impact:</strong>
+<p><strong>Regulatory Impact (full):</strong>
 - Required in many cases (legal obligation)
 - Shows cooperation with authorities
 - May help recover stolen data
 - Better regulatory relationship
 - May reduce penalties (self-reporting)</p>
-<p><strong>Team Trade-off:</strong>
+<p><strong>Team Trade-off (full):</strong>
 - Moderate cost (8 Budget)
 - Ongoing (involves multiple turns of coordination)
 - Required by law (usually)
@@ -15055,18 +14687,34 @@ A key executive (CISO, CTO, General Counsel, or CFO) resigns mid-crisis, citing 
 <strong>Trust Meter:</strong> Starts at 50%
 <strong>Decay (v2.2):</strong> From Turn 3 onward, if the team has completed no Communication-category action (the free Holding Statement counts), Customer trust -10 at the start of each turn. This does not stack with the Turn-5 notification penalty (EVENT-03) — apply one, not both, per turn. Below 20% = CRITICAL warning state (may trigger EVENT-05).</p>
 <p><strong>Description:</strong>
+Customers whose data was breached.</p>
+<p><strong>Behavior:</strong>
+70%+: stay; 40-70%: some leave; below 40%: exodus, lawsuits; below 20%: CRITICAL.</p>
+<p><strong>What Affects Trust:</strong>
+Up: ACTION-09 +15%; patch statement +5%; credit monitoring +10%; investigating +5%/turn. Down: no communication -10%/turn; media first -20%; delay -5%/turn; second breach -30%; no comment -15%.</p>
+<p><strong>Goal:</strong>
+Keep above 50% for Reputation.</p>
+<p><strong>Loss (v2.2 single rule):</strong>
+0% = immediate loss; company collapses.</p>
+<p><strong>Crisis Actions That Help:</strong>
+ACTION-09 +15%; ACTION-11 +10%; remediation +2-5%.</p>
+<p><strong>Special Events:</strong>
+Low trust: class action risk. Media coverage affects trust.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 The customers whose data was breached. They want to know:
 - What data was accessed
 - Whether it was encrypted
 - What they should do (change password, watch credit)
 - Whether the company is protecting them
 - Whether to switch providers</p>
-<p><strong>Behavior:</strong>
+<p><strong>Behavior (full):</strong>
 - <strong>High Trust (70%+):</strong> Continue using service, minor PR impact
 - <strong>Medium Trust (40-70%):</strong> Some customer loss, but company is "handling it"
 - <strong>Low Trust (&lt;40%):</strong> Customer exodus, lawsuits, regulatory investigation
 - <strong>Critical (&lt;20%):</strong> Mass churn, bankruptcy risk, acquisition/collapse</p>
-<p><strong>What Affects Trust:</strong>
+<p><strong>What Affects Trust (full):</strong>
 - <strong>Increases Trust:</strong>
   - Customer Notification (ACTION-09): +15%
   - Public statement about patch/fix: +5%
@@ -15080,16 +14728,16 @@ The customers whose data was breached. They want to know:
 <li>Second breach during response: -30%</li>
 <li>"No comment" from company: -15%</li>
 </ul>
-<p><strong>Goal:</strong>
+<p><strong>Goal (full):</strong>
 - Ideally maintain above 50% for a positive outcome (trust feeds the final Reputation computation)</p>
-<p><strong>Loss (v2.2 single rule):</strong>
+<p><strong>Loss (v2.2 single rule) (full):</strong>
 - Customer trust at 0% = company collapses (immediate loss)
 - Narrative: mass churn, lawsuits, bankruptcy/acquisition</p>
-<p><strong>Crisis Actions That Help:</strong>
+<p><strong>Crisis Actions That Help (full):</strong>
 - ACTION-09 (Customer Notification): +15% trust
 - ACTION-11 (Media Management): +10% trust
 - Any remediation action that shows progress: +2-5%</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - If trust drops too low, class action lawsuit filed (see Event Cards)
 - If trust stays high, customer retention and recovery possible
 - Media coverage affects customer trust (see Stakeholder: Media)</p>
@@ -15100,17 +14748,35 @@ The customers whose data was breached. They want to know:
 <strong>Trust Meter:</strong> Starts at 60%
 <strong>Escalation (v2.2):</strong> If ACTION-10 is not completed, Regulator trust -10 at the start of each turn from Turn 6 (see EVENT-02). Below 20% = CRITICAL warning state (triggers EVENT-06 Regulatory Fine).</p>
 <p><strong>Description:</strong>
+Privacy regulators and law enforcement; state, federal, sector, GDPR.</p>
+<p><strong>Behavior:</strong>
+70%+: no penalties; 40-70%: possible fines; below 40%: major fines; below 20%: CRITICAL.</p>
+<p><strong>What Affects Regulatory Confidence:</strong>
+Up: ACTION-10 +20%; prompt customer notice +10%; ACTION-04 +15%; forensics +10%; remediation +5%. Down: un-notified Turns 6-8 -10%/turn; no investigation -20%; hiding breach -50%; prior breach -10%; inadequate response -15%.</p>
+<p><strong>Regulatory Requirements:</strong>
+In game, use the GDPR 72h clock, end of Turn 8. Other jurisdiction detail is flavor only.</p>
+<p><strong>Goal:</strong>
+Keep above 50%; meet the Turn 8 deadline.</p>
+<p><strong>Loss (v2.2 single rule):</strong>
+0% = immediate loss; company collapses.</p>
+<p><strong>Crisis Actions That Help:</strong>
+ACTION-10 +20%; ACTION-04 +15%; ACTION-05 and ACTION-07 +5-10%.</p>
+<p><strong>Special Events:</strong>
+Missed deadline or low trust brings fines; good handling can reduce penalties.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Government agencies that regulate data privacy:
 - State attorneys general (breach notification laws)
 - Federal regulators (healthcare, financial, etc.)
 - International regulators (GDPR if any EU customers)
 - Law enforcement (FBI, Secret Service)</p>
-<p><strong>Behavior:</strong>
+<p><strong>Behavior (full):</strong>
 - <strong>High Confidence (70%+):</strong> Voluntary cooperation, no penalties
 - <strong>Medium Confidence (40-70%):</strong> Investigation, possible fines
 - <strong>Low Confidence (&lt;40%):</strong> Aggressive investigation, significant fines
 - <strong>Critical (&lt;20%):</strong> Criminal prosecution, company shut down</p>
-<p><strong>What Affects Regulatory Confidence:</strong>
+<p><strong>What Affects Regulatory Confidence (full):</strong>
 - <strong>Increases Confidence:</strong>
   - Regulatory Notification (ACTION-10): +20%
   - Prompt customer notification: +10%
@@ -15125,22 +14791,22 @@ Government agencies that regulate data privacy:
 <li>Similar breach before (poor history): -10%</li>
 <li>Inadequate response: -15%</li>
 </ul>
-<p><strong>Regulatory Requirements Vary (real-world flavor; the in-game clock is GDPR 72h = end of Turn 8):</strong>
+<p><strong>Regulatory Requirements Vary (real-world flavor; the in-game clock is GDPR 72h = end of Turn 8) (full):</strong>
 - <strong>GDPR (EU):</strong> Notify supervisory authority within 72 hours; fines up to €20M or 4% of global turnover, whichever is HIGHER
 - <strong>California:</strong> Notify without unreasonable delay; CCPA statutory damages fuel class actions
 - <strong>HIPAA:</strong> Notification within 60 days (healthcare)
 - <strong>Sector-Specific:</strong> Finance, healthcare have stricter rules</p>
-<p><strong>Goal:</strong>
+<p><strong>Goal (full):</strong>
 - Maintain regulatory confidence above 50%
 - Comply with the Turn-8 notification requirement</p>
-<p><strong>Loss (v2.2 single rule):</strong>
+<p><strong>Loss (v2.2 single rule) (full):</strong>
 - Regulator trust at 0% = company collapses (immediate loss)
 - Narrative: crippling fines, criminal prosecution, license revoked</p>
-<p><strong>Crisis Actions That Help:</strong>
+<p><strong>Crisis Actions That Help (full):</strong>
 - ACTION-10 (Regulatory Notification): +20% confidence
 - ACTION-04 (Third-party IR): +15% confidence
 - ACTION-05, ACTION-07 (Remediation): +5-10%</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - If notification deadline missed: Regulatory Penalty Event
 - If confidence drops too low: Fine Assessment Event
 - If properly handled: Regulatory Cooperation Event (reduced penalties)</p>
@@ -15151,17 +14817,35 @@ Government agencies that regulate data privacy:
 <strong>Trust Meter:</strong> Starts at 40% (media is naturally skeptical)
 <strong>Escalation:</strong> Escalates based on company response quality</p>
 <p><strong>Description:</strong>
+Press and social media. Coverage scale depends on the response.</p>
+<p><strong>Behavior:</strong>
+70%+: handled well; 40-70%: neutral reporting; below 40%: slow or cover-up story; below 20%: scandal, CRITICAL.</p>
+<p><strong>What Affects Media Coverage:</strong>
+Up: ACTION-11 +20%; customers notified by end of Turn 5 +15%; CEO owns it +10%; transparency +10%; third-party support +5%. Down: no comment -30%; media finds it first -40%; dodging reporters -25%; defensive reply -20%; repeat breaches -30%.</p>
+<p><strong>Media Impact on Business:</strong>
+Good coverage aids retention; bad coverage drives churn; scandal risks collapse.</p>
+<p><strong>Goal:</strong>
+Keep above 40%. Below 20% is CRITICAL and triggers EVENT-07.</p>
+<p><strong>Loss (v2.2 single rule):</strong>
+0% = immediate loss; company collapses.</p>
+<p><strong>Crisis Actions That Help:</strong>
+ACTION-11 +20%; ACTION-09 +5%; ACTION-12 +5% if credible.</p>
+<p><strong>Special Events:</strong>
+Silence: Media Frenzy. Good response: Positive Coverage. Hiding: Cover-up Narrative.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Media outlets, journalists, bloggers, social media. Media decides whether breach is:
 - Small tech story (1 article)
 - Major business news (multiple outlets, days)
 - National news (major outlets, weeks)
 - International scandal (global coverage)</p>
-<p><strong>Behavior:</strong>
+<p><strong>Behavior (full):</strong>
 - <strong>Positive Coverage (70%+):</strong> "Company handled breach well", trust maintained
 - <strong>Neutral Coverage (40-70%):</strong> Matter-of-fact reporting, some concern
 - <strong>Negative Coverage (&lt;40%):</strong> "Company slow to respond", "Cover-up suspected"
 - <strong>Scandal (&lt;20%):</strong> Major negative coverage, "Company failed customers"</p>
-<p><strong>What Affects Media Coverage:</strong>
+<p><strong>What Affects Media Coverage (full):</strong>
 - <strong>Positive Factors:</strong>
   - Proactive media statement (ACTION-11): +20%
   - Quick notification (customers notified by end of Turn 5): +15%
@@ -15176,22 +14860,22 @@ Media outlets, journalists, bloggers, social media. Media decides whether breach
 <li>Defensive response: -20%</li>
 <li>Multiple breaches: -30%</li>
 </ul>
-<p><strong>Media Impact on Business:</strong>
+<p><strong>Media Impact on Business (full):</strong>
 - Positive media → customers stay, suppliers trust company
 - Negative media → customers leave, stock price drops, suppliers question
 - Scandal media → business collapse possible, bankruptcy risk</p>
-<p><strong>Goal:</strong>
+<p><strong>Goal (full):</strong>
 - Maintain media trust above 40%
 - Frame narrative as "company handled responsibly"
 - Minimize negative coverage (below 20% = CRITICAL warning; triggers EVENT-07)</p>
-<p><strong>Loss (v2.2 single rule):</strong>
+<p><strong>Loss (v2.2 single rule) (full):</strong>
 - Media trust at 0% = company collapses (immediate loss)
 - Narrative: negligence narrative sticks, stock crash, consumer boycott</p>
-<p><strong>Crisis Actions That Help:</strong>
+<p><strong>Crisis Actions That Help (full):</strong>
 - ACTION-11 (Media Management): +20% coverage
 - ACTION-09 (Customer Notification): +5% (transparency)
 - ACTION-12 (Board Communication): +5% (if credible)</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - If company is silent: "Media Frenzy" Event (increased coverage)
 - If company responds well: "Positive Coverage" Event (mitigates damage)
 - If executives hide: "Cover-up Narrative" Event (major damage)</p>
@@ -15202,18 +14886,36 @@ Media outlets, journalists, bloggers, social media. Media decides whether breach
 <strong>Trust Meter:</strong> Starts at 70% (board is inherently supportive initially)
 <strong>Escalation:</strong> Drops if response is inadequate; may fire CEO</p>
 <p><strong>Description:</strong>
+Directors who authorize spending, judge disclosure, and decide if leaders stay.</p>
+<p><strong>Behavior:</strong>
+70%+: supportive, funds response; 40-70%: questioning; below 40%: may fire CEO; below 20%: CRITICAL.</p>
+<p><strong>What Affects Board Confidence:</strong>
+Up: ACTION-12 +20%; professional response +15%; quick containment +10%; good regulator ties +10%; transparency +5%. Down: no plan -20%; slow response -10%/turn; weak budget -15%; hiding facts -40%; repeat breaches -30%.</p>
+<p><strong>Board Decision Points (v2.2 clock):</strong>
+Turn 3: board meeting, EVENT-04; do ACTION-12 first. Turn 5: shareholder pressure, EVENT-09 if public. Turn 8: final review in scoring.</p>
+<p><strong>Goal:</strong>
+Keep above 50% so spending is approved. Below 20% is CRITICAL.</p>
+<p><strong>Loss (v2.2 single rule):</strong>
+0% = immediate loss; company collapses.</p>
+<p><strong>Crisis Actions That Help:</strong>
+ACTION-12 +20%; ACTION-04 +15%; ACTION-01 and ACTION-07 +5-10%.</p>
+<p><strong>Special Events:</strong>
+Turn 3 meeting is first test. Low trust can remove the CEO and make play harder.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Board of directors (and C-level executives if private company). Board must:
 - Fulfill fiduciary duty to shareholders
 - Authorize major spending (crisis response can be very expensive)
 - Decide on disclosure (SEC rules if public)
 - Decide on executives' future (fire/retain CEO)
 - Manage shareholder relationships</p>
-<p><strong>Behavior:</strong>
+<p><strong>Behavior (full):</strong>
 - <strong>High Confidence (70%+):</strong> Board is supportive, authorizes spending, defends executives
 - <strong>Medium Confidence (40-70%):</strong> Board is questioning, scrutinizes spending, considers changes
 - <strong>Low Confidence (&lt;40%):</strong> Board is critical, may fire CEO, considers restructuring
 - <strong>Critical (&lt;20%):</strong> Board votes to remove management, sell company, or file bankruptcy</p>
-<p><strong>What Affects Board Confidence:</strong>
+<p><strong>What Affects Board Confidence (full):</strong>
 - <strong>Increases Confidence:</strong>
   - Board Notification (ACTION-12): +20%
   - Professional incident response: +15%
@@ -15228,7 +14930,7 @@ Board of directors (and C-level executives if private company). Board must:
 <li>Executive hiding information: -40%</li>
 <li>Multiple breaches: -30%</li>
 </ul>
-<p><strong>Board Decision Points (v2.2 clock):</strong>
+<p><strong>Board Decision Points (v2.2 clock) (full):</strong>
 - <strong>Turn 3:</strong> Board Meeting (EVENT-04; ACTION-12 should be done before it)
   - Board decides if CEO retains confidence
   - Major spending approvals (forensics, lawyers, PR)
@@ -15246,18 +14948,18 @@ Board of directors (and C-level executives if private company). Board must:
 <li>Long-term damage control</li>
 <li>Leadership changes finalized</li>
 </ul>
-<p><strong>Goal:</strong>
+<p><strong>Goal (full):</strong>
 - Maintain board confidence above 50%
 - Board authorizes necessary spending
 - Executives retain their positions (below 20% = CRITICAL warning state)</p>
-<p><strong>Loss (v2.2 single rule):</strong>
+<p><strong>Loss (v2.2 single rule) (full):</strong>
 - Board trust at 0% = company collapses (immediate loss)
 - Narrative: CEO fired, forced sale, bankruptcy filing</p>
-<p><strong>Crisis Actions That Help:</strong>
+<p><strong>Crisis Actions That Help (full):</strong>
 - ACTION-12 (Board Notification): +20% confidence
 - ACTION-04 (Third-party IR): +15% (shows professional response)
 - ACTION-01, ACTION-07 (Forensics/Rebuild): +5-10%</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 3: Board Meeting Event (first assessment)
 - If confidence drops low: "CEO Removed" Event (new CEO, game becomes harder)
 - If well-managed: "Board Confidence Maintained" Event (positive modifier)</p>
@@ -15268,6 +14970,24 @@ Board of directors (and C-level executives if private company). Board must:
 <strong>Trust Meter:</strong> Starts at 80% (executives are naturally supportive initially)
 <strong>Escalation:</strong> Drops if response is chaotic; may resign or sabotage</p>
 <p><strong>Description:</strong>
+CEO, CTO, CFO, CISO, and counsel who run the response.</p>
+<p><strong>Behavior:</strong>
+70%+: focused, decisive; 40-70%: stressed, slower; below 40%: resignations, infighting; below 20%: CRITICAL.</p>
+<p><strong>What Affects Executive Morale:</strong>
+Up: clear plan +15%; consultants +10%; regular updates +5%/turn; board support +10%; containment progress +5%. Down: no plan -20%; chaos -10%/turn; board criticism -15%; media attacks -10%; regulatory fines -15%.</p>
+<p><strong>Executive Departures Risk:</strong>
+Low morale can cause resignations; replacements start weaker.</p>
+<p><strong>Goal:</strong>
+Keep above 50%. Below 30% triggers EVENT-11 and disables the Justification bonus. Below 20% is CRITICAL.</p>
+<p><strong>Loss (v2.2 single rule):</strong>
+0% = immediate loss; company collapses.</p>
+<p><strong>Crisis Actions That Help:</strong>
+Regular communication +5%/turn; professional team +10%; regulatory or customer progress +5%; board confidence +10%.</p>
+<p><strong>Special Events:</strong>
+Low morale: resignation event. High morale: Leadership United bonus. Media attacks: -10%.</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 C-level executives (CEO, CTO, CFO, CISO, General Counsel) who must:
 - Make critical decisions under pressure
 - Coordinate crisis response
@@ -15275,12 +14995,12 @@ C-level executives (CEO, CTO, CFO, CISO, General Counsel) who must:
 - Present to board
 - Ensure company continues operating
 - Manage their own careers/reputations</p>
-<p><strong>Behavior:</strong>
+<p><strong>Behavior (full):</strong>
 - <strong>High Morale (70%+):</strong> Executives are focused, coordinated, decisive
 - <strong>Medium Morale (40-70%):</strong> Executives are stressed, some disagreements, slower decisions
 - <strong>Low Morale (&lt;40%):</strong> Executives may resign, infighting, poor decisions
 - <strong>Critical (&lt;20%):</strong> Executive exodus, chaos, no leadership</p>
-<p><strong>What Affects Executive Morale:</strong>
+<p><strong>What Affects Executive Morale (full):</strong>
 - <strong>Increases Morale:</strong>
   - Clear incident response plan: +15%
   - Professional guidance (consultants): +10%
@@ -15295,24 +15015,24 @@ C-level executives (CEO, CTO, CFO, CISO, General Counsel) who must:
 <li>Media attacks: -10%</li>
 <li>Regulatory fines: -15%</li>
 </ul>
-<p><strong>Executive Departures Risk:</strong>
+<p><strong>Executive Departures Risk (full):</strong>
 - If morale drops too low, key executives resign
 - Each resignation removes their expertise from future decisions
 - Replacement executives are less effective initially
 - Crisis becomes harder to manage</p>
-<p><strong>Goal:</strong>
+<p><strong>Goal (full):</strong>
 - Maintain executive morale above 50%
 - Prevent key executive resignations (below 30% triggers EVENT-11; below 20% = CRITICAL warning state)
 - While Executive trust is below 30%, the Justification bonus is unavailable (see EVENT-11)</p>
-<p><strong>Loss (v2.2 single rule):</strong>
+<p><strong>Loss (v2.2 single rule) (full):</strong>
 - Executive trust at 0% = company collapses (immediate loss)
 - Narrative: executive exodus, leadership vacuum, chaos</p>
-<p><strong>Crisis Actions That Help:</strong>
+<p><strong>Crisis Actions That Help (full):</strong>
 - Regular communication: +5% per turn
 - Professional response team: +10%
 - Regulatory/customer progress: +5%
 - Board confidence: +10%</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - If morale drops low: "Executive Resignation" Event (key person leaves)
 - If morale stays high: "Leadership United" Event (positive coordination bonus)
 - Media attacks on executives: Morale drop (-10%)</p>
@@ -15463,6 +15183,18 @@ C-level executives (CEO, CTO, CFO, CISO, General Counsel) who must:
 <strong>Affected Regions:</strong> US + EU + Asia
 <strong>Primary Challenge:</strong> Different legal requirements for different regions</p>
 <p><strong>Description:</strong>
+Breach spans US, EU and Asia. EU (GDPR): notify in 72 hours; fines up to €20M or 4% of global turnover, whichever is higher. US (California): notify without unreasonable delay. Asia: deadlines vary. EU data stays in the EU; forensics run in-country.</p>
+<p><strong>Special Events (added to the timeline at setup):</strong>
+- <strong>Turn 2:</strong> EU regulators demand notification; a second ACTION-10 play (EU filing) is due by <strong>end of Turn 4</strong>
+- <strong>Turn 5:</strong> Regulator trust -5 if Investigation is below 25%
+- <strong>Turn 6:</strong> If the EU filing was missed, Regulator trust -10 per turn, in place of the core EVENT-02 escalation</p>
+<p><strong>Difficulty (v2.2):</strong>
+- All Communication advances -5% (minimum +5%)
+- ACTION-10 is played twice this game; the EU filing is due by end of Turn 4
+- Set aside 5 Budget at setup as a translation and filing reserve</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Breach affects customer data in multiple countries with different privacy laws:
 - <strong>US (California):</strong> notify without unreasonable delay; CCPA statutory damages fuel class actions
 - <strong>EU (GDPR):</strong> 72-hour notification deadline; fines up to €20M or 4% of global turnover, whichever is HIGHER
@@ -15472,30 +15204,30 @@ Breach affects customer data in multiple countries with different privacy laws:
 - Forensics must happen in country where data is stored
 - Different regulators in each country demand investigation
 - Different notification laws require different messages</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Timeline Conflict:</strong> EU regulators demand notification faster than the domestic clock; US requires notification without unreasonable delay; Asia varies
 - <strong>Legal Conflict:</strong> EU GDPR vs. US lawful intercept (conflicting requirements)
 - <strong>Investigation:</strong> Must conduct forensics in multiple jurisdictions simultaneously
 - <strong>Costs:</strong> Multi-region response = much higher costs</p>
-<p><strong>Team Decision Points:</strong>
+<p><strong>Team Decision Points (full):</strong>
 1. Which region to prioritize (cannot satisfy all simultaneously)
 2. How to conduct forensics across jurisdictions
 3. How to notify customers differently per region
 4. How to handle conflicting regulatory requirements</p>
-<p><strong>Special Events (added to the timeline at setup):</strong>
+<p><strong>Special Events (added to the timeline at setup) (full):</strong>
 - <strong>Turn 2:</strong> EU regulators demand notification — a second ACTION-10 play (EU filing) is due by <strong>end of Turn 4</strong>
 - <strong>Turn 5:</strong> International regulators demand investigation coordination (Regulator trust -5 if Investigation is below 25%)
 - <strong>Turn 6:</strong> Data residency complication — if the EU filing was missed, Regulator trust -10 per turn (in place of, not stacked with, the core EVENT-02 escalation)</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Multi-region legal and forensics overhead: see Difficulty below
 - Regulatory fines can stack across jurisdictions (narrative-only)
 - Notification costs: translations, different templates, regulatory filings</p>
-<p><strong>Team Response:</strong>
+<p><strong>Team Response (full):</strong>
 - Must prioritize regions (satisfy EU first due to timeline)
 - Must engage local lawyers in each jurisdiction
 - Must conduct compliant investigation (following local laws)
 - Communication % must advance faster than usual</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - All Communication advances -5% (multi-jurisdiction overhead; minimum +5%)
 - A second regulator notification (EU) is required by end of Turn 4 (ACTION-10 played twice this game)
 - Set aside 5 Budget at setup as a translation/filing reserve (unavailable for actions)</p>
@@ -15505,12 +15237,28 @@ Breach affects customer data in multiple countries with different privacy laws:
 <strong>Attacker Demand:</strong> $10M ransom or threaten to sell/publish data
 <strong>Primary Challenge:</strong> Responding to extortion threats</p>
 <p><strong>Description:</strong>
+Attacker encrypted data, stole 50GB of customer PII, and threatens publication. Demand is $10M (about 20 Budget). Deadline is start of Turn 5. FBI recommends not paying.</p>
+<p><strong>Timeline Pressure (Special Events added at setup):</strong>
+- Turn 1: Extortion email; deadline set at start of Turn 5
+- Turn 2: Partial data publication; Media trust -5
+- Turn 3: Attacker lowers price; roleplay only, ACTION-13 costs unchanged
+- Turn 5: Resolve ACTION-13 as printed; publish if unpaid; +2 turns if NEGOTIATE</p>
+<p><strong>Special Events (added to the timeline at setup):</strong>
+- Turn 3: Media discovers threat; Media trust -10
+- Turn 4: More sample data released; Customer trust -5</p>
+<p><strong>Cost Implications:</strong>
+- Ransom is 20 Budget if paid (ACTION-13 PAY). Publication liability may exceed $50M; narrative only</p>
+<p><strong>Difficulty (v2.2):</strong>
+- Remediation advances are <strong>halved</strong> until ACTION-13 is declared. Use ACTION-13 exactly as printed</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Attacker not only encrypted data but also stole data and threatens public disclosure:
 - "Pay up or we publish 50GB of customer PII on dark web" (demand ≈ 20 Budget; narrative "$10M" for a large enterprise)
 - Attacker provides proof of data access (sample files)
 - Extortion email sent to CEO and board
 - Attacker sets the deadline at the start of Turn 5 (the core ACTION-13 ransom deadline)</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Payment Question:</strong> Pay ransom or not?
   - Paying: Funding criminal enterprise, no guarantee of data deletion
   - Not paying: Risk of data publication (massive PR disaster)
@@ -15519,34 +15267,34 @@ Attacker not only encrypted data but also stole data and threatens public disclo
   - No: If data is published, looks like cover-up
 - <strong>Law Enforcement:</strong> FBI recommends not paying (incentivizes more attacks)
 - <strong>Backup Reliance:</strong> Can you recover without paying?</p>
-<p><strong>Timeline Pressure (Special Events added at setup):</strong>
+<p><strong>Timeline Pressure (Special Events added at setup) (full):</strong>
 - Turn 1: Extortion email; ransom deadline set at start of Turn 5
 - Turn 2: First partial data publication (attacker shows they have data): Media trust -5
 - Turn 3: Attacker lowers price (negotiation attempt; pure roleplay — ACTION-13 costs are unchanged)
 - Turn 5: Deadline reached — resolve ACTION-13 as printed (publish if unpaid; +2 turns if NEGOTIATE)</p>
-<p><strong>Financial Dilemma:</strong>
+<p><strong>Financial Dilemma (full):</strong>
 - Ransom: payment may violate OFAC sanctions if the actor is sanctioned; many insurers restrict or exclude ransom coverage
 - Recovery from backup: Slow (if backups exist)
 - Data publication: Regulatory fines + lawsuits (potentially $50M+ liability; narrative-only)
 - Public disclosure: Stock price crash, customer loss</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Pay ransom? (Risk: Encourages future attacks, no guarantee)
 2. Attempt to recover from backup? (Risk: Slow recovery, data loss)
 3. Notify customers before/after data publication? (Risk: Either way is bad)
 4. Notify regulators? (Required, but shows full extent of damage)</p>
-<p><strong>Law Enforcement Engagement:</strong>
+<p><strong>Law Enforcement Engagement (full):</strong>
 - FBI may take over investigation (federal crime)
 - Reduces team's control of situation
 - May recommend decoy ransom negotiation (catch attacker)
 - Investigation may take weeks (slow response)</p>
-<p><strong>Special Events (added to the timeline at setup):</strong>
+<p><strong>Special Events (added to the timeline at setup) (full):</strong>
 - Turn 3: Media discovers extortion threat ("CEO held for ransom"): Media trust -10
 - Turn 4: Attacker releases more sample data: Customer trust -5</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Ransom: 20 Budget if paid (ACTION-13 PAY, as printed)
 - FBI coordination and extortion-specific notification overhead: see Difficulty below
 - Regulatory fines if data published: narrative-only (GDPR-scale)</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - Remediation advances are <strong>halved</strong> until ACTION-13 is declared (operational paralysis while the decision hangs)
 - Use ACTION-13 exactly as printed; the ransom deadline is start of Turn 5</p>
 <hr />
@@ -15555,12 +15303,28 @@ Attacker not only encrypted data but also stole data and threatens public disclo
 <strong>Vector:</strong> Breach compromises customers' data at YOUR company's data store
 <strong>Primary Challenge:</strong> Managing responsibility for vendor compromise</p>
 <p><strong>Description:</strong>
+A vendor storing your customer data was breached. You remain liable to customers. The vendor may deny liability or fail. Forensics need vendor access you do not control.</p>
+<p><strong>Special Events:</strong>
+- Turn 1: Vendor breach discovered
+- Turn 2: Vendor denies liability
+- Turn 3: Regulator demands vendor details
+- Turn 4: First customer lawsuit against you and vendor
+- Turn 5: Vendor declares bankruptcy (see Difficulty)</p>
+<p><strong>Cost Implications:</strong>
+- Vendor forensics +8 Budget; legal +20 Budget; vendor transition +15 Budget. Fines may be full amount</p>
+<p><strong>Difficulty (v2.2):</strong>
+- Investigation advances -5% (minimum +5%)
+- Set aside 10 Budget at setup as a legal reserve
+- Turn 5: vendor bankruptcy; Board trust -10</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Investigation reveals attacker didn't target your company directly—they compromised a vendor you use:
 - Your company uses cloud storage vendor (e.g., competitor to AWS)
 - That vendor was breached
 - Attacker gained access to YOUR customer data stored at vendor
 - <strong>Question:</strong> Who is responsible? You? Vendor? Both?</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Liability Question:</strong>
   - You're liable to customers (you selected vendor)
   - Vendor is liable (their security failure)
@@ -15578,34 +15342,34 @@ Investigation reveals attacker didn't target your company directly—they compro
   - Vendor may not cooperate
   - Limited forensic access (you don't control vendor systems)
   - Regulatory agencies may blame you anyway</p>
-<p><strong>Responsibility &amp; Liability:</strong>
+<p><strong>Responsibility &amp; Liability (full):</strong>
 - Customer lawsuits: "You failed to vet vendor properly"
 - Regulatory fines: "You failed to oversee third-party risk"
 - Vendor lawsuits: "Vendor refuses to pay damages"
 - Vendor bankruptcy: "Vendor can't pay, customers turn to you"</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Blame vendor (legally risky, looks bad)
 2. Share responsibility (legally safer, but costs more)
 3. Quickly terminate vendor relationship (looks reactive)
 4. Demand vendor pay for notification/remediation (vendor may refuse)</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 1: Discovery that vendor was breached
 - Turn 2: Vendor denies liability / claims it's your responsibility
 - Turn 3: Regulatory agency demands to know vendor details
 - Turn 4: First customer lawsuit against both you AND vendor
 - Turn 5: Vendor declares bankruptcy (can't pay damages)</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Investigation into vendor: +8 Budget (forensics at vendor site)
 - Legal: +20 Budget (defending against liability claims)
 - Regulatory fines: Potentially full amount (you're still liable)
 - Customer lawsuits: Likely regardless of vendor's role
 - Vendor transition: +15 Budget (switch to new vendor, migrate data)</p>
-<p><strong>Communication Challenge:</strong>
+<p><strong>Communication Challenge (full):</strong>
 - Customers angry at you (you chose bad vendor)
 - Media: "Company failed to vet third-party security"
 - Regulatory: "Poor third-party risk management"
 - Board: "Why did we use this vendor?"</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - Investigation advances -5% (no direct access to vendor systems; minimum +5%)
 - Set aside 10 Budget at setup as a legal reserve (unavailable for actions)
 - Turn-5 Special Event: vendor declares bankruptcy — Board trust -10</p>
@@ -15615,12 +15379,27 @@ Investigation reveals attacker didn't target your company directly—they compro
 <strong>Attacker:</strong> Current employee, not external hacker
 <strong>Primary Challenge:</strong> Organizational trauma and trust collapse</p>
 <p><strong>Description:</strong>
+Forensics find an insider helped the attacker. The employee still works here and may have exfiltrated data. Scope, motive and other insiders are unknown.</p>
+<p><strong>Special Events:</strong>
+- Turn 2: Insider involvement discovered
+- Turn 3: HR and Legal decide: fire or investigate
+- Turn 4: If fired, wrongful termination lawsuit likely; if not fired, employee may destroy evidence
+- Turn 5: Law enforcement investigation if reported</p>
+<p><strong>Cost Implications:</strong>
+- Extended forensics +15 Budget; legal +25 Budget; HR investigation +8 Budget; remediation +20 Budget</p>
+<p><strong>Difficulty (v2.2):</strong>
+- Investigation advances are <strong>halved</strong> until Investigation reaches 50%
+- Executive trust starts at 60% (instead of 80%)
+- Complete ACTION-08 by end of Turn 6 or EVENT-08 fires automatically</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 During investigation of external breach, forensic team discovers:
 - The "external breach" had help from insider
 - Employee provided attacker with access/credentials
 - Employee may have also exfiltrated data
 - Employee is still working at company (not yet caught)</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Who is involved?</strong>
   - Single rogue employee?
   - Conspiracy (multiple employees)?
@@ -15640,40 +15419,40 @@ During investigation of external breach, forensic team discovers:
   - Continue employment while investigating (ethics question)
   - Involve law enforcement (police investigation)
   - Civil litigation from employee (wrongful termination claims)</p>
-<p><strong>Organizational Impact:</strong>
+<p><strong>Organizational Impact (full):</strong>
 - Trust in employees collapses
 - Morale plummets (people suspect each other)
 - Staff paranoia increases
 - Executive distraction (investigating insider)</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 2: Forensics discovers insider involvement
 - Turn 3: HR/Legal team must decide: fire or investigate?
 - Turn 4: If fired, wrongful termination lawsuit likely
 - Turn 4: If not fired, employee may destroy more evidence
 - Turn 5: Law enforcement investigation (if reported to police)</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Immediately fire employee (legal risk but stops damage)
 2. Continue employment while investigating (ethical but risky)
 3. Involve law enforcement (criminal investigation, slow)
 4. Settle potential lawsuits preemptively (expensive)</p>
-<p><strong>Investigation Complexity:</strong>
+<p><strong>Investigation Complexity (full):</strong>
 - Cannot trust employee's explanations
 - Must verify what employee had access to
 - Must recover deleted data/logs
 - Must interview other employees
 - Investigation takes much longer (suspicious of everyone)</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Extended forensics: +15 Budget (investigating employee)
 - Legal: +25 Budget (employment law, potential settlements)
 - HR investigation: +8 Budget (interview staff, background checks)
 - Remediation: +20 Budget (credential reset, system rebuild)
 - Potential lawsuit: Millions if significant</p>
-<p><strong>Communication Challenge:</strong>
+<p><strong>Communication Challenge (full):</strong>
 - Cannot publicly disclose insider involvement (defamation risk)
 - Regulators and customers demand explanation
 - Media: "Company had insider threat"
 - Board: "Why was security so bad?"</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - Investigation advances are <strong>halved</strong> until Investigation reaches 50% (internal accounts cannot be trusted)
 - Executive trust starts at 60% (instead of 80%)
 - ACTION-08 (Credential Reset) is effectively mandatory — if not completed by end of Turn 6, EVENT-08 (Second Breach) fires automatically</p>
@@ -15683,6 +15462,21 @@ During investigation of external breach, forensic team discovers:
 <strong>Sector:</strong> Utilities, Healthcare, Transportation, Manufacturing
 <strong>Primary Challenge:</strong> Physical safety takes priority over cybersecurity response</p>
 <p><strong>Description:</strong>
+Breach hits critical infrastructure; shutdown could cause physical harm. Priorities: Safety, then Containment, then Investigation. Systems must stay operational.</p>
+<p><strong>Special Events:</strong>
+- Turn 1: CISA declares a critical infrastructure incident
+- Turn 2: Government takes partial control; may override company decisions
+- Turn 3-4: Attacker threatens system shutdown
+- Turn 5: Coordinated media and government briefings</p>
+<p><strong>Cost Implications:</strong>
+- Immediate government response +50 Budget. No downtime for remediation; investigation deferred for safety</p>
+<p><strong>Difficulty (v2.2):</strong>
+- Remediation advances are <strong>halved</strong>; Communication advances -5% (minimum +5%)
+- ACTION-13 PAY is unavailable
+- Regulator trust starts at 50%; ACTION-10 gives +25 instead of +20</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Breach affects critical infrastructure where compromise could cause physical harm:
 - <strong>Healthcare:</strong> Hospital network compromise during surgery (patient safety risk)
 - <strong>Utilities:</strong> Power grid compromise during storm (people without power/heat)
@@ -15693,39 +15487,39 @@ Breach affects critical infrastructure where compromise could cause physical har
 - Cannot remediate if it requires system downtime
 - Incident response must preserve operational safety
 - Balances security investigation with operational continuity</p>
-<p><strong>Regulatory Escalation:</strong>
+<p><strong>Regulatory Escalation (full):</strong>
 - CISA (Cybersecurity Infrastructure Security Agency) involved immediately
 - National Incident Command System (NICS) may take over
 - Government mandates response (not optional)
 - Military/intelligence agencies may be involved
 - Cannot investigate without government approval</p>
-<p><strong>Special Considerations:</strong>
+<p><strong>Special Considerations (full):</strong>
 - Lives are at stake (not just data)
 - Response priorities are: Safety → Containment → Investigation
 - Traditional forensics may be impossible (system must stay operational)
 - Attacker knows system is critical (leverage for negotiation)</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 1: CISA declaration of critical infrastructure incident
 - Turn 2: Government takes partial control of response (may override company decisions)
 - Turn 3-4: Attacker threatens system shutdown (extortion using safety risk)
 - Turn 5: Coordinated media/government briefings (national security implications)</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Continue operations (risk of safety incident) or shut down (risk to people without service)?
 2. Engage with government agencies (lose control of response)
 3. Negotiate with attacker (payment may violate OFAC sanctions if the actor is sanctioned; government will weigh in)
 4. Accept potential service interruption (for safety)</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Immediate government response: +50 Budget (federal agencies)
 - Operational impact: Unknown (depends on what breaks)
 - Remediation: Cannot shut down system (very limited options)
 - Investigation: Deferred (safety is priority)
 - National security classification: Investigation may be classified (cannot discuss publicly)</p>
-<p><strong>Communication Challenge:</strong>
+<p><strong>Communication Challenge (full):</strong>
 - Cannot disclose security details (national security)
 - Cannot disclose full scope (might encourage copycat attacks)
 - Public panic risk (if people know infrastructure is vulnerable)
 - Media cannot report full details (government requests)</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - Remediation advances are <strong>halved</strong> (systems must stay operational — no downtime allowed)
 - Communication advances -5% (national security disclosure restrictions; minimum +5%)
 - ACTION-13 PAY is unavailable (government prohibits payment)
@@ -15736,6 +15530,23 @@ Breach affects critical infrastructure where compromise could cause physical har
 <strong>Trigger:</strong> Negative media coverage + analyst downgrades
 <strong>Primary Challenge:</strong> Managing financial crisis alongside security crisis</p>
 <p><strong>Description:</strong>
+Stock drops 10-20% on breach news, then 30-50% or more as analysts downgrade and investors sell. Market value loss can exceed $1B.</p>
+<p><strong>Special Events:</strong>
+- Turn 1: Stock drops 20%
+- Turn 2: Analyst downgrades; stock drops another 15%
+- Turn 3: Media death-spiral narrative
+- Turn 4: Short-seller report
+- Turn 5: Activist investor demands board change
+- Turn 6: Lowball acquisition offer
+- Turn 7: Board may accept acquisition</p>
+<p><strong>Cost Implications:</strong>
+- Investor relations +10 Budget; board and shareholder meetings -10 effectiveness</p>
+<p><strong>Difficulty (v2.2):</strong>
+- Board trust starts at 50% (instead of 70%); Budget -10 at setup
+- EVENT-09 fires at Turn 3 and Turn 5</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Public company stock price crashes following breach announcement:
 - News of breach announced
 - Stock drops 10-20% in first day
@@ -15743,7 +15554,7 @@ Public company stock price crashes following breach announcement:
 - Analysts downgrade stock rating
 - Institutional investors sell (panic selling)
 - Stock drops 30-50% or more</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Financial Crisis:</strong>
   - Company loses market value ($1B+ in some cases)
   - Credit rating downgrade possible
@@ -15760,12 +15571,12 @@ Public company stock price crashes following breach announcement:
   - Customer confidence drops
   - Supplier payment delays (credit rating issue)
   - Business slows due to loss of employee focus</p>
-<p><strong>Investor Psychology:</strong>
+<p><strong>Investor Psychology (full):</strong>
 - Fear-driven selling (stock is "falling knife")
 - Rumors spread (company is bankruptcy risk)
 - Technical traders amplify selling (algorithmic trading)
 - Recovery takes months/years even if breach is minor</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 1: Stock drops 20% (breach announcement)
 - Turn 2: Analyst downgrades (stock drops another 15%)
 - Turn 3: Media "Death Spiral" narrative ("Company Doomed")
@@ -15773,29 +15584,29 @@ Public company stock price crashes following breach announcement:
 - Turn 5: Activist investor demands board change
 - Turn 6: Acquisition offer from vulture investor (lowball)
 - Turn 7: Board may accept acquisition (loses independence)</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Focus on crisis response (stock takes care of itself)
 2. Spend effort on investor relations (PR effort)
 3. Respond to activist pressure (appeasement or defiance?)
 4. Accept acquisition offer or fight it?</p>
-<p><strong>Indirect Crisis Complications:</strong>
+<p><strong>Indirect Crisis Complications (full):</strong>
 - Cannot spend freely on response (stock-based credit)
 - May need to cut crisis response budget (unexpected)
 - Board becomes distracted (shareholder meetings, hostile negotiations)
 - Executives leave (job market is competitive)
 - Crisis response effectiveness drops</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Investor relations campaign: +10 Budget
 - Board/shareholder meetings: Distraction (-10 effectiveness)
 - Potential acquisition: Loss of independence
 - Employee departures: Loss of key expertise
 - Credit access: May be restricted (raises costs)</p>
-<p><strong>Communication Challenge:</strong>
+<p><strong>Communication Challenge (full):</strong>
 - Must manage investor narrative (balance hope + realism)
 - Must appear competent (or stock collapses more)
 - Media attention is intense (every statement scrutinized)
 - Cannot show weakness (stock market punishes)</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - Board trust starts at 50% (instead of 70%)
 - Budget -10 at setup (credit crunch)
 - EVENT-09 (Shareholder Pressure) fires at Turn 3 AND Turn 5 (it is scheduled twice this game)</p>
@@ -15805,11 +15616,27 @@ Public company stock price crashes following breach announcement:
 <strong>Multiple Simultaneous Compromises:</strong> Systems encrypted + data stolen + email account compromised
 <strong>Primary Challenge:</strong> Responding to multiple attack objectives simultaneously</p>
 <p><strong>Description:</strong>
+Three compromises at once: ransomware encrypts file servers; customer database stolen; CEO email account compromised. Attacker can send mail as CEO.</p>
+<p><strong>Special Events:</strong>
+- Turn 1: Ransomware and data breach discovered
+- Turn 2: CEO email compromise discovered
+- Turn 3: Fake CEO email orders an emergency transfer
+- Turn 4: Attacker threatens more fake emails
+- Turn 5: Ransom, publication and email deadlines converge</p>
+<p><strong>Cost Implications:</strong>
+- Triple forensics +20 Budget; demands $10M+ total; remediation +25 Budget; communication +15 Budget</p>
+<p><strong>Difficulty (v2.2):</strong>
+- <strong>+2 turns of events:</strong> EVENT-08 is pre-armed and fires at Turn 6 (once); game runs 10 turns
+- All track advances -5% (minimum +5%)
+- One ACTION-13 decision resolves all three threats</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Not a single attack but multiple overlapping compromises:
 1. <strong>Ransomware:</strong> File servers encrypted (production stops, cannot access files)
 2. <strong>Data Breach:</strong> Database stolen (customer data exfiltrated)
 3. <strong>Email Compromise:</strong> CEO's email account compromised (attacker can send as CEO)</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Attacker has multiple leverage points:</strong>
   - "Pay ransom or systems stay encrypted" (operational pressure)
   - "Pay to prevent data publication" (financial/reputational pressure)
@@ -15824,7 +15651,7 @@ Not a single attack but multiple overlapping compromises:
   - Recover stolen data (prevent publication)
   - Secure CEO email account (prevent further compromise)
   - Cannot do all three at once (budget/time constraints)</p>
-<p><strong>Special Complications:</strong>
+<p><strong>Special Complications (full):</strong>
 - <strong>Fake CEO Email Risk:</strong>
   - Attacker sends email as CEO
   - "Approves" emergency spending
@@ -15836,34 +15663,34 @@ Not a single attack but multiple overlapping compromises:
   - Attacker can impersonate executives
   - Must immediately notify all employees
   - Breach of trust (employees distrust CEO emails)</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 1: Discovery of ransomware + data breach
 - Turn 2: Discovery of CEO email compromise
 - Turn 3: Fake CEO email sends "emergency transfer" (employees confused)
 - Turn 4: Attacker threatens to send more fake emails (escalation)
 - Turn 5: Ransom deadline, data publication deadline, email account deadline (all converging)</p>
-<p><strong>Investigation Complexity:</strong>
+<p><strong>Investigation Complexity (full):</strong>
 - Three separate forensics investigations (expensive)
 - Each compromise requires different approach
 - Timelines may overlap (more complexity)
 - May be related (same attacker) or unrelated (unlucky)</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Triple forensics: +20 Budget (investigating all three)
 - Triple ransom/extortion demands: $10M+ total
 - Remediation: +25 Budget (rebuild files, backup, email security)
 - Communication: +15 Budget (notifying employees about fake emails)
 - Regulatory fines: Stacked (multiple breach types)</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Which compromise to prioritize? (Cannot fix all simultaneously)
 2. Pay multiple ransoms or negotiate single amount?
 3. How to prevent fake CEO emails during investigation?
 4. How to rebuild trust after email compromise?</p>
-<p><strong>Communication Challenge:</strong>
+<p><strong>Communication Challenge (full):</strong>
 - Must warn employees about fake emails (careful wording)
 - Cannot fully disclose CEO email compromise (executive embarrassment)
 - Must appear to have control (or stock crashes)
 - Media narrative: "Multiple breaches mean security is very bad"</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - <strong>+2 turns of events:</strong> EVENT-08 (Second Breach) is pre-armed and fires automatically at Turn 6 (once) — the game runs 10 turns
 - All track advances -5% (three simultaneous investigations; minimum +5%)
 - The ransom deadline covers all three extortion threats — one ACTION-13 decision resolves them together</p>
@@ -15873,6 +15700,22 @@ Not a single attack but multiple overlapping compromises:
 <strong>Context:</strong> Breach happens while company is being acquired or merging
 <strong>Primary Challenge:</strong> Managing breach while deal dynamics change</p>
 <p><strong>Description:</strong>
+Breach found mid-merger; deal closes in 30-45 days and due diligence is underway. Acquirer may cut price or walk away; regulators may delay or block.</p>
+<p><strong>Special Events:</strong>
+- Turn 1: Acquirer learns of breach in due diligence
+- Turn 2: Acquirer threatens to walk away
+- Turn 3: Price renegotiation; offer lowered 10-20% (see Difficulty)
+- Turn 4: Regulatory delay; FTC requests documents
+- Turn 5: Deal extension negotiations
+- Turn 6: Shareholder lawsuit alleges breach was hidden</p>
+<p><strong>Cost Implications:</strong>
+- Breach response +20-30 Budget. Deal value loss, escrow and lawsuit costs are narrative only</p>
+<p><strong>Difficulty (v2.2):</strong>
+- Communication advances are <strong>halved</strong>; Board trust starts at 50%
+- Turn 3: Board trust -10 if Investigation is below 25%</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Breach is discovered during critical phase of M&amp;A transaction:
 - Company announced acquisition/merger
 - Deal close in 30-45 days
@@ -15880,7 +15723,7 @@ Breach is discovered during critical phase of M&amp;A transaction:
 - <strong>Breach discovered mid-deal</strong>
 - Acquirer may walk away (reduces deal value or terminates)
 - Regulators may block deal (antitrust, security concerns)</p>
-<p><strong>Key Complications:</strong>
+<p><strong>Key Complications (full):</strong>
 - <strong>Deal Dynamics:</strong>
   - Acquirer discovers breach during due diligence
   - Acquirer may lower offer price (leverage)
@@ -15901,24 +15744,24 @@ Breach is discovered during critical phase of M&amp;A transaction:
   - May demand minimal response (to not disclose full scope)
   - May pressure executives to downplay breach
   - Creates pressure for inadequate response</p>
-<p><strong>Timeline Pressure:</strong>
+<p><strong>Timeline Pressure (full):</strong>
 - Deal must close in 30-45 days
 - Breach response takes time
 - Regulatory review adds time
 - Conflicting priorities: Deal vs. Response</p>
-<p><strong>Special Events:</strong>
+<p><strong>Special Events (full):</strong>
 - Turn 1: Breach discovered, acquirer learns in due diligence
 - Turn 2: Acquirer threatens to walk away (leverage)
 - Turn 3: Price renegotiation (acquirer lowers offer 10-20%)
 - Turn 4: Regulatory delay (FTC requests documents)
 - Turn 5: Deal extension negotiations (need more time for breach response)
 - Turn 6: Shareholder lawsuit (shareholders allege breach was hidden)</p>
-<p><strong>Team Decisions:</strong>
+<p><strong>Team Decisions (full):</strong>
 1. Full disclosure to acquirer (cooperation but deal value drops)
 2. Minimal disclosure (preserve deal but fraud risk)
 3. Separate negotiation: breach response vs. acquisition terms
 4. Push for deal delay (to respond properly to breach)</p>
-<p><strong>Complex Incentives:</strong>
+<p><strong>Complex Incentives (full):</strong>
 - <strong>Company wants:</strong>
   - Deal to close at good price
   - Breach to be minimized
@@ -15932,18 +15775,18 @@ Breach is discovered during critical phase of M&amp;A transaction:
   - Breach remediation
   - Assurance of future security
   - May block if combined entity is too powerful</p>
-<p><strong>Cost Implications:</strong>
+<p><strong>Cost Implications (full):</strong>
 - Breach response: Standard costs (+20-30 Budget)
 - Deal renegotiation: Millions in lost value
 - Regulatory review: Delays (may block deal)
 - Shareholder lawsuit: If breach was hidden, liability
 - Escrow/warranty: Seller may have to hold money as security</p>
-<p><strong>Communication Challenge:</strong>
+<p><strong>Communication Challenge (full):</strong>
 - Cannot disclose full breach details (acquirer has leverage)
 - Cannot hide breach (fraud risk)
 - Must negotiate simultaneously with acquirer + regulators + investigators
 - Media discovery complicates (stock price pressure)</p>
-<p><strong>Difficulty (v2.2):</strong>
+<p><strong>Difficulty (v2.2) (full):</strong>
 - Communication advances are <strong>halved</strong> (every statement is reviewed by two legal teams)
 - Board trust starts at 50% (deal-preservation pressure to under-respond)
 - Turn-3 Special Event: price renegotiation — Board trust -10 if Investigation is below 25% (the board can't answer the acquirer's questions)</p>
@@ -17661,54 +17504,83 @@ A: You can attempt the same investigation again next turn (costs full budget aga
 ║ Duration: 3 turns (expert-level analysis)                      ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ DESCRIPTION:                                                   ║
-║ Expert-level memory analysis including malware behavior        ║
-║ simulation, deobfuscation of shellcode, reverse engineering    ║
-║ of code injected into memory, and recovery of encryption keys. ║
-║ Requires deep expertise in assembly language, malware tactics, ║
-║ and memory layouts.                                            ║
+║ Simulate malware; deobfuscate shellcode;        ║
+║ reverse injected code; recover keys,    ║
+║ passphrases. ║
+║   ║
+║                                              ║
 ║                                                                 ║
 ║ What You're Looking For:                                       ║
-║ - Obfuscated/encrypted malware payloads (deobfuscate them)     ║
-║ - Code injection techniques (understand HOW malware hides)     ║
-║ - Encryption keys and passphrases in memory (crypto recovery)  ║
-║ - Malware command history (recent attacker commands)           ║
-║ - Process hollowing or code caves (anti-analysis techniques)   ║
-║ - Privilege escalation vulnerabilities in use                  ║
+║ - Obfuscated payloads; injections     ║
+║ - Command history; hollowing     ║
+║ - Code caves; priv-esc flaws  ║
+║             ║
+║     ║
+║                    ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ SUCCESS (roll ≥ DC 15):                                        ║
-║ Discover TWO Evidence cards: One from malware behavior set     ║
-║ (e.g., Encryption Keys, Command History) + one from attack     ║
-║ technique set (e.g., Code Injection Method, Exploitation Used).║
+║ Discover TWO Evidence: behavior     ║
+║ (Encryption Keys, Command History);     ║
+║ technique (Code Injection Method, Exploitation Used).║
 ║ Advance (only if no Evidence card produced):                   ║
 ║ Attack Chain +25%, Attribution +20%                            ║
 ║                                                                 ║
 ║ PARTIAL SUCCESS (roll 13-14):                                  ║
-║ Discover ONE complete Evidence + incomplete second evidence.   ║
+║ ONE complete plus incomplete second.   ║
 ║ Advance: Attack Chain +15%, Attribution +10%                   ║
 ║                                                                 ║
 ║ FAILURE (roll &lt; 13):                                           ║
-║ Malware uses sophisticated anti-analysis; analysis fails.      ║
+║ Anti-analysis; analysis fails.      ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ CHAIN OF CUSTODY:                                              ║
-║ Analysis documentation critical (how did you reach conclusions)║
-║ Chain of Custody: Strong if reverse engineering is documented. ║
-║ ⚠ Conclusions must be explained clearly for court admissibility║
+║ Strong if reverse engineering║
+║ documented. Explain for court. ║
+║  ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ SKILL MODIFIERS:                                               ║
-║ +3 if investigator has GCFA (Certified Forensic Analyst)       ║
-║ +2 if malware reverse engineering background                   ║
-║ +1 if Malware Analysis card already completed                  ║
-║ +1 if detailed explanation of deobfuscation approach           ║
-║ -2 if malware is heavily obfuscated or virtualized             ║
+║ +3 if GCFA; +2 if reverse engineering;       ║
+║ +1 if Malware Analysis done;                   ║
+║ +1 if deobfuscation explained;                  ║
+║ -2 if heavily obfuscated/virtualized.           ║
+║               ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ NOTES:                                                         ║
-║ • Most expensive memory analysis (20 budget)                   ║
-║ • Requires reverse engineering expertise                       ║
-║ • Discovers &quot;why&quot; the malware works, not just &quot;what&quot;          ║
-║ • Essential for understanding sophisticated attacks            ║
-║ • Can take weeks in real investigations; represented as 3 turns║
+║ • Reveals why malware works.                   ║
+║                         ║
+║            ║
+║              ║
+║  ║
 ╚════════════════════════════════════════════════════════════════╝
 </code></pre>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
+Expert-level memory analysis including malware behavior simulation, deobfuscation of shellcode, reverse engineering of code injected into memory, and recovery of encryption keys. Requires deep expertise in assembly language, malware tactics, and memory layouts.</p>
+<p>What You're Looking For:
+- Obfuscated/encrypted malware payloads (deobfuscate them)
+- Code injection techniques (understand HOW malware hides)
+- Encryption keys and passphrases in memory (crypto recovery)
+- Malware command history (recent attacker commands)
+- Process hollowing or code caves (anti-analysis techniques)
+- Privilege escalation vulnerabilities in use</p>
+<p><strong>Success (full):</strong>
+SUCCESS (roll ≥ DC 15): Discover TWO Evidence cards: One from malware behavior set (e.g., Encryption Keys, Command History) + one from attack technique set (e.g., Code Injection Method, Exploitation Used). Advance (only if no Evidence card produced): Attack Chain +25%, Attribution +20%</p>
+<p>PARTIAL SUCCESS (roll 13-14): Discover ONE complete Evidence + incomplete second evidence. Advance: Attack Chain +15%, Attribution +10%</p>
+<p>FAILURE (roll &lt; 13): Malware uses sophisticated anti-analysis; analysis fails.</p>
+<p><strong>Chain of Custody (full):</strong>
+Analysis documentation critical (how did you reach conclusions) Chain of Custody: Strong if reverse engineering is documented. ⚠ Conclusions must be explained clearly for court admissibility</p>
+<p><strong>Skill Modifiers (full):</strong>
++3 if investigator has GCFA (Certified Forensic Analyst)
++2 if malware reverse engineering background
++1 if Malware Analysis card already completed
++1 if detailed explanation of deobfuscation approach
+-2 if malware is heavily obfuscated or virtualized</p>
+<p><strong>Notes (full):</strong>
+• Most expensive memory analysis (20 budget)
+• Requires reverse engineering expertise
+• Discovers "why" the malware works, not just "what"
+• Essential for understanding sophisticated attacks
+• Can take weeks in real investigations; represented as 3 turns</p>
 <hr />
 <h3>LOG-01: Event Log Analysis</h3>
 <pre><code>╔════════════════════════════════════════════════════════════════╗
@@ -18136,55 +18008,85 @@ A: You can attempt the same investigation again next turn (costs full budget aga
 ║ Duration: 3 turns                                              ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ DESCRIPTION:                                                   ║
-║ Synthesize all collected evidence (malware, infrastructure,    ║
-║ tactics, timeline, timeline) to attribute the attack to a      ║
-║ known threat group, nation-state, or attacker profile. Includes║
-║ cross-referencing with threat intelligence databases, academic ║
-║ papers, and law enforcement data. This is the highest-level    ║
-║ attribution analysis.                                          ║
+║ Attribute attack to known group,    ║
+║ nation-state, or profile from all      ║
+║ evidence. Check CTI data.║
+║   ║
+║      ║
+║                                            ║
 ║                                                                 ║
 ║ What You're Looking For:                                       ║
-║ - Similar attacks in CTI databases (VirusTotal, OSINT, etc)   ║
-║ - Malware signatures matching known threat groups              ║
-║ - Tactics &amp; Techniques (TTPs) matching known profiles          ║
-║ - Infrastructure (domains, IPs) linked to known campaigns      ║
-║ - Language/coding style hints about attacker origin            ║
-║ - Geolocation clues from timestamps and infrastructure         ║
-║ - Victim profile matching known group targeting patterns       ║
+║ - Known signatures; TTPs   ║
+║ - Known infrastructure              ║
+║ - Origin; victim patterns          ║
+║        ║
+║              ║
+║           ║
+║         ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ SUCCESS (roll ≥ DC 15):                                        ║
-║ Discover ONE Evidence card: Threat Attribution Report with     ║
-║ confidence level (60-90%) linking to specific threat group.    ║
+║ Discover ONE Evidence: Threat     ║
+║ Attribution Report, named group, 60-90%.    ║
 ║ Advance (only if no Evidence card produced):                   ║
 ║ Attribution Confidence +35%, Attack Chain +10%                 ║
 ║                                                                 ║
 ║ PARTIAL SUCCESS (roll 13-14):                                  ║
-║ Partial attribution (likely group/profile but not 100% certain)║
+║ Likely group/profile; not 100% certain.║
 ║ Advance: Attribution Confidence +25%, Attack Chain +5%         ║
 ║                                                                 ║
 ║ FAILURE (roll &lt; 13):                                           ║
-║ Insufficient evidence for reliable attribution.                ║
+║ Insufficient evidence.                ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ CHAIN OF CUSTODY:                                              ║
-║ Attribution must cite specific evidence for each finding.      ║
-║ Chain of Custody: Moderate (depends on CTI source reliability) ║
-║ ⚠ Confidence level must be documented (70% vs. 90% certainty) ║
+║ Moderate; cite evidence.      ║
+║   ║
+║ Document confidence (70% vs. 90%). ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ SKILL MODIFIERS:                                               ║
-║ +2 if investigator has threat intelligence background          ║
-║ +1 if access to premium CTI services (CrowdStrike, Mandiant)  ║
-║ +1 per prior investigation showing strong evidence patterns    ║
-║ +2 if detailed narrative synthesizes multiple evidence sources ║
+║ +2 if threat intelligence background;          ║
+║ +1 if premium CTI access;  ║
+║ +1 per prior strong-pattern investigation;    ║
+║ +2 if narrative synthesizes sources; ║
 ║ -2 if evidence is sparse or conflicting                        ║
 ╠════════════════════════════════════════════════════════════════╣
 ║ NOTES:                                                         ║
-║ • Highest difficulty (DC 15) requires extensive prior evidence ║
-║ • Cannot be done until sufficient evidence collected           ║
-║ • Most valuable action for reaching Victory Condition 1        ║
-║ • Attribution confidence matters: 60% vs. 95% is significant   ║
-║ • Final step in forensic investigation                         ║
+║ • Needs prior evidence. Key for Victory Condition 1. ║
+║             ║
+║          ║
+║     ║
+║                           ║
 ╚════════════════════════════════════════════════════════════════╝
 </code></pre>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
+Synthesize all collected evidence (malware, infrastructure, tactics, timeline, timeline) to attribute the attack to a known threat group, nation-state, or attacker profile. Includes cross-referencing with threat intelligence databases, academic papers, and law enforcement data. This is the highest-level attribution analysis.</p>
+<p>What You're Looking For:
+- Similar attacks in CTI databases (VirusTotal, OSINT, etc)
+- Malware signatures matching known threat groups
+- Tactics &amp; Techniques (TTPs) matching known profiles
+- Infrastructure (domains, IPs) linked to known campaigns
+- Language/coding style hints about attacker origin
+- Geolocation clues from timestamps and infrastructure
+- Victim profile matching known group targeting patterns</p>
+<p><strong>Success (full):</strong>
+SUCCESS (roll ≥ DC 15): Discover ONE Evidence card: Threat Attribution Report with confidence level (60-90%) linking to specific threat group. Advance (only if no Evidence card produced): Attribution Confidence +35%, Attack Chain +10%</p>
+<p>PARTIAL SUCCESS (roll 13-14): Partial attribution (likely group/profile but not 100% certain) Advance: Attribution Confidence +25%, Attack Chain +5%</p>
+<p>FAILURE (roll &lt; 13): Insufficient evidence for reliable attribution.</p>
+<p><strong>Chain of Custody (full):</strong>
+Attribution must cite specific evidence for each finding. Chain of Custody: Moderate (depends on CTI source reliability) ⚠ Confidence level must be documented (70% vs. 90% certainty)</p>
+<p><strong>Skill Modifiers (full):</strong>
++2 if investigator has threat intelligence background
++1 if access to premium CTI services (CrowdStrike, Mandiant)
++1 per prior investigation showing strong evidence patterns
++2 if detailed narrative synthesizes multiple evidence sources
+-2 if evidence is sparse or conflicting</p>
+<p><strong>Notes (full):</strong>
+• Highest difficulty (DC 15) requires extensive prior evidence
+• Cannot be done until sufficient evidence collected
+• Most valuable action for reaching Victory Condition 1
+• Attribution confidence matters: 60% vs. 95% is significant
+• Final step in forensic investigation</p>
 <hr />
 <h2>Printable Format</h2>
 <h3>How to Print Cards</h3>
@@ -22256,10 +22158,10 @@ COMMUNICATION   0   10   20   30   40   50   60   70   80   90   100
 </tr>
 <tr>
 <td>Core Defenses (shared)</td>
-<td>threat-defense-cards.md</td>
+<td>defense-cards.md</td>
 <td>D-01 – D-24</td>
 <td>24</td>
-<td>Shared with Hardening — see <a href="#shared-defense-deck-ir--hardening">Shared Defense Deck</a></td>
+<td>Canonical shared deck, also used by Hardening — see <a href="#shared-defense-deck-ir--hardening">Shared Defense Deck</a></td>
 </tr>
 <tr>
 <td>Expansion Threats</td>

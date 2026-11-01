@@ -379,7 +379,7 @@ a { color: #0b5394; }
 - <strong>Tier:</strong> BASIC (10 Budget), ADVANCED (15 Budget), or ELITE (25 Budget)
 - <strong>Description:</strong> What the defense does and when it applies</p>
 <p><strong>Deck Composition:</strong>
-- <strong>24 Base Defense Cards</strong> (see cards/incident-response/core-deck/threat-defense-cards.md)
+- <strong>24 Base Defense Cards</strong> (see cards/hardening/core-deck/defense-cards.md, the shared canonical deck)
 - <strong>19 Expansion Defenses</strong> (see cards/incident-response/expansion-deck/advanced-defenses.md)</p>
 <p><strong>Examples:</strong>
 - BASIC: Email Authentication Setup, User Security Training, Firewall Rules (10 Budget)
@@ -3638,6 +3638,33 @@ Organization has both on-premises infrastructure AND cloud resources. Some appli
 <strong>Security Posture:</strong> Medium (cloud provider security + customer configuration)
 <strong>Performance:</strong> Excellent (cloud provider optimization)</p>
 <p><strong>Description:</strong>
+All infrastructure is cloud-based, with no on-premises data center. Applications, data and users sit in cloud (AWS, Azure, GCP, or SaaS).</p>
+<p><strong>Deployment Models:</strong>
+- IaaS: you manage VMs, provider manages infrastructure
+- PaaS: you manage the app, provider manages the platform
+- SaaS: vendor manages everything</p>
+<p><strong>Cloud Provider Responsibilities:</strong>
+- Physical security of data centers
+- Network infrastructure and hardware maintenance
+- Some network and storage security controls</p>
+<p><strong>Customer Responsibilities:</strong>
+- IAM configuration
+- Network configuration (security groups, VPCs)
+- Encryption keys
+- Application security</p>
+<p><strong>Cloud-Specific Risks:</strong>
+- IAM overly permissive
+- Public buckets/storage visible to internet
+- Unused exposed resources
+- Cross-account/cross-tenant misconfiguration
+- Cloud API abuse with stolen credentials</p>
+<p><strong>Against Incident Response Threats:</strong>
+- <strong>T-08 (Cloud-specific):</strong> Entirely new threat surface
+- <strong>T-13 (Misconfiguration):</strong> Most common cloud vulnerability
+- <strong>T-07 (API abuse):</strong> Cloud APIs are attack surface</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 All infrastructure is cloud-based. No on-premises data center. Applications, data, and users all in cloud (AWS, Azure, GCP, or SaaS).</p>
 <p><strong>Network Design:</strong></p>
 <pre><code>Internet → Cloud Edge
@@ -3647,16 +3674,16 @@ All infrastructure is cloud-based. No on-premises data center. Applications, dat
             ├─ Storage (cloud)
             └─ All managed by cloud provider
 </code></pre>
-<p><strong>Deployment Models:</strong>
+<p><strong>Deployment Models (full):</strong>
 1. <strong>IaaS (Infrastructure as a Service):</strong> You manage VMs, they manage infrastructure
 2. <strong>PaaS (Platform as a Service):</strong> You manage app, they manage platform
 3. <strong>SaaS (Software as a Service):</strong> Vendor manages everything (Microsoft 365, Salesforce, Slack)</p>
-<p><strong>Cloud Provider Responsibilities:</strong>
+<p><strong>Cloud Provider Responsibilities (full):</strong>
 - Physical security of data centers
 - Network infrastructure
 - Hardware maintenance
 - Some security controls (network, storage)</p>
-<p><strong>Customer Responsibilities:</strong>
+<p><strong>Customer Responsibilities (full):</strong>
 - IAM configuration (who can access what)
 - Network configuration (security groups, VPCs)
 - Encryption keys (customer-managed or provider-managed)
@@ -3664,7 +3691,7 @@ All infrastructure is cloud-based. No on-premises data center. Applications, dat
 <p><strong>What This Means for Security:</strong>
 - <strong>Advantages:</strong> Offload infrastructure security to cloud provider, auto-scaling, built-in redundancy
 - <strong>Disadvantages:</strong> New threat landscape (cloud-specific attacks, misconfiguration)</p>
-<p><strong>Cloud-Specific Risks:</strong>
+<p><strong>Cloud-Specific Risks (full):</strong>
 - IAM overly permissive (everyone can do everything)
 - Public buckets/storage (data visible to internet)
 - Unused resources (exposed services)
@@ -3675,7 +3702,7 @@ All infrastructure is cloud-based. No on-premises data center. Applications, dat
 - SaaS vendors (cloud is core offering)
 - Organizations with distributed teams (no office)
 - Modern organizations building on cloud-native architecture</p>
-<p><strong>Against Incident Response Threats:</strong>
+<p><strong>Against Incident Response Threats (full):</strong>
 - <strong>T-08 (Cloud-specific):</strong> Entirely new threat surface
 - <strong>T-13 (Misconfiguration):</strong> Most common cloud vulnerability
 - <strong>T-07 (API abuse):</strong> Cloud APIs are attack surface</p>
@@ -4847,15 +4874,36 @@ VPN or similar remote access solution for employees working from home, traveling
 <strong>Availability Requirement:</strong> 99.95% (financial/mission-critical)
 <strong>Supported Operating System:</strong> Mainframe OS (z/OS, VSE, VM), Not patchable</p>
 <p><strong>Description:</strong>
+Business-critical mainframe, often 20-30+ years old, running custom COBOL applications. Perimeter security model trusts internal traffic. Replacement costs $5M-100M+; few experts remain.</p>
+<p><strong>Key Concerns:</strong>
+- No patches (vendor EOL); known CVEs stay open
+- Unencrypted protocols; weak authentication
+- Access control predates modern standards
+- Holds the organization's critical data
+- Business depends on it; replacement takes years</p>
+<p><strong>Defense Strategy (Cannot Fix, Must Isolate):</strong>
+- Restricted segment, minimal connectivity
+- Segmentation and firewall required: only authorized systems, specific ports
+- No direct user access; use a secure application tier
+- SIEM required: monitor all connections; central immutable logs
+- No internet or cloud connection
+- Assume breach; defend everything else</p>
+<p><strong>Incident Response Impact:</strong>
+- Compromise can take the whole organization; may be immediate game-loss
+- Legacy authentication lets an attacker move freely
+- Prime exfiltration target</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Large centralized mainframe computer running business-critical applications. Banks, insurance companies, government agencies, and utilities often depend on mainframes for core operations. Mainframes are designed for availability and stability, but security model is outdated (predates internet security concerns).</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Age:</strong> Often 20-30+ years old
 - <strong>Software:</strong> Custom applications written in COBOL or other legacy languages
 - <strong>Security:</strong> Perimeter security model (assume all internal traffic is trusted)
 - <strong>Expertise:</strong> Few experts remain (knowledge leaving the industry)
 - <strong>Vendor Support:</strong> Vendor may no longer exist; in-house expertise critical
 - <strong>Cost of Replacement:</strong> $5M-100M+ (impossible to replace)</p>
-<p><strong>Key Concerns:</strong>
+<p><strong>Key Concerns (full):</strong>
 - No regular security patches available (vendor EOL)
 - Known CVEs published but cannot be patched
 - Legacy protocols (unencrypted connections, weak authentication)
@@ -4863,20 +4911,20 @@ Large centralized mainframe computer running business-critical applications. Ban
 - Directly connected to corporate network (not isolated)
 - Often contains entire organization's critical data
 - Business process depends on it (replacement would take years)</p>
-<p><strong>Defense Strategy (Cannot Fix, Must Isolate):</strong>
+<p><strong>Defense Strategy (Cannot Fix, Must Isolate) (full):</strong>
 - <strong>Network Isolation:</strong> Mainframe in restricted segment, minimal connectivity
 - <strong>Firewall Rules:</strong> Only authorized systems can connect to specific ports
 - <strong>Monitoring:</strong> SIEM must monitor all mainframe connections (detect anomalies)
 - <strong>Assumption of Breach:</strong> Assume mainframe will be compromised; defend everything else
 - <strong>No Direct User Access:</strong> Users should not directly access mainframe (access via secure application tier)
 - <strong>Log Aggregation:</strong> All mainframe activities logged centrally (immutable audit trail)</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Requires:</strong> Firewall rules isolating mainframe
 - <strong>Requires:</strong> Network Segmentation to restrict access
 - <strong>Requires:</strong> SIEM monitoring for anomaly detection
 - <strong>Incompatible with:</strong> Direct internet access (perimeter firewall only)
 - <strong>Incompatible with:</strong> Cloud integration (data residency and connectivity issues)</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - If mainframe is compromised, entire organization may be compromised
 - Mainframe compromise may be immediate game-loss in Incident Response
 - Legacy authentication means attacker can move freely once inside
@@ -4894,6 +4942,27 @@ Large centralized mainframe computer running business-critical applications. Ban
 <strong>Availability Requirement:</strong> 99% (business depends on it)
 <strong>Operating System:</strong> Windows Server 2008/2012, or older Linux, or proprietary OS</p>
 <p><strong>Description:</strong>
+Unmaintained mission-critical application (accounting, ERP, claims, manufacturing or legal), often 10-20 years old. Vendor gone or support ended; replacement costs $500K-$5M+; few people understand the code.</p>
+<p><strong>Key Concerns:</strong>
+- Possible hardcoded credentials; plaintext passwords
+- Unencrypted database connections
+- Pre-2005 flaws such as SQL injection
+- Little or no audit logging
+- OS patches or upgrades may break it
+- Security testing tools may break it</p>
+<p><strong>Defense Strategy (Isolate and Monitor):</strong>
+- Isolate application (SRV-06 or custom server) and database in restricted segments
+- Firewall: only users who need it get access
+- Never expose to internet; not cloud-hosted
+- SIEM logs and monitors all access
+- Assume SQL injection; encrypt and access-control the database</p>
+<p><strong>Incident Response Impact:</strong>
+- Flaws can enable lateral movement
+- Database compromise exposes sensitive business data
+- Logs may be missing; source code may be extracted</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Specialized business application written by external vendor or in-house team that is no longer maintained. Application may be:
 - Accounting system (custom financial software)
 - Manufacturing control system (production scheduling)
@@ -4905,7 +4974,7 @@ Specialized business application written by external vendor or in-house team tha
 - Cost to replace: $500K-$5M+ (economically infeasible)
 - Business process deeply embedded in application (replacement would require major restructuring)
 - Knowledge of application is scarce (original developers left, documentation poor)</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Age:</strong> Often 10-20 years old
 - <strong>Language:</strong> Written in outdated languages (Visual Basic 6, old Java, COBOL)
 - <strong>Vendor:</strong> Vendor may no longer exist; purchased "as-is"
@@ -4913,7 +4982,7 @@ Specialized business application written by external vendor or in-house team tha
 - <strong>Expertise:</strong> Few people understand the code
 - <strong>Database:</strong> Proprietary or very old database (SQL Server 2005, Oracle 10g, etc.)
 - <strong>Integration:</strong> Deeply integrated into business workflow</p>
-<p><strong>Key Concerns:</strong>
+<p><strong>Key Concerns (full):</strong>
 - Application may contain hardcoded credentials
 - Application may store passwords in plaintext
 - Application may use unencrypted connections to database
@@ -4922,7 +4991,7 @@ Specialized business application written by external vendor or in-house team tha
 - Upgrading operating system may break application
 - Patches to operating system may be incompatible with application
 - Security testing tools may break application</p>
-<p><strong>Defense Strategy (Isolate and Monitor):</strong>
+<p><strong>Defense Strategy (Isolate and Monitor) (full):</strong>
 - <strong>Application Server Isolation:</strong> Application in restricted segment
 - <strong>Database Isolation:</strong> Application database encrypted and access-controlled
 - <strong>Network Firewall:</strong> Only users/systems needing application can access it
@@ -4930,13 +4999,13 @@ Specialized business application written by external vendor or in-house team tha
 - <strong>SIEM Monitoring:</strong> All application access logged and monitored
 - <strong>Assumption:</strong> Assume application has SQL injection or similar vulnerabilities; defend database
 - <strong>Access Control:</strong> Limit who can use application (risk vs. benefit analysis)</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Requires:</strong> Application Server (SRV-06 or custom server)
 - <strong>Requires:</strong> Database Server isolated from other systems
 - <strong>Requires:</strong> Firewall rules limiting access
 - <strong>Requires:</strong> SIEM monitoring application access
 - <strong>Incompatible with:</strong> Cloud hosting (licensing, data residency issues)</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - Custom application vulnerability could be exploited for lateral movement
 - Application database compromise exposes sensitive business data
 - Application logs may be missing or inaccessible
@@ -4955,13 +5024,34 @@ Specialized business application written by external vendor or in-house team tha
 <strong>Availability Requirement:</strong> 99.9%+ (safety-critical, cannot fail)
 <strong>Operating System:</strong> Proprietary Industrial OS, real-time OS, or very old Linux</p>
 <p><strong>Description:</strong>
+Controls physical machinery or critical infrastructure in real time (milliseconds). Built for 99.99%+ availability, not security: no authentication, no encryption. Downtime costs $10K-$1M+ per minute.</p>
+<p><strong>Key Concerns (from IT Perspective):</strong>
+- Cannot be patched
+- Cannot tolerate EDR/antivirus, intrusion detection or encryption (latency)
+- Insecure legacy protocols (Modbus, Profibus, DNP3)
+- Corporate-network links expose it
+- Compromise can affect physical safety</p>
+<p><strong>Defense Strategy (Strict Isolation):</strong>
+- Keep air-gapped from corporate network; any link is a unidirectional gateway (data out only)
+- No workstation internet; no cloud; no traditional IT security tools on ICS
+- Locked room; authorized engineers only
+- ICS-specific monitoring, not traditional SIEM
+- Availability first; test all changes extensively</p>
+<p><strong>Incident Response Impact:</strong>
+- Physical safety outranks data protection
+- Compromise can shut down production
+- Investigation needs ICS specialists
+- Forensics must not disrupt safe operation</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Specialized system that controls physical machinery, manufacturing processes, power generation, utilities, or other critical infrastructure. Examples:
 - Manufacturing: Assembly line control, robotic systems
 - Utilities: Power distribution, water treatment, smart grid
 - Building Systems: HVAC, access control, fire systems
 - Transportation: Traffic signals, rail systems</p>
 <p>Industrial Control Systems (ICS) are purpose-built for reliability and real-time control, not information security. They predate cybersecurity concerns.</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Purpose:</strong> Controls physical machinery or critical infrastructure
 - <strong>Real-time:</strong> Must respond in milliseconds (cannot tolerate latency)
 - <strong>Reliability:</strong> Designed for 99.99%+ availability
@@ -4970,7 +5060,7 @@ Specialized system that controls physical machinery, manufacturing processes, po
 - <strong>Expertise:</strong> Requires specialized engineering expertise (electrical, mechanical, control systems)
 - <strong>Cost of Downtime:</strong> $10K-$1M+ per minute of downtime
 - <strong>Lifecycle:</strong> 10-30 year lifespan (different than IT systems)</p>
-<p><strong>Key Concerns (from IT Perspective):</strong>
+<p><strong>Key Concerns (from IT Perspective) (full):</strong>
 - Cannot be patched (real-time systems cannot tolerate OS updates)
 - Cannot tolerate intrusion detection (latency would affect operations)
 - Cannot install EDR/antivirus (would slow down real-time responses)
@@ -4984,7 +5074,7 @@ Specialized system that controls physical machinery, manufacturing processes, po
 - ICS engineers don't understand IT security
 - IT security tools and practices may break ICS
 - ICS changes must be tested extensively (downtime is unacceptable)</p>
-<p><strong>Defense Strategy (Strict Isolation):</strong>
+<p><strong>Defense Strategy (Strict Isolation) (full):</strong>
 - <strong>Never Connect to Corporate Network:</strong> ICS should remain air-gapped
 - <strong>If Connection Required:</strong> Use unidirectional gateway (ICS can send data out, nothing comes in)
 - <strong>Network Segmentation:</strong> ICS in completely isolated segment from corporate systems
@@ -4992,13 +5082,13 @@ Specialized system that controls physical machinery, manufacturing processes, po
 - <strong>Physical Security:</strong> ICS room locked, access restricted to authorized engineers
 - <strong>Monitoring:</strong> Use ICS-specific monitoring tools (not traditional SIEM)
 - <strong>Assumption:</strong> Assume ICS network will be compromised; focus on preventing spread to corporate</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Isolation:</strong> Complete separation from corporate network (air-gapped preferred)
 - <strong>If Bridge Required:</strong> Unidirectional gateway (one-way data flow)
 - <strong>Incompatible with:</strong> Corporate firewall (ICS cannot tolerate intrusion detection latency)
 - <strong>Incompatible with:</strong> EDR/Antivirus (would slow down real-time control)
 - <strong>Incompatible with:</strong> Cloud integration (real-time latency requirements)</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - ICS compromise may cause physical safety issues (priority = physical safety over data)
 - ICS compromise may cause production shutdown (significant financial impact)
 - ICS security investigation requires specialized expertise (not standard IT)
@@ -5018,6 +5108,26 @@ Specialized system that controls physical machinery, manufacturing processes, po
 <strong>Availability Requirement:</strong> 80-95% (business can tolerate occasional downtime)
 <strong>Operating System Examples:</strong> Windows XP, Windows Server 2003, old Linux kernels, custom UNIX variants</p>
 <p><strong>Description:</strong>
+Unsupported OS with no vendor patches; public exploit code exists for its known vulnerabilities. An OS upgrade would break dependent applications, and replacing them is prohibitively costly.</p>
+<p><strong>Key Concerns:</strong>
+- Every known vulnerability is exploitable with public tools
+- Malware and ransomware target EOL systems
+- Modern antivirus/EDR and encryption often cannot run
+- Easy staging point for lateral movement</p>
+<p><strong>Defense Strategy (Assume Compromise, Isolate):</strong>
+- Assume compromise; isolated segment, minimal connectivity
+- Strict default-deny firewall; block movement to other systems
+- Store no sensitive data on it; no cloud access; air-gap if possible
+- Close SIEM monitoring; restricted physical access
+- Replacement timeline required</p>
+<p><strong>Incident Response Impact:</strong>
+- Likely first target and entry point
+- Used to stage attacks on hardened systems
+- Compromise may be inevitable
+- Modern forensics tools may not support it</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Systems running operating systems that are no longer supported by vendor or open-source community. Vendor has stopped releasing security patches. Public exploit code for known vulnerabilities exists and is freely available.</p>
 <p><strong>Examples:</strong>
 - Windows XP (support ended 2014)
@@ -5025,14 +5135,14 @@ Systems running operating systems that are no longer supported by vendor or open
 - Linux 2.4/2.6 kernels (EOL for 10+ years)
 - Solaris 8/9 (Sun Microsystems EOL)
 - Other commercial UNIX variants EOL decades ago</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Support:</strong> No security patches from vendor
 - <strong>Exploits:</strong> All known vulnerabilities are published (no zero-days)
 - <strong>Tools:</strong> Modern security tools often don't run on EOL OS
 - <strong>Compatibility:</strong> Cannot run modern applications
 - <strong>Patching OS:</strong> OS upgrade would break dependent applications
 - <strong>Cost of Replacement:</strong> Application replacement cost makes OS upgrade prohibitive</p>
-<p><strong>Key Concerns:</strong>
+<p><strong>Key Concerns (full):</strong>
 - All known vulnerabilities can be exploited (no patches)
 - Public exploits readily available (trivial for attacker)
 - Modern malware often targets these systems (profitable attacks)
@@ -5040,7 +5150,7 @@ Systems running operating systems that are no longer supported by vendor or open
 - System cannot run modern antivirus/EDR (not compatible)
 - System cannot use modern encryption protocols
 - System is prone to exploitation for lateral movement into modern systems</p>
-<p><strong>Defense Strategy (Assume Compromise, Isolate):</strong>
+<p><strong>Defense Strategy (Assume Compromise, Isolate) (full):</strong>
 - <strong>Assumption:</strong> Assume EOL system will be compromised (all vulnerabilities are public)
 - <strong>Network Isolation:</strong> EOL system in restricted segment, minimal connectivity
 - <strong>Firewall Rules:</strong> Only necessary traffic to/from EOL system
@@ -5049,13 +5159,13 @@ Systems running operating systems that are no longer supported by vendor or open
 - <strong>Monitoring:</strong> SIEM monitors EOL system closely (detect compromise signs)
 - <strong>Replacement Planning:</strong> Have timeline to replace/upgrade EOL system
 - <strong>Physical Security:</strong> Restrict physical access to EOL system</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Isolation:</strong> EOL system in isolated segment
 - <strong>Firewall:</strong> Strict firewall rules (default deny)
 - <strong>Monitoring:</strong> SIEM alerts on any unusual EOL system activity
 - <strong>No Cloud Access:</strong> EOL system does not connect to cloud systems
 - <strong>Air-gapped Preferred:</strong> If possible, keep EOL system air-gapped</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - EOL system compromise may be inevitable (all vulnerabilities public)
 - Attacker will target EOL system as entry point (easier than hardened systems)
 - EOL system may be used as staging point for attacks on hardened systems
@@ -5201,8 +5311,31 @@ Systems running operating systems that are no longer supported by vendor or open
 <strong>Supported Platforms:</strong> AWS ECS, Azure Container Instances, Google Cloud Run, Kubernetes
 <strong>Application Type:</strong> Modern cloud-native applications built as multiple small services</p>
 <p><strong>Description:</strong>
+Microservices in containers (Docker), orchestrated by Kubernetes, Swarm or ECS; each service scales on its own. Works with ARCH-05; needs a container registry.</p>
+<p><strong>Key Concerns (Security Perspective):</strong>
+- Many attack surfaces
+- Container escape to host
+- Compromised registry images
+- Exposed secrets/API keys
+- Lateral movement without network policies
+- Distributed logs; hard data tracing</p>
+<p><strong>Defense Strategy:</strong>
+- Runtime security monitoring (Falco, Sysdig)
+- Scan and sign images before deployment
+- Network policies between services
+- Pod security: no privilege escalation
+- Secrets in a vault, not environment variables
+- Aggregate logs to SIEM</p>
+<p><strong>Incident Response Impact:</strong>
+- Compromise can stay isolated if network policies hold
+- Container escape gives host access
+- Poisoned image hits all deployments
+- Forensics need aggregated logs</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Applications broken into microservices running in containers (Docker). Each service is a separate container that can scale independently. Containers are orchestrated by a platform (Kubernetes, Docker Swarm, ECS).</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Services:</strong> Application broken into small, focused services
 - <strong>Containers:</strong> Each service runs in a container (isolated environment)
 - <strong>Orchestration:</strong> Platform automatically manages container deployment, scaling, and recovery
@@ -5215,7 +5348,7 @@ Applications broken into microservices running in containers (Docker). Each serv
 - Efficiency: Containers share OS kernel (more efficient than VMs)
 - Velocity: Deploy microservices independently (faster development)
 - Cost: Pay only for resources used (serverless principles)</p>
-<p><strong>Key Concerns (Security Perspective):</strong>
+<p><strong>Key Concerns (Security Perspective) (full):</strong>
 - Complexity: Many moving parts, many potential attack surfaces
 - Container Escape: Attacker in one container might escape to host
 - Supply Chain: Container images come from registries (may be compromised)
@@ -5223,7 +5356,7 @@ Applications broken into microservices running in containers (Docker). Each serv
 - Lateral Movement: Multiple containers in same cluster, network policies must isolate
 - Compliance: Tracing data across microservices complicated
 - Logging: Distributed across many containers (aggregation required)</p>
-<p><strong>Defense Strategy:</strong>
+<p><strong>Defense Strategy (full):</strong>
 - <strong>Container Runtime Security:</strong> Monitor and restrict container behavior (Falco, Sysdig)
 - <strong>Image Scanning:</strong> Scan images for vulnerabilities before deployment
 - <strong>Network Policies:</strong> Kubernetes network policies restrict inter-service communication
@@ -5231,13 +5364,13 @@ Applications broken into microservices running in containers (Docker). Each serv
 - <strong>Registry Security:</strong> Scan images in registry, require signing
 - <strong>Secrets Vault:</strong> Use HashiCorp Vault or cloud native secrets (not environment variables)
 - <strong>SIEM Integration:</strong> Aggregate logs from all containers</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Works with:</strong> Cloud-native architecture (ARCH-05)
 - <strong>Requires:</strong> Container orchestration platform (Kubernetes)
 - <strong>Requires:</strong> Container registry (Docker Hub, ECR, ACR, GCR)
 - <strong>Requires:</strong> Secrets management (HashiCorp Vault, AWS Secrets Manager)
 - <strong>Integrates with:</strong> Microservices architecture (multiple services)</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - Container compromise may be isolated (if network policies work)
 - Container escape would give attacker access to host
 - Supply chain attack on container images affects all deployments
@@ -5259,8 +5392,31 @@ Applications broken into microservices running in containers (Docker). Each serv
 <strong>Supported Platforms:</strong> AWS Lambda, Azure Functions, Google Cloud Functions, IBM Cloud Functions
 <strong>Use Cases:</strong> Event-driven processing, API backends, scheduled jobs, data transformation</p>
 <p><strong>Description:</strong>
+Event-driven, stateless functions on provider infrastructure. No servers to manage; auto-scales from zero; 15 minute maximum runtime; pay per execution millisecond.</p>
+<p><strong>Key Concerns (Security Perspective):</strong>
+- Vulnerable or compromised dependencies
+- Secrets in environment variables
+- Overly broad IAM permissions
+- Ephemeral; logs need aggregation
+- Repeat invocation attack (cost/DoS)
+- Hard to audit (multi-tenant)</p>
+<p><strong>Defense Strategy:</strong>
+- Scan dependencies; pin exact versions
+- Secrets manager, not environment variables
+- IAM least privilege
+- Log every invocation (CloudTrail)
+- Rate limit invocations
+- Validate all input strictly
+- VPC for private resources</p>
+<p><strong>Incident Response Impact:</strong>
+- Invocation logs are the only audit trail
+- One vulnerable library hits all functions using it
+- Multi-tenant platform complicates forensics</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Functions deployed to serverless platform. You write code, platform handles scaling, infrastructure, and execution. You pay only for actual execution time (milliseconds).</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>No Infrastructure:</strong> You don't manage servers/containers/VMs
 - <strong>Event-Driven:</strong> Functions triggered by events (API call, message queue, schedule, etc.)
 - <strong>Auto-Scaling:</strong> Automatically scales from zero to thousands of concurrent executions
@@ -5273,7 +5429,7 @@ Functions deployed to serverless platform. You write code, platform handles scal
 - Scalability: Automatic scaling without configuration
 - Velocity: Rapid deployment cycle (seconds)
 - Reduced Attack Surface: No server to compromise (provider manages infrastructure)</p>
-<p><strong>Key Concerns (Security Perspective):</strong>
+<p><strong>Key Concerns (Security Perspective) (full):</strong>
 - Dependency Management: Function depends on libraries (vulnerable packages)
 - Secrets in Environment Variables: Function needs credentials (hardcoded or env vars)
 - Supply Chain: Libraries may be compromised (dependency attack)
@@ -5282,7 +5438,7 @@ Functions deployed to serverless platform. You write code, platform handles scal
 - Privilege Escalation: Function may have overly broad IAM permissions
 - Denial of Service: Function can be invoked repeatedly (cost/resource attack)
 - Compliance: Difficult to audit function execution (multi-tenant platform)</p>
-<p><strong>Defense Strategy:</strong>
+<p><strong>Defense Strategy (full):</strong>
 - <strong>Dependency Scanning:</strong> Scan dependencies for vulnerabilities
 - <strong>Secrets Management:</strong> Use cloud secrets manager (not environment variables)
 - <strong>IAM Least Privilege:</strong> Function has minimum required permissions
@@ -5291,13 +5447,13 @@ Functions deployed to serverless platform. You write code, platform handles scal
 - <strong>Rate Limiting:</strong> Prevent function invocation DoS
 - <strong>Input Validation:</strong> Strict validation of all inputs (injection attacks)
 - <strong>Library Pinning:</strong> Pin exact library versions (prevent supply chain attacks)</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Works with:</strong> Cloud-first architecture (ARCH-05)
 - <strong>Integrates with:</strong> API Gateway (exposes function as HTTP endpoint)
 - <strong>Integrates with:</strong> Message Queues (event-driven triggers)
 - <strong>Requires:</strong> Secrets Manager (for credentials)
 - <strong>Optional:</strong> VPC integration for private resource access</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - Function compromise is possible (code vulnerability or dependency)
 - Function invocation logs are critical (only audit trail)
 - Multi-tenant platform may complicate forensics
@@ -5318,8 +5474,31 @@ Functions deployed to serverless platform. You write code, platform handles scal
 <strong>Supported Platforms:</strong> AWS RDS, Azure SQL Database, Google Cloud SQL, MongoDB Atlas, DynamoDB
 <strong>Database Types:</strong> Relational (SQL Server, PostgreSQL, MySQL, Oracle), NoSQL (MongoDB, DynamoDB, Cassandra)</p>
 <p><strong>Description:</strong>
+Provider manages the database: backups, patching, failover, replication, encryption, monitoring. Point-in-time recovery built in. Works with ARCH-04/ARCH-05; poor fit for on-premises applications.</p>
+<p><strong>Key Concerns (Security Perspective):</strong>
+- IAM misconfiguration can expose data
+- May be internet-accessible if not restricted
+- Provider-managed keys limit control
+- Audit logging may be off by default
+- Data residency and backups need checks
+- Vendor and multi-tenant trust</p>
+<p><strong>Defense Strategy:</strong>
+- Private endpoints only; disable public IP
+- Access only from the application tier
+- IAM least privilege
+- Customer-managed encryption keys
+- Enable audit logging; alert on suspicious queries
+- Verify backup encryption; credentials in secrets vault</p>
+<p><strong>Incident Response Impact:</strong>
+- Prime target: holds the most valuable data
+- Audit logs may be the only forensics
+- Verify restore to pre-attack state
+- Provider owns baseline security</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 Database managed entirely by cloud provider. You provision database capacity, cloud provider handles: backups, patching, failover, replication, encryption, monitoring.</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Managed:</strong> Cloud provider manages infrastructure (patches, backups, upgrades)
 - <strong>Automated Backup:</strong> Point-in-time recovery (no manual backup configuration)
 - <strong>Replication:</strong> Automatic geo-replication for disaster recovery
@@ -5334,7 +5513,7 @@ Database managed entirely by cloud provider. You provision database capacity, cl
 - Cost: No ops team needed to maintain database
 - Disaster Recovery: Automated backups and geo-replication
 - Scalability: Transparent scaling without downtime</p>
-<p><strong>Key Concerns (Security Perspective):</strong>
+<p><strong>Key Concerns (Security Perspective) (full):</strong>
 - IAM Configuration: Database access via IAM roles (misconfiguration exposes data)
 - Network Exposure: Database may be internet-accessible (must restrict)
 - Encryption Keys: Cloud provider manages keys (limited control)
@@ -5343,7 +5522,7 @@ Database managed entirely by cloud provider. You provision database capacity, cl
 - Backup Security: Backups must be encrypted and access-controlled
 - Supply Chain: Vendor is now part of attack surface
 - Multi-Tenant: Data may share hardware with other customers (trust model)</p>
-<p><strong>Defense Strategy:</strong>
+<p><strong>Defense Strategy (full):</strong>
 - <strong>Network Isolation:</strong> Database accessible only from application (not internet)
 - <strong>IAM Least Privilege:</strong> Only application has access (not human users)
 - <strong>Encryption Keys:</strong> Use customer-managed keys (not provider-managed)
@@ -5352,12 +5531,12 @@ Database managed entirely by cloud provider. You provision database capacity, cl
 - <strong>Backup Encryption:</strong> Verify backups are encrypted
 - <strong>Access Control:</strong> Disable public IP, use private endpoints only
 - <strong>Secrets Management:</strong> Database credentials in secrets vault (not hardcoded)</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Works with:</strong> Cloud-first architecture (ARCH-05) or Cloud Hybrid (ARCH-04)
 - <strong>Integrates with:</strong> Application tier (via private endpoint)
 - <strong>Requires:</strong> Secrets management (for credentials)
 - <strong>Incompatible with:</strong> On-premises applications (latency/connectivity issues)</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - Database compromise likely primary attack goal (most valuable data)
 - Cloud provider manages baseline security (shifts responsibility model)
 - Audit logs are critical evidence (may be only forensics available)
@@ -5379,8 +5558,30 @@ Database managed entirely by cloud provider. You provision database capacity, cl
 <strong>Supported Platforms:</strong> CloudFlare, AWS CloudFront, Azure CDN, Google Cloud CDN, Akamai
 <strong>Use Cases:</strong> Static assets (images, JS, CSS), web application acceleration, DDoS mitigation</p>
 <p><strong>Description:</strong>
+Content cached at 100+ edge locations; users fetch from the nearest edge. Origin hides behind the CDN, which absorbs DDoS and terminates SSL/TLS. Works with ARCH-04/ARCH-05.</p>
+<p><strong>Key Concerns (Security Perspective):</strong>
+- Cache poisoning serves malicious content
+- Found origin IP bypasses CDN security
+- CDN decrypts traffic; provider must be trusted
+- Sensitive or personalized content may be cached
+- Wrong cache settings can expose user data</p>
+<p><strong>Defense Strategy:</strong>
+- Do not cache sensitive content (cache headers)
+- WAF on the origin server
+- Enable DDoS protection and rate limiting
+- Verify SSL certificates
+- Set security headers (HSTS, CSP, X-Frame-Options)
+- Hide the origin IP; monitor CDN traffic</p>
+<p><strong>Incident Response Impact:</strong>
+- CDN compromise can push malware to all users
+- Cache poisoning hits the whole user base
+- Exposed origin IP invites direct attack
+- CDN logs record attacker and DDoS patterns</p>
+<!-- print:stop -->
+
+<p><strong>Description (full):</strong>
 CDN caches content across globally distributed edge servers. When users request content, they get it from nearest edge server (fast). Reduces load on origin server and improves user experience.</p>
-<p><strong>Key Characteristics:</strong>
+<p><strong>Key Characteristics (full):</strong>
 - <strong>Distributed Caching:</strong> Content cached at 100+ edge locations worldwide
 - <strong>Fast Delivery:</strong> Users get content from nearest edge (milliseconds)
 - <strong>Origin Protection:</strong> Origin server behind CDN (hides IP, reduces load)
@@ -5394,7 +5595,7 @@ CDN caches content across globally distributed edge servers. When users request 
 - Security: Origin IP hidden, security scanning at edge
 - Cost Efficiency: Reduces origin server bandwidth costs
 - Geo-Location: Can route users to different content based on location</p>
-<p><strong>Key Concerns (Security Perspective):</strong>
+<p><strong>Key Concerns (Security Perspective) (full):</strong>
 - Cache Poisoning: Attacker poisons CDN cache with malicious content
 - Origin Bypass: Attacker finds origin IP, bypasses CDN security
 - SSL Stripping: CDN can decrypt traffic (must trust CDN provider)
@@ -5403,7 +5604,7 @@ CDN caches content across globally distributed edge servers. When users request 
 - Configuration Mistakes: Wrong cache settings may cache sensitive content
 - Origin Protection: Still need to protect origin server (CDN is not complete solution)
 - Bot Attack: Attackers can still target origin through CDN</p>
-<p><strong>Defense Strategy:</strong>
+<p><strong>Defense Strategy (full):</strong>
 - <strong>Cache Settings:</strong> Do not cache sensitive content (set cache headers)
 - <strong>Origin Protection:</strong> Implement Web Application Firewall (WAF) on origin
 - <strong>Rate Limiting:</strong> Configure CDN rate limiting rules
@@ -5413,12 +5614,12 @@ CDN caches content across globally distributed edge servers. When users request 
 - <strong>Security Headers:</strong> Implement security headers (HSTS, CSP, X-Frame-Options)
 - <strong>Origin IP Hiding:</strong> Use origin concealment (hide real IP)
 - <strong>Monitoring:</strong> Monitor for suspicious CDN patterns</p>
-<p><strong>Network Interactions:</strong>
+<p><strong>Network Interactions (full):</strong>
 - <strong>Works with:</strong> Web application (static assets + dynamic content)
 - <strong>Works with:</strong> Cloud Hybrid (ARCH-04) or Cloud First (ARCH-05)
 - <strong>Complements:</strong> Web Application Firewall (WAF)
 - <strong>Optional with:</strong> Infrastructure (performance enhancement, not required)</p>
-<p><strong>Incident Response Impact:</strong>
+<p><strong>Incident Response Impact (full):</strong>
 - CDN compromise could distribute malware to all users (supply chain attack)
 - Cache poisoning affects entire user base
 - Origin IP exposure could enable direct attacks on origin server

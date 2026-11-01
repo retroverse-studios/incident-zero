@@ -11,8 +11,10 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 W, H = 1280, 640
 GLOW = "#3DDC6A"
-BOLD = "/System/Library/Fonts/Supplemental/Courier New Bold.ttf"
-MONO = "/System/Library/Fonts/Menlo.ttc"
+from fonts import bold_path, mono_path
+
+BOLD = bold_path()
+MONO = mono_path()
 
 
 def main():

@@ -234,6 +234,39 @@ Internet → Firewall → On-Premises Segment
 **Performance:** Excellent (cloud provider optimization)
 
 **Description:**
+All infrastructure is cloud-based, with no on-premises data center. Applications, data and users sit in cloud (AWS, Azure, GCP, or SaaS).
+
+**Deployment Models:**
+- IaaS: you manage VMs, provider manages infrastructure
+- PaaS: you manage the app, provider manages the platform
+- SaaS: vendor manages everything
+
+**Cloud Provider Responsibilities:**
+- Physical security of data centers
+- Network infrastructure and hardware maintenance
+- Some network and storage security controls
+
+**Customer Responsibilities:**
+- IAM configuration
+- Network configuration (security groups, VPCs)
+- Encryption keys
+- Application security
+
+**Cloud-Specific Risks:**
+- IAM overly permissive
+- Public buckets/storage visible to internet
+- Unused exposed resources
+- Cross-account/cross-tenant misconfiguration
+- Cloud API abuse with stolen credentials
+
+**Against Incident Response Threats:**
+- **T-08 (Cloud-specific):** Entirely new threat surface
+- **T-13 (Misconfiguration):** Most common cloud vulnerability
+- **T-07 (API abuse):** Cloud APIs are attack surface
+
+<!-- print:stop -->
+
+**Description (full):**
 All infrastructure is cloud-based. No on-premises data center. Applications, data, and users all in cloud (AWS, Azure, GCP, or SaaS).
 
 **Network Design:**
@@ -246,18 +279,18 @@ Internet → Cloud Edge
             └─ All managed by cloud provider
 ```
 
-**Deployment Models:**
+**Deployment Models (full):**
 1. **IaaS (Infrastructure as a Service):** You manage VMs, they manage infrastructure
 2. **PaaS (Platform as a Service):** You manage app, they manage platform
 3. **SaaS (Software as a Service):** Vendor manages everything (Microsoft 365, Salesforce, Slack)
 
-**Cloud Provider Responsibilities:**
+**Cloud Provider Responsibilities (full):**
 - Physical security of data centers
 - Network infrastructure
 - Hardware maintenance
 - Some security controls (network, storage)
 
-**Customer Responsibilities:**
+**Customer Responsibilities (full):**
 - IAM configuration (who can access what)
 - Network configuration (security groups, VPCs)
 - Encryption keys (customer-managed or provider-managed)
@@ -267,7 +300,7 @@ Internet → Cloud Edge
 - **Advantages:** Offload infrastructure security to cloud provider, auto-scaling, built-in redundancy
 - **Disadvantages:** New threat landscape (cloud-specific attacks, misconfiguration)
 
-**Cloud-Specific Risks:**
+**Cloud-Specific Risks (full):**
 - IAM overly permissive (everyone can do everything)
 - Public buckets/storage (data visible to internet)
 - Unused resources (exposed services)
@@ -280,7 +313,7 @@ Internet → Cloud Edge
 - Organizations with distributed teams (no office)
 - Modern organizations building on cloud-native architecture
 
-**Against Incident Response Threats:**
+**Against Incident Response Threats (full):**
 - **T-08 (Cloud-specific):** Entirely new threat surface
 - **T-13 (Misconfiguration):** Most common cloud vulnerability
 - **T-07 (API abuse):** Cloud APIs are attack surface
