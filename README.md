@@ -303,6 +303,10 @@ Incident Zero draws inspiration from:
 - **Board game design principles** (resource management, meaningful choices)
 - **Tabletop RPGs** (cooperative storytelling, role-based gameplay)
 
+## How it is made
+
+Michael Borck had the idea for Incident Zero and directs the work. Generative AI models were used all through its development, for brainstorming, for trying out versions, and for writing most of the rules, cards, tools and this page. He reviews and approves what is published.
+
 ## Connect with Retroverse Studios
 
 **Incident Zero** is developed by [Retroverse Studios](https://github.com/retroverse-studios), an indie game design studio focused on educational games.
