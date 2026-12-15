@@ -14,7 +14,8 @@ Current, maintained documents:
 Working notes and proposals, not current guidance:
 
 - `FUTURE_WORK.md` and `SESSION_SUMMARY.md` (repo root): planning
-  snapshots from July 2026.
+  snapshots from July 2026. One exception: `FUTURE_WORK.md` item 20
+  lists the open questions from the 2026-12 audit and is current.
 - `docs/VARIABLE_TURN_LENGTH_PROPOSAL.md`: a proposal, not adopted
   rules. The adopted system is `VARIABLE_GAME_LENGTH_SYSTEM.md`.
 - `docs/DOCSIFY_SETUP.md` and `docs/DOCSIFY_STATUS.md`: the original

@@ -889,6 +889,64 @@ Priority order:
 
 ---
 
+### 20. Open Questions from the December 2026 Audit (investigate before playtesting)
+
+**Source:** a strengths-and-weaknesses audit on 2026-12-07. Everything below is a desk finding. None of it has been tested at a table, so treat each item as a question to answer, not a settled fault. The build pipeline, CI and published site were checked in the same audit and found sound; they are not listed here.
+
+#### 20a. Incident Response may be too hard beyond the 3-card game
+
+Starting Budget is 100 for every chain length, but the per-turn drain grows with the turn count. Each turn costs 5 (Active Breach) plus 5 (one uncontained threat, after the first reveal) plus the action. Investigating every turn costs about 15 a turn, so a 9-turn game needs about 125 and an 11-turn game about 155.
+
+A rough simulation (20,000 games per case) gave these win rates for a team that always earns the full +3 justification bonus:
+
+| Chain | Turns | Investigate only | Perfect 10-Budget defence card for every link |
+|-------|-------|------------------|-----------------------------------------------|
+| 3 cards | 7 | about 40% | about 90% |
+| 4 cards | 9 | about 12% | about 72% |
+| 5 cards | 11 | about 1% | about 54% |
+
+The two columns are extremes; real play sits between them. With no justification bonus the 3-card investigate-only figure falls to about 13%. With 15-Budget cards the best case falls to about 77%, 43% and 16%. In the 4- and 5-card games most losses are from running out of Budget, not the turn clock.
+
+Limits of the model: it ignores Emergency Response, the +2 Deployed Defense Persistence bonus, and the cards actually in hand. The "investigate only" column takes the better of the Fast-Track and Budget Grant rewards. The script was a throwaway and is not in the repo; the rules above are enough to rebuild it.
+
+- [ ] Rebuild the simulation as a kept script in `tools/`, modelling the real 24-card defence deck, hand draws and Emergency Response
+- [ ] Decide a target win rate per difficulty (FUTURE_WORK #3 suggests the method)
+- [ ] Test scaling the starting Budget with chain length, and compare against easing the drain instead
+- [ ] Confirm with a real 3-card playtest before changing any number
+
+#### 20b. Deploy Defense has rules that cannot be applied as written
+
+- [ ] **"Full match" needs a chain step that defence cards do not have.** `module-incident-response.md` says a full match is vector AND correct step. Defence cards carry Tier, Vector and Used Against only. Decide whether a full match is simply a vector match against the earliest unrevealed card, and what "partial match" then means.
+- [ ] **After one clue, Investigate does the same job for less.** A second Investigate success reveals the card for 5 Budget. A full-match deploy at that point also needs one success, at the same odds, for 10 to 25. The rulebook's own walkthrough overpays this way on turns 4 and 7. Deploy only saves a success when played before any clue, which means guessing the vector blind. Decide what Deploy is for, and price or reward it to match.
+- [ ] **The defence deck is lopsided by vector.** Of 24 cards: MALWARE 8, NETWORK 6, CREDENTIAL_ABUSE 4, WEB_EXPLOIT 2, SOCIAL_ENGINEERING 2, DATA_EXFIL 1, plus one NETWORK/DATA_EXFIL dual card. A team facing a phishing or exfiltration link will rarely hold a matching card in a hand of 5. Check whether this is intended.
+- [ ] **Fast-Track wording.** "Succeed on 5+ ... still need justification modifiers" does not say whether modifiers add to the roll. If they do, a +3 team succeeds on a roll of 2.
+
+#### 20c. Clues are thinner than the rules assume
+
+- [ ] Each threat card prints one clue. The rules ask for a clue on the first success and "progressive" detail after, and the opening narration already reads out the first card's clue. The Threat Orchestrator has to invent the rest. Consider two or three graded clues per card (ties into the scenario packs in #16).
+
+#### 20d. Stale documents still linked as current
+
+- [ ] `docs/gameplay-modes.md` carries a LEGACY banner and gives Incident Response 12/10/10 turns, yet the README (twice) and `_sidebar.md` link to it as current guidance. Rewrite it for v2.2 or unlink it.
+- [ ] Eight places still say v2.1: `docs/rules/core-rules.md` footer, `README.md` line 132, `docs/VARIABLE_GAME_LENGTH_SYSTEM.md` header, `cards/hardening/README.md`, `cards/incident-response/README.md`, and the header and footer of both Network Building expansion decks. `core-rules.md` also says "Last Updated: October 2025".
+- [ ] The README gives the full lifecycle as "up to 2.5+ hours" in one place and "4-5 hours" in another.
+- [ ] The recommended first chain differs: `HOW_TO_PLAY.md` ends on T-07 (Persistence), `module-incident-response.md` on T-10 (C2 & Exfil). The module rules also say the final card should be C2 & EXFIL, which the How to Play chain breaks.
+- [ ] `HOW_TO_PLAY.md` does not mention drawing one Defense card at the end of each turn.
+- [ ] Incident Response budget variants read 80/100/120 in the module rules and 60/100/120 in the standalone guide.
+
+#### 20e. No playtest evidence yet
+
+- [ ] The GitHub repo had no issues and the project folder no session records at the time of the audit. Item #1 is still the first job. Suggested order: fix 20a and 20b on paper, play the 3-card Incident Response game, then revisit.
+- [ ] Six modules exist before one has been proven at a table. Consider holding new content until Incident Response has playtest results.
+
+#### 20f. Not covered by the audit
+
+- [ ] Factual accuracy of card text (MITRE ATT&CK IDs, framework citations) was not re-checked
+- [ ] Balance of the other five modules was not examined
+- [ ] The print PDFs and the docs site were checked for availability only, not for how they look
+
+---
+
 ## Version History & Tracking
 
 - **v2.1** (October 2025) - Initial Future Work document
